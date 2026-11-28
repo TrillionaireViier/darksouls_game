@@ -67,7 +67,7 @@ Use the **⚔️ BOSS ROSTER** button or the **Bonfire Altar** to challenge any 
    - *Abilities*: Relentless 3-hit flaming sword flurry, 360° radiant Sunlight Burst shockwave (`playSunlightFlame()`), lunging flame thrust.
    - *Reward*: 20,000 Souls
 
-### 🌲 Outside Realm Apex Bosses & 345 Legendary Boss Roster
+### 🌲 Outside Realm Apex Bosses & 353 Legendary Boss Roster
 Traverse beyond the West Courtyard Gatehouse into the expansive Outside wilderness to challenge 281 legendary bosses across all Soulsborne eras:
 - **Maliketh, The Black Blade (Маликейт Черный Клинок)** — Abyssal Eclipse Chasm
   - Wolf-beast anatomy in golden dragon plate, wielding the colossal Destined Death Greatsword radiating crimson-black vortex waves.
@@ -274,9 +274,29 @@ Encounter newly crafted, fully rigged Three.js procedural 3D creatures with cust
 
 ---
 
-## 🌲 Outside Realm Expeditions & Apex Lords (633 Fast-Travel Locations & 157 Outside Zones)
+## 🌲 Outside Realm Expeditions & Apex Lords (641 Fast-Travel Locations & 165 Outside Zones)
 
-The outside world beyond the Royal Citadel gates spans over 3,450 meters of primeval terrain, ancient archtree forests, volcanic calderas, and abyssal ruins, featuring 141 bespoke Outside locations, 140 active mob patrols, and 102 apex Soulsborne lords:
+The outside world beyond the Royal Citadel gates spans over 3,650 meters of primeval terrain, ancient archtree forests, volcanic calderas, and abyssal ruins, featuring 149 bespoke Outside locations, 148 active mob patrols, and 110 apex Soulsborne lords:
+
+### 🌟 8 Brand-New Bespoke 3D Mob Archetypes (V83 Expansion)
+1. **Sen's Fortress Manserpent Lightningblade (Cobra Hood & Lightning Shotel)**: Hulking reptilian ophidian warrior with scaled cobra hood, swinging a serrated curved shotel infused with yellow lightning sparks.
+2. **Ariamis Phalanx Slime Spearman (Shield Wall & 3 Pike Spears)**: Slime-coated conjoined blob soldier wielding an oversized oxidized bronze round shield and 3 protruding thrusting pike spears.
+3. **Hemwick Mad One Shadow Stalker (Sickle Claws & White Hair)**: Tall slender shadowy nightmare entity summoned by high Insight, with long white tangled hair and dual jagged sickle claws.
+4. **Profaned Capital Gargoyle Lancer (Basalt Wings & Flame Lance)**: Pale chiseled basalt stone gargoyle with ragged stone wings, holding a glowing flame lance and horn-crested demonic helmet.
+5. **Cathedral Grave Warden Dual-Kukri (Linen Wrappings & Bleed Kukris)**: Bleached linen hooded warden wielding twin serrated Grave Warden Twinblades, spinning in frenzied bleeding flurry combos.
+6. **Dragonfang Soldier Greathammer (Dragonbone Armor & Petrified Tooth)**: Heavy dragon acolyte vanguard in dragonbone scale plate armor and horned helm, swinging a massive petrified dragon tooth club.
+7. **Zamor Ancient Hero of the Frost (Porcelain Mask & Zamor Curved Blade)**: Tall ancient warrior in silver-chased chainmail and porcelain mask, wielding the curved Zamor Curved Sword with icy frost storms.
+8. **Cleanrot Knight Finlay (Winged Plume, Cleanrot Spear & Halo Scythe)**: Honored Cleanrot Knight in tarnished gold armor with red flowing cape, dual-wielding winged Cleanrot Spear and golden Halo Scythe.
+
+### 👑 8 Brand-New Apex Outside Lords & Arenas (V83 Expansion)
+1. **Iron Golem, Titanic Watcher of Sen's Fortress (Sen's Fortress High Battlement & Iron Spire)**: Colossal iron core golem forged from dark wrought iron blocks, wielding the monumental 6m curved Iron Golem Cleaver Axe (+48.0m elevation).
+2. **Crossbreed Priscilla, Fluffy Recluse of Ariamis (Painted World of Ariamis & Snowdrift Courtyard)**: Tall slender maiden in pure white winter fur cloak with large feathered dragon tail and the silver frost Lifehunt Scythe (+6.0m elevation).
+3. **Witch of Hemwick & Maddening Phantom Stalkers (Hemwick Charnel Lane & Graveyard Barn)**: Hunched crone covered in dozens of gouged eyeballs, weaving optical cloaking tricks and summoning scythe-wielding Mad Ones (-14.0m elevation).
+4. **Yhorm the Giant, Sovereign of the Profaned Capital (Profaned Capital Sunken Throne & Gold Treasury)**: Colossal basalt armored titan lord with burning fiery rib furnace, wielding the monumental 7-meter Great Machete (-28.0m elevation).
+5. **Deacons of the Deep & Archdeacon Royce (Cathedral of the Deep & Cleansing Chapel Courtyard)**: Regal Archdeacon Royce in gold and deep blue chasuble with tall mitre, wielding the 5-flame Golden Candlestick catalyst (-4.0m elevation).
+6. **Guardian Dragon of the Shattered Aerie (Dragon-Aerie Cloud Peak & Nesting Spires)**: Crimson wyvern with sweeping 9m bat wings and barbed tail, perching upon rocky spires and unleashing aerial incineration breath (+52.0m elevation).
+7. **Fire Giant, Last Titan of the Forbidden Peaks (Mountaintops of the Giants & Frozen Plateau)**: Immense red-haired primeval behemoth with flaming chest Eye of the Fell God and colossal stone cauldron dish lid shield (+18.0m elevation).
+8. **Malenia, Goddess of Rot (True Bloom Ascension) (Haligtree Roots & Goddess of Rot Sanctuary)**: Ascended rot valkyrie with golden winged helm, unalloyed gold prosthetic arm wielding Hand of Malenia, and ethereal scarlet butterfly wings (-32.0m elevation).
 
 ### 🌟 8 Brand-New Bespoke 3D Mob Archetypes (V82 Expansion)
 1. **Yahar'gul Bell-Ringing Woman (Crimson Cowl & Silver Resonance Bell)**: Robed sorceress in deep crimson cowl and gold-trimmed skirt, holding aloft a shining silver resonance bell that summons blood phantoms and fires blood needles.

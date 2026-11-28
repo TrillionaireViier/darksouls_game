@@ -1047,8 +1047,41 @@ class DarkSoulsWorld {
             return -2.0;
         }
 
-        // 5b. Outside Realm & Extended Expeditions: x in [-3480, -28], z in [-1550, 1550]
-        if (x >= -3480 && x <= -28 && z >= -1550 && z <= 1550) {
+        // 5b. Outside Realm & Extended Expeditions: x in [-3720, -28], z in [-1650, 1650]
+        if (x >= -3720 && x <= -28 && z >= -1650 && z <= 1650) {
+            // === 8 BRAND-NEW ASCENDED OUTSIDE REALM EXPEDITIONS (V83 EXPANSION) ===
+            // 1. Sen's Fortress High Battlement & Iron Spire (outside_iron_golem_battlement_spire) (elev: +48.0m)
+            if (x >= -3490 && x <= -3400 && z >= -365 && z <= -275) {
+                return 48.0;
+            }
+            // 2. Painted World of Ariamis & Snowdrift Courtyard (outside_crossbreed_priscilla_snowdrift_courtyard) (elev: +6.0m)
+            if (x >= -3520 && x <= -3430 && z >= 215 && z <= 305) {
+                return 6.0;
+            }
+            // 3. Hemwick Charnel Lane & Graveyard Barn (outside_witch_of_hemwick_graveyard_barn) (elev: -14.0m)
+            if (x >= -3550 && x <= -3460 && z >= -265 && z <= -175) {
+                return -14.0;
+            }
+            // 4. Profaned Capital Sunken Throne & Gold Treasury (outside_yhorm_profaned_capital_throne) (elev: -28.0m)
+            if (x >= -3580 && x <= -3490 && z >= 295 && z <= 385) {
+                return -28.0;
+            }
+            // 5. Cathedral of the Deep & Cleansing Chapel Courtyard (outside_deacons_of_the_deep_chapel) (elev: -4.0m)
+            if (x >= -3610 && x <= -3520 && z >= -205 && z <= -115) {
+                return -4.0;
+            }
+            // 6. Dragon-Aerie Cloud Peak & Nesting Spires (outside_guardian_dragon_aerie_spires) (elev: +52.0m)
+            if (x >= -3640 && x <= -3550 && z >= 145 && z <= 235) {
+                return 52.0;
+            }
+            // 7. Mountaintops of the Giants & Frozen Plateau (outside_fire_giant_frozen_plateau) (elev: +18.0m)
+            if (x >= -3670 && x <= -3580 && z >= -405 && z <= -315) {
+                return 18.0;
+            }
+            // 8. Haligtree Roots & Goddess of Rot Sanctuary (outside_malenia_haligtree_roots_sanctuary) (elev: -32.0m)
+            if (x >= -3700 && x <= -3610 && z >= 235 && z <= 325) {
+                return -32.0;
+            }
             // === 8 BRAND-NEW ASCENDED OUTSIDE REALM EXPEDITIONS (V82 EXPANSION) ===
             // 1. Yahar'gul Advent Plaza & Blood Moon Chasm (outside_the_one_reborn_advent_plaza) (elev: -16.0m)
             if (x >= -3250 && x <= -3160 && z >= -365 && z <= -275) {
@@ -4258,6 +4291,7 @@ class DarkSoulsWorld {
         this.buildEightAscendedOutsideExpeditionsV80(outsideGroup);
         this.buildEightAscendedOutsideExpeditionsV81(outsideGroup);
         this.buildEightAscendedOutsideExpeditionsV82(outsideGroup);
+        this.buildEightAscendedOutsideExpeditionsV83(outsideGroup);
 
         this.scene.add(outsideGroup);
     }
@@ -9825,6 +9859,379 @@ class DarkSoulsWorld {
         outsideGroup.add(failuresLight);
 
         this.createFloorSoapstone(-3415, 36.0, 292, "#c084fc", "🌌 ASTRAL CLOCKTOWER LUMENFLOWER PATIO", "Living Failures raise their hands to call the cosmos; when the sky darkens and meteors descend, hide behind the great Astral Tree!");
+    }
+
+    buildEightAscendedOutsideExpeditionsV83(outsideGroup) {
+        // ====================================================================
+        // 8 BRAND-NEW ASCENDED OUTSIDE REALM EXPEDITIONS (V83 EXPANSION)
+        // ====================================================================
+
+        // --------------------------------------------------------------------
+        // 1. SEN'S FORTRESS HIGH BATTLEMENT & IRON SPIRE
+        // Center: (-3445, 48.0, -320) | Elev: +48.0m | Theme: Fortress Battlement, Guillotines & Iron Golem
+        // --------------------------------------------------------------------
+        const ironStoneMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.85, metalness: 0.3 });
+        const darkIronPlateMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.85, roughness: 0.4 });
+        const stormYellowGlowMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xeab308, emissiveIntensity: 2.6 });
+
+        // Monumental Iron-Riveted Battlement Platform
+        const sensPlat = new THREE.Mesh(new THREE.BoxGeometry(50, 4.0, 50), ironStoneMat);
+        sensPlat.position.set(-3445, 46.0, -320);
+        sensPlat.receiveShadow = true;
+        outsideGroup.add(sensPlat);
+
+        // 4 Fortress Corner Watchtowers & Lightning Rod Spires
+        for (let i = 0; i < 4; i++) {
+            const cx = -3445 + ((i % 2 === 0) ? -22 : 22);
+            const cz = -320 + ((i < 2) ? -22 : 22);
+            const tower = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 3.2, 16.0, 8), ironStoneMat);
+            tower.position.set(cx, 56.0, cz);
+            outsideGroup.add(tower);
+
+            const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.4, 9.0, 6), darkIronPlateMat);
+            rod.position.set(cx, 67.5, cz);
+            outsideGroup.add(rod);
+
+            const arc = new THREE.Mesh(new THREE.OctahedronGeometry(0.8, 0), stormYellowGlowMat);
+            arc.position.set(cx, 72.5, cz);
+            outsideGroup.add(arc);
+        }
+
+        // Central Guillotine Pendulum Gateway Arch
+        const archL = new THREE.Mesh(new THREE.BoxGeometry(1.6, 12.0, 1.6), darkIronPlateMat);
+        archL.position.set(-3451, 54.0, -320);
+        outsideGroup.add(archL);
+        const archR = new THREE.Mesh(new THREE.BoxGeometry(1.6, 12.0, 1.6), darkIronPlateMat);
+        archR.position.set(-3439, 54.0, -320);
+        outsideGroup.add(archR);
+        const archTop = new THREE.Mesh(new THREE.BoxGeometry(14.0, 1.8, 2.0), darkIronPlateMat);
+        archTop.position.set(-3445, 60.0, -320);
+        outsideGroup.add(archTop);
+
+        const guillotineBlade = new THREE.Mesh(new THREE.BoxGeometry(7.0, 4.0, 0.4), darkIronPlateMat);
+        guillotineBlade.position.set(-3445, 56.0, -320);
+        outsideGroup.add(guillotineBlade);
+
+        const sensLight = new THREE.PointLight(0xfacc15, 3.0, 60);
+        sensLight.position.set(-3445, 54.0, -320);
+        outsideGroup.add(sensLight);
+
+        this.createFloorSoapstone(-3445, 48.0, -308, "#facc15", "⚙️ SEN'S FORTRESS HIGH BATTLEMENT", "Beware the Iron Golem's wind sickle cleaves! Strike his ankles until he staggers, then push him off the edge into the chasm!");
+
+        // --------------------------------------------------------------------
+        // 2. PAINTED WORLD OF ARIAMIS & SNOWDRIFT COURTYARD
+        // Center: (-3475, 6.0, 260) | Elev: +6.0m | Theme: Frosted Amphitheater, Blizzard & Crossbreed Priscilla
+        // --------------------------------------------------------------------
+        const frozenSnowMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.8 });
+        const iceStalagmiteMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 2.2, transparent: true, opacity: 0.88 });
+        const frostedStoneMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.75 });
+
+        // Circular Frosted Amphitheater
+        const ariamisCourt = new THREE.Mesh(new THREE.CylinderGeometry(28, 30, 2.5, 32), frozenSnowMat);
+        ariamisCourt.position.set(-3475, 4.75, 260);
+        ariamisCourt.receiveShadow = true;
+        outsideGroup.add(ariamisCourt);
+
+        // 8 Frosted Stone Statues & Icicle Stalagmites
+        for (let i = 0; i < 8; i++) {
+            const angle = (i / 8) * Math.PI * 2;
+            const px = -3475 + Math.cos(angle) * 21;
+            const pz = 260 + Math.sin(angle) * 21;
+
+            const pillar = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.6, 9.0, 8), frostedStoneMat);
+            pillar.position.set(px, 10.5, pz);
+            outsideGroup.add(pillar);
+
+            const icicle = new THREE.Mesh(new THREE.ConeGeometry(0.8, 5.0, 6), iceStalagmiteMat);
+            icicle.position.set(px, 17.0, pz);
+            outsideGroup.add(icicle);
+        }
+
+        // Swirling Frost Mist Ring
+        const snowRing = new THREE.Mesh(new THREE.TorusGeometry(16, 0.6, 8, 32), iceStalagmiteMat);
+        snowRing.rotation.x = Math.PI / 2;
+        snowRing.position.set(-3475, 6.4, 260);
+        outsideGroup.add(snowRing);
+
+        const priscillaLight = new THREE.PointLight(0xbae6fd, 3.2, 65);
+        priscillaLight.position.set(-3475, 12.0, 260);
+        outsideGroup.add(priscillaLight);
+
+        this.createFloorSoapstone(-3475, 6.0, 272, "#38bdf8", "❄️ ARIAMIS FROZEN SNOWDRIFT COURTYARD", "Crossbreed Priscilla turns invisible in the blizzard! Watch her footprints in the snow to track her and break her poise!");
+
+        // --------------------------------------------------------------------
+        // 3. HEMWICK CHARNEL LANE & GRAVEYARD BARN
+        // Center: (-3505, -14.0, -220) | Elev: -14.0m | Theme: Rotting Timber Barn, Hanging Cages & Witch of Hemwick
+        // --------------------------------------------------------------------
+        const rottingWoodMat = new THREE.MeshStandardMaterial({ color: 0x271c19, roughness: 0.95 });
+        const charnelBoneMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.85 });
+        const eyeballVioletMat = new THREE.MeshStandardMaterial({ color: 0xa855f7, emissive: 0x7e22ce, emissiveIntensity: 2.9 });
+
+        // Rotting Timber Barn Floor
+        const barnFloor = new THREE.Mesh(new THREE.BoxGeometry(45, 2.0, 45), rottingWoodMat);
+        barnFloor.position.set(-3505, -15.0, -220);
+        outsideGroup.add(barnFloor);
+
+        // Dilapidated Wooden Barn Beams & Rafters
+        for (let b = -18; b <= 18; b += 9) {
+            const postL = new THREE.Mesh(new THREE.BoxGeometry(1.2, 14.0, 1.2), rottingWoodMat);
+            postL.position.set(-3505 - 16, -8.0, -220 + b);
+            outsideGroup.add(postL);
+
+            const postR = new THREE.Mesh(new THREE.BoxGeometry(1.2, 14.0, 1.2), rottingWoodMat);
+            postR.position.set(-3505 + 16, -8.0, -220 + b);
+            outsideGroup.add(postR);
+
+            const beam = new THREE.Mesh(new THREE.BoxGeometry(34, 1.0, 1.0), rottingWoodMat);
+            beam.position.set(-3505, -1.0, -220 + b);
+            outsideGroup.add(beam);
+
+            // Hanging Bone Cage
+            const cage = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 2.6, 6, 1, true), rottingWoodMat);
+            cage.position.set(-3505 + (b % 12), -4.5, -220 + b);
+            outsideGroup.add(cage);
+        }
+
+        // Bubbling Cauldron with Eyeballs
+        const cauldron = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 1.8, 2.2, 12), darkIronPlateMat);
+        cauldron.position.set(-3505, -12.9, -220);
+        outsideGroup.add(cauldron);
+
+        const cauldronBrew = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 0.4, 12), eyeballVioletMat);
+        cauldronBrew.position.set(-3505, -11.9, -220);
+        outsideGroup.add(cauldronBrew);
+
+        const hemwickLight = new THREE.PointLight(0xa855f7, 3.0, 55);
+        hemwickLight.position.set(-3505, -8.0, -220);
+        outsideGroup.add(hemwickLight);
+
+        this.createFloorSoapstone(-3505, -14.0, -208, "#a855f7", "🕯️ HEMWICK GRAVEYARD WITCH BARN", "The Witch of Hemwick conceals herself with optical trickery! Ignore the endless Mad Ones she summons; follow the eerie bell chime to strike the hag!");
+
+        // --------------------------------------------------------------------
+        // 4. PROFANED CAPITAL SUNKEN THRONE & GOLD TREASURY
+        // Center: (-3535, -28.0, 340) | Elev: -28.0m | Theme: Sunken Gold Treasury, Basalt Dais & Yhorm the Giant
+        // --------------------------------------------------------------------
+        const profanedBasaltMat = new THREE.MeshStandardMaterial({ color: 0x1c1917, roughness: 0.9 });
+        const glitteringGoldMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.9, roughness: 0.25 });
+        const profanedFireMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 3.5 });
+
+        // Monumental Sunken Basalt Chamber Floor
+        const throneFloor = new THREE.Mesh(new THREE.BoxGeometry(52, 2.5, 52), profanedBasaltMat);
+        throneFloor.position.set(-3535, -29.25, 340);
+        outsideGroup.add(throneFloor);
+
+        // Mounds of Glittering Gold Treasure & Chalices
+        for (let g = 0; g < 6; g++) {
+            const angle = (g / 6) * Math.PI * 2;
+            const gx = -3535 + Math.cos(angle) * 16;
+            const gz = 340 + Math.sin(angle) * 16;
+            const goldMound = new THREE.Mesh(new THREE.ConeGeometry(3.5, 1.8, 12), glitteringGoldMat);
+            goldMound.position.set(gx, -27.1, gz);
+            outsideGroup.add(goldMound);
+        }
+
+        // Colossal Stepped Basalt Dais with Yhorm's Throne
+        const throneDais = new THREE.Mesh(new THREE.BoxGeometry(16, 2.5, 14), profanedBasaltMat);
+        throneDais.position.set(-3535, -26.75, 352);
+        outsideGroup.add(throneDais);
+
+        const yhormThrone = new THREE.Mesh(new THREE.BoxGeometry(10, 8.0, 5), profanedBasaltMat);
+        yhormThrone.position.set(-3535, -22.5, 355);
+        outsideGroup.add(yhormThrone);
+
+        // 4 Profaned Flame Braziers
+        for (let b = 0; b < 4; b++) {
+            const bx = -3535 + ((b % 2 === 0) ? -18 : 18);
+            const bz = 340 + ((b < 2) ? -18 : 18);
+            const brazier = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 1.2, 5.0, 8), profanedBasaltMat);
+            brazier.position.set(bx, -25.5, bz);
+            outsideGroup.add(brazier);
+
+            const flame = new THREE.Mesh(new THREE.DodecahedronGeometry(1.5, 0), profanedFireMat);
+            flame.position.set(bx, -22.0, bz);
+            outsideGroup.add(flame);
+        }
+
+        const yhormLight = new THREE.PointLight(0xf97316, 3.6, 65);
+        yhormLight.position.set(-3535, -21.0, 340);
+        outsideGroup.add(yhormLight);
+
+        this.createFloorSoapstone(-3535, -28.0, 328, "#f97316", "👑 PROFANED CAPITAL SUNKEN THRONE", "Yhorm's basalt hide is nearly impervious to ordinary steel! Charge the Storm Ruler's tempest blade to unleash roaring wind vortexes!");
+
+        // --------------------------------------------------------------------
+        // 5. CATHEDRAL OF THE DEEP & CLEANSING CHAPEL COURTYARD
+        // Center: (-3565, -4.0, -160) | Elev: -4.0m | Theme: Gothic Chapel, Deacons & Archdeacon Royce
+        // --------------------------------------------------------------------
+        const deepGothicMat = new THREE.MeshStandardMaterial({ color: 0x1e1e24, roughness: 0.85 });
+        const cathedralVestmentMat = new THREE.MeshStandardMaterial({ color: 0x881337, roughness: 0.7 });
+        const deepSoulBlueMat = new THREE.MeshStandardMaterial({ color: 0x6366f1, emissive: 0x4338ca, emissiveIntensity: 2.8 });
+
+        // Gothic Chapel Courtyard Flagstones
+        const chapelCourt = new THREE.Mesh(new THREE.BoxGeometry(48, 2.0, 48), deepGothicMat);
+        chapelCourt.position.set(-3565, -5.0, -160);
+        outsideGroup.add(chapelCourt);
+
+        // Monumental Black Marble Sarcophagus
+        const sarcophagus = new THREE.Mesh(new THREE.BoxGeometry(10, 4.0, 6.0), deepGothicMat);
+        sarcophagus.position.set(-3565, -2.0, -160);
+        outsideGroup.add(sarcophagus);
+
+        // 6 Cathedral Ribbed Arches & Hanging Crimson Banners
+        for (let a = 0; a < 6; a++) {
+            const side = (a % 2 === 0) ? -18 : 18;
+            const az = -160 + (Math.floor(a / 2) - 1) * 14;
+
+            const col = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.6, 12.0, 8), deepGothicMat);
+            col.position.set(-3565 + side, 2.0, az);
+            outsideGroup.add(col);
+
+            const banner = new THREE.Mesh(new THREE.BoxGeometry(0.2, 7.0, 3.0), cathedralVestmentMat);
+            banner.position.set(-3565 + side * 0.9, 1.0, az);
+            outsideGroup.add(banner);
+
+            const soulCandelabra = new THREE.Mesh(new THREE.OctahedronGeometry(0.9, 0), deepSoulBlueMat);
+            soulCandelabra.position.set(-3565 + side, 9.0, az);
+            outsideGroup.add(soulCandelabra);
+        }
+
+        const deaconsLight = new THREE.PointLight(0x6366f1, 3.2, 60);
+        deaconsLight.position.set(-3565, 4.0, -160);
+        outsideGroup.add(deaconsLight);
+
+        this.createFloorSoapstone(-3565, -4.0, -148, "#6366f1", "🕯️ CATHEDRAL OF THE DEEP CLEANSING COURTYARD", "The Archdeacon's soul leaps among the crimson-robed deacons! Cleave through the congregation and interrupt their dark ritual curse clouds!");
+
+        // --------------------------------------------------------------------
+        // 6. DRAGON-AERIE CLOUD PEAK & NESTING SPIRES
+        // Center: (-3595, 52.0, 190) | Elev: +52.0m | Theme: Volcano Cloud Spires, Dragon Nests & Guardian Dragon
+        // --------------------------------------------------------------------
+        const aerieStoneMat = new THREE.MeshStandardMaterial({ color: 0x44403c, roughness: 0.9 });
+        const dragonEggMat = new THREE.MeshStandardMaterial({ color: 0xfca5a5, emissive: 0xef4444, emissiveIntensity: 2.0 });
+        const dragonFlameMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 3.2 });
+
+        // Lofty Cloud Peak Rock Pinnacle
+        const peakPinnacle = new THREE.Mesh(new THREE.CylinderGeometry(26, 32, 6.0, 20), aerieStoneMat);
+        peakPinnacle.position.set(-3595, 49.0, 190);
+        outsideGroup.add(peakPinnacle);
+
+        // 4 Dragon Nest Ring Formations with Glowing Petrified Eggs
+        for (let n = 0; n < 4; n++) {
+            const angle = (n / 4) * Math.PI * 2;
+            const nx = -3595 + Math.cos(angle) * 16;
+            const nz = 190 + Math.sin(angle) * 16;
+
+            const nestRing = new THREE.Mesh(new THREE.TorusGeometry(3.0, 0.6, 6, 16), aerieStoneMat);
+            nestRing.rotation.x = Math.PI / 2;
+            nestRing.position.set(nx, 52.2, nz);
+            outsideGroup.add(nestRing);
+
+            const egg = new THREE.Mesh(new THREE.DodecahedronGeometry(1.6, 0), dragonEggMat);
+            egg.position.set(nx, 53.6, nz);
+            outsideGroup.add(egg);
+        }
+
+        // Swirling Sulfur Vent & Cloud Mist Ring
+        const cloudRing = new THREE.Mesh(new THREE.TorusGeometry(18, 0.8, 8, 24), dragonFlameMat);
+        cloudRing.rotation.x = Math.PI / 2;
+        cloudRing.position.set(-3595, 52.3, 190);
+        outsideGroup.add(cloudRing);
+
+        const dragonLight = new THREE.PointLight(0xef4444, 3.4, 65);
+        dragonLight.position.set(-3595, 58.0, 190);
+        outsideGroup.add(dragonLight);
+
+        this.createFloorSoapstone(-3595, 52.0, 202, "#ef4444", "🐉 DRAGON-AERIE CLOUD PEAK SPIRE", "The Guardian Dragon rains apocalyptic fire from above! Take cover under the rocky overhangs and sever its tail when it lands!");
+
+        // --------------------------------------------------------------------
+        // 7. MOUNTAINTOPS OF THE GIANTS & FROZEN PLATEAU
+        // Center: (-3625, 18.0, -360) | Elev: +18.0m | Theme: Permafrost Snowfield, Giant Corpses & Fire Giant
+        // --------------------------------------------------------------------
+        const frozenPlateauMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.85 });
+        const fellGodFlameMat = new THREE.MeshStandardMaterial({ color: 0xe11d48, emissive: 0xbe123c, emissiveIntensity: 3.2 });
+        const giantRustIronMat = new THREE.MeshStandardMaterial({ color: 0x78350f, metalness: 0.7, roughness: 0.6 });
+
+        // Monumental Permafrost Snowfield Plateau
+        const frostPlatField = new THREE.Mesh(new THREE.BoxGeometry(56, 3.0, 56), frozenPlateauMat);
+        frostPlatField.position.set(-3625, 16.5, -360);
+        outsideGroup.add(frostPlatField);
+
+        // 4 Colossal Petrified Giant Torso Monoliths
+        for (let g = 0; g < 4; g++) {
+            const angle = (g / 4) * Math.PI * 2;
+            const gx = -3625 + Math.cos(angle) * 20;
+            const gz = -360 + Math.sin(angle) * 20;
+
+            const torso = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 3.5, 14.0, 8), frozenPlateauMat);
+            torso.position.set(gx, 24.0, gz);
+            outsideGroup.add(torso);
+
+            const chainLink = new THREE.Mesh(new THREE.TorusGeometry(3.0, 0.6, 6, 14), giantRustIronMat);
+            chainLink.position.set(gx, 32.0, gz);
+            outsideGroup.add(chainLink);
+        }
+
+        // Central Fell God Eye Basin
+        const fellEyeRing = new THREE.Mesh(new THREE.RingGeometry(4, 14, 20), fellGodFlameMat);
+        fellEyeRing.rotation.x = -Math.PI / 2;
+        fellEyeRing.position.set(-3625, 18.05, -360);
+        outsideGroup.add(fellEyeRing);
+
+        const fireGiantLight = new THREE.PointLight(0xe11d48, 3.5, 70);
+        fireGiantLight.position.set(-3625, 26.0, -360);
+        outsideGroup.add(fireGiantLight);
+
+        this.createFloorSoapstone(-3625, 18.0, -348, "#e11d48", "🌋 MOUNTAINTOPS OF THE GIANTS FROZEN PLATEAU", "The Fire Giant rolls across the snowy fields and crushes all with his cauldron dish! Target his wounded left ankle to shatter his brace!");
+
+        // --------------------------------------------------------------------
+        // 8. HALIGTREE ROOTS & GODDESS OF ROT SANCTUARY
+        // Center: (-3655, -32.0, 280) | Elev: -32.0m | Theme: Intertwined Roots, Scarlet Aeonia & Malenia
+        // --------------------------------------------------------------------
+        const ancientRootMat = new THREE.MeshStandardMaterial({ color: 0x3e2723, roughness: 0.9 });
+        const scarletAeoniaMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xe11d48, emissiveIntensity: 3.4 });
+        const unalloyedGoldMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.85, roughness: 0.3 });
+
+        // Monumental Intertwined Ancient Root Basin
+        const rootsBasin = new THREE.Mesh(new THREE.BoxGeometry(54, 3.0, 54), ancientRootMat);
+        rootsBasin.position.set(-3655, -33.5, 280);
+        outsideGroup.add(rootsBasin);
+
+        // Giant Blooming Scarlet Aeonia Bloom Centerpiece
+        const aeoniaCore = new THREE.Mesh(new THREE.SphereGeometry(3.2, 12, 12), scarletAeoniaMat);
+        aeoniaCore.position.set(-3655, -29.0, 280);
+        outsideGroup.add(aeoniaCore);
+
+        // 8 Radiant Aeonia Petals Arching Outward
+        for (let p = 0; p < 8; p++) {
+            const angle = (p / 8) * Math.PI * 2;
+            const px = -3655 + Math.cos(angle) * 7.5;
+            const pz = 280 + Math.sin(angle) * 7.5;
+
+            const petal = new THREE.Mesh(new THREE.DodecahedronGeometry(2.4, 1), scarletAeoniaMat);
+            petal.position.set(px, -28.0, pz);
+            outsideGroup.add(petal);
+
+            const goldPistil = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.5, 5.0, 6), unalloyedGoldMat);
+            goldPistil.position.set(px * 0.8 + (-3655 * 0.2), -26.0, pz * 0.8 + (280 * 0.2));
+            goldPistil.rotation.z = Math.cos(angle) * 0.4;
+            outsideGroup.add(goldPistil);
+        }
+
+        // 6 Gnarled Tree Root Buttresses Arching Overhead
+        for (let r = 0; r < 6; r++) {
+            const angle = (r / 6) * Math.PI * 2;
+            const rx = -3655 + Math.cos(angle) * 22;
+            const rz = 280 + Math.sin(angle) * 22;
+
+            const rootButtress = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 3.8, 18.0, 8), ancientRootMat);
+            rootButtress.position.set(rx, -24.0, rz);
+            rootButtress.rotation.z = Math.cos(angle) * 0.25;
+            outsideGroup.add(rootButtress);
+        }
+
+        const maleniaLight = new THREE.PointLight(0xf43f5e, 3.8, 65);
+        maleniaLight.position.set(-3655, -24.0, 280);
+        outsideGroup.add(maleniaLight);
+
+        this.createFloorSoapstone(-3655, -32.0, 292, "#f43f5e", "🌺 HALIGTREE ROOTS GODDESS OF ROT SANCTUARY", "Malenia's blade dances with blinding elegance! When she ascends into the air, sprint away from her triple Waterfowl flurry, then punish the blooming aeonia explosion!");
     }
 
     createFloorSoapstone(x, y, z, colorHex, title, desc) {

@@ -6176,6 +6176,127 @@ class DarkSoulsCombat {
                 radius: 8.4,
                 spawnPos: { x: -3415, z: 280 },
                 create: (cf, x, z) => cf.createLivingFailures ? cf.createLivingFailures(x, z) : cf.createSoulsborneBoss({ id: 'living_failures', theme: 'dark', bossScale: 4.6 }, x, z)
+            },
+            // === 8 BRAND-NEW APEX OUTSIDE REALM BOSSES (V83 EXPANSION) ===
+            {
+                id: 'outside_iron_golem_battlement_spire',
+                name: 'IRON GOLEM, TITANIC WATCHER OF SEN\'S FORTRESS',
+                title: 'Outside Realm: Sen\'s Fortress High Battlement &bull; Colossal Core Golem, Wind Scythe Axe & Iron Fist Stomp',
+                unlockLocationId: 'outside_iron_golem_battlement_spire',
+                icon: '⚙️',
+                theme: 'stone',
+                bossScale: 5.0,
+                maxHp: 195000,
+                damage: 3520,
+                souls: 27000000,
+                radius: 8.8,
+                spawnPos: { x: -3445, z: -320 },
+                create: (cf, x, z) => cf.createIronGolem ? cf.createIronGolem(x, z) : cf.createSoulsborneBoss({ id: 'iron_golem', theme: 'stone', bossScale: 5.0 }, x, z)
+            },
+            {
+                id: 'outside_crossbreed_priscilla_snowdrift_courtyard',
+                name: 'CROSSBREED PRISCILLA, FLUFFY RECLUSE OF ARIAMIS',
+                title: 'Outside Realm: Painted World Courtyard &bull; Invisibility Blizzard, Lifehunt Scythe & Frostbite Flurry',
+                unlockLocationId: 'outside_crossbreed_priscilla_snowdrift_courtyard',
+                icon: '❄️',
+                theme: 'magic',
+                bossScale: 4.5,
+                maxHp: 188000,
+                damage: 3460,
+                souls: 26000000,
+                radius: 7.8,
+                spawnPos: { x: -3475, z: 260 },
+                create: (cf, x, z) => cf.createCrossbreedPriscilla ? cf.createCrossbreedPriscilla(x, z) : cf.createSoulsborneBoss({ id: 'crossbreed_priscilla', theme: 'magic', bossScale: 4.5 }, x, z)
+            },
+            {
+                id: 'outside_witch_of_hemwick_graveyard_barn',
+                name: 'WITCH OF HEMWICK & MADDENING PHANTOM STALKERS',
+                title: 'Outside Realm: Hemwick Graveyard Barn &bull; Eyeball Encrusted Hag, Teleportation Binding & Mad One Summons',
+                unlockLocationId: 'outside_witch_of_hemwick_graveyard_barn',
+                icon: '🕯️',
+                theme: 'dark',
+                bossScale: 4.3,
+                maxHp: 184000,
+                damage: 3380,
+                souls: 25000000,
+                radius: 7.5,
+                spawnPos: { x: -3505, z: -220 },
+                create: (cf, x, z) => cf.createWitchOfHemwick ? cf.createWitchOfHemwick(x, z) : cf.createSoulsborneBoss({ id: 'witch_of_hemwick', theme: 'dark', bossScale: 4.3 }, x, z)
+            },
+            {
+                id: 'outside_yhorm_profaned_capital_throne',
+                name: 'YHORM THE GIANT, SOVEREIGN OF THE PROFANED CAPITAL',
+                title: 'Outside Realm: Profaned Sunken Throne &bull; Colossal Titan Lord, Great Machete & Burning Profaned Flame',
+                unlockLocationId: 'outside_yhorm_profaned_capital_throne',
+                icon: '👑',
+                theme: 'fire',
+                bossScale: 5.4,
+                maxHp: 205000,
+                damage: 3600,
+                souls: 29000000,
+                radius: 9.6,
+                spawnPos: { x: -3535, z: 340 },
+                create: (cf, x, z) => cf.createYhormTheGiant ? cf.createYhormTheGiant(x, z) : cf.createSoulsborneBoss({ id: 'yhorm_the_giant', theme: 'fire', bossScale: 5.4 }, x, z)
+            },
+            {
+                id: 'outside_deacons_of_the_deep_chapel',
+                name: 'DEACONS OF THE DEEP & ARCHDEACON ROYCE',
+                title: 'Outside Realm: Cleansing Chapel &bull; Swarm of Crimson Robed Clerics, Deep Soul Orbs & Archdeacon Staff',
+                unlockLocationId: 'outside_deacons_of_the_deep_chapel',
+                icon: '🕯️',
+                theme: 'dark',
+                bossScale: 4.6,
+                maxHp: 192000,
+                damage: 3450,
+                souls: 26500000,
+                radius: 8.2,
+                spawnPos: { x: -3565, z: -160 },
+                create: (cf, x, z) => cf.createDeaconsOfTheDeep ? cf.createDeaconsOfTheDeep(x, z) : cf.createSoulsborneBoss({ id: 'deacons_of_the_deep', theme: 'dark', bossScale: 4.6 }, x, z)
+            },
+            {
+                id: 'outside_guardian_dragon_aerie_spires',
+                name: 'GUARDIAN DRAGON OF THE SHATTERED AERIE',
+                title: 'Outside Realm: Cloud Peak Nesting Spires &bull; Crimson Wyvern, Flying Incineration Breath & Tail Whip',
+                unlockLocationId: 'outside_guardian_dragon_aerie_spires',
+                icon: '🐉',
+                theme: 'fire',
+                bossScale: 5.0,
+                maxHp: 194000,
+                damage: 3520,
+                souls: 27500000,
+                radius: 8.8,
+                spawnPos: { x: -3595, z: 190 },
+                create: (cf, x, z) => cf.createGuardianDragon ? cf.createGuardianDragon(x, z) : cf.createSoulsborneBoss({ id: 'guardian_dragon', theme: 'fire', bossScale: 5.0 }, x, z)
+            },
+            {
+                id: 'outside_fire_giant_frozen_plateau',
+                name: 'FIRE GIANT, LAST TITAN OF THE FORBIDDEN PEAKS',
+                title: 'Outside Realm: Frozen Plateau &bull; Colossal Red-Haired Behemoth, Giant Forge Lid Shield & Fell God Chest Eye',
+                unlockLocationId: 'outside_fire_giant_frozen_plateau',
+                icon: '🌋',
+                theme: 'fire',
+                bossScale: 5.6,
+                maxHp: 210000,
+                damage: 3650,
+                souls: 30000000,
+                radius: 10.0,
+                spawnPos: { x: -3625, z: -360 },
+                create: (cf, x, z) => cf.createFireGiant ? cf.createFireGiant(x, z) : cf.createSoulsborneBoss({ id: 'fire_giant', theme: 'fire', bossScale: 5.6 }, x, z)
+            },
+            {
+                id: 'outside_malenia_haligtree_roots_sanctuary',
+                name: 'MALENIA, GODDESS OF ROT (TRUE BLOOM ASCENSION)',
+                title: 'Outside Realm: Haligtree Roots Sanctuary &bull; Prosthetic Hand of Malenia, Waterfowl Dance & Scarlet Aeonia Bloom',
+                unlockLocationId: 'outside_malenia_haligtree_roots_sanctuary',
+                icon: '🌺',
+                theme: 'blood',
+                bossScale: 4.6,
+                maxHp: 208000,
+                damage: 3620,
+                souls: 31000000,
+                radius: 8.5,
+                spawnPos: { x: -3655, z: 280 },
+                create: (cf, x, z) => cf.createMaleniaGoddessOfRot ? cf.createMaleniaGoddessOfRot(x, z) : cf.createSoulsborneBoss({ id: 'malenia_goddess_of_rot', theme: 'blood', bossScale: 4.6 }, x, z)
             }
         ];
     }
@@ -6591,7 +6712,16 @@ class DarkSoulsCombat {
             [-3325.0, -22.0, -160.0], [-3333.0, -22.0, -168.0], [-3317.0, -22.0, -152.0], // Smouldering Lake (Ghru Pyromancers)
             [-3355.0, -8.0, 190.0], [-3363.0, -8.0, 198.0], [-3347.0, -8.0, 182.0],       // Pit of Hollows (Evangelist Preachers)
             [-3385.0, 14.0, -360.0], [-3393.0, 14.0, -368.0], [-3377.0, 14.0, -352.0],   // Debate Parlor Meadow (Lazuli Scholars)
-            [-3415.0, 36.0, 280.0], [-3423.0, 36.0, 288.0], [-3407.0, 36.0, 272.0]        // Astral Clocktower Patio (Enlarged Head Patients)
+            [-3415.0, 36.0, 280.0], [-3423.0, 36.0, 288.0], [-3407.0, 36.0, 272.0],       // Astral Clocktower Patio (Enlarged Head Patients)
+            // 8 Brand-New Outside Ascended Expeditions Patrols (V83 Expansion):
+            [-3445.0, 48.0, -320.0], [-3453.0, 48.0, -328.0], [-3437.0, 48.0, -312.0],   // Sen's Fortress (Manserpent Lightningblades)
+            [-3475.0, 6.0, 260.0], [-3483.0, 6.0, 268.0], [-3467.0, 6.0, 252.0],         // Painted World (Ariamis Phalanx Spearmen)
+            [-3505.0, -14.0, -220.0], [-3513.0, -14.0, -228.0], [-3497.0, -14.0, -212.0], // Hemwick Charnel Lane (Mad One Stalkers)
+            [-3535.0, -28.0, 340.0], [-3543.0, -28.0, 348.0], [-3527.0, -28.0, 332.0],   // Profaned Capital (Gargoyle Lancers)
+            [-3565.0, -4.0, -160.0], [-3573.0, -4.0, -168.0], [-3557.0, -4.0, -152.0],   // Cathedral of the Deep (Grave Warden Kukris)
+            [-3595.0, 52.0, 190.0], [-3603.0, 52.0, 198.0], [-3587.0, 52.0, 182.0],       // Dragon-Aerie (Dragonfang Soldiers)
+            [-3625.0, 18.0, -360.0], [-3633.0, 18.0, -368.0], [-3617.0, 18.0, -352.0],   // Mountaintops of Giants (Zamor Frost Heroes)
+            [-3655.0, -32.0, 280.0], [-3663.0, -32.0, 288.0], [-3647.0, -32.0, 272.0]    // Haligtree Roots (Cleanrot Finlay Knights)
         ];
         outsidePositions.forEach((pos, idx) => {
             const types = [
@@ -6618,7 +6748,7 @@ class DarkSoulsCombat {
                 'skeleton_wheel', 'boreal_outrider', 'fingercreeper', 'bloodfiend_cleaver',
                 'nightjar_tengu', 'golden_envoy', 'church_nightmare', 'ironclad_turtle',
                 'fire_monk_prelate', 'hornsent_inquisitor', 'syan_mirror_squire', 'chaos_fire_harpy',
-                'messmer_fire_knight', 'winter_lantern_brain', 'gargoyle_profaned_herald', 'lothric_knights_greatlance', 'dark_chasm_havel_phantom', 'desert_pyromancer_sorceress', 'yharnam_scourge_werewolf', 'carthus_skeleton_assassin', 'depths_butcher_executioner', 'amana_water_priestess', 'lothric_royal_winged_knight', 'forbidden_woods_snake_host', 'new_londo_darkwraith_knight', 'blighttown_blowdart_hollow', 'yharnam_cloaked_beast_patient', 'moonside_hardhead_spider', 'cathedral_knight_garden', 'alonne_captain_forge', 'yahargul_snatcher_kidnapper', 'divine_horned_warrior', 'yahargul_bell_ringing_woman', 'demon_ruins_taurus_statue', 'purgatory_skeletal_halberdier', 'darkroot_treant_sentinel', 'smouldering_ghru_pyromancer', 'undead_settlement_evangelist', 'raya_lucaria_lazuli_scholar', 'research_hall_enlarged_head'
+                'messmer_fire_knight', 'winter_lantern_brain', 'gargoyle_profaned_herald', 'lothric_knights_greatlance', 'dark_chasm_havel_phantom', 'desert_pyromancer_sorceress', 'yharnam_scourge_werewolf', 'carthus_skeleton_assassin', 'depths_butcher_executioner', 'amana_water_priestess', 'lothric_royal_winged_knight', 'forbidden_woods_snake_host', 'new_londo_darkwraith_knight', 'blighttown_blowdart_hollow', 'yharnam_cloaked_beast_patient', 'moonside_hardhead_spider', 'cathedral_knight_garden', 'alonne_captain_forge', 'yahargul_snatcher_kidnapper', 'divine_horned_warrior', 'yahargul_bell_ringing_woman', 'demon_ruins_taurus_statue', 'purgatory_skeletal_halberdier', 'darkroot_treant_sentinel', 'smouldering_ghru_pyromancer', 'undead_settlement_evangelist', 'raya_lucaria_lazuli_scholar', 'research_hall_enlarged_head', 'sens_manserpent_lightningblade', 'ariamis_phalanx_spearman', 'hemwick_mad_one_stalker', 'profaned_gargoyle_lancer', 'cathedral_grave_warden_kukri', 'dragonfang_soldier_greathammer', 'zamor_hero_frost', 'cleanrot_finlay_spear_scythe'
             ];
             const mType = types[idx % types.length];
             const isGorgon = (mType === 'gorgon_medusa');

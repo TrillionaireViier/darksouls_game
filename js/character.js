@@ -4029,6 +4029,23 @@ class DarkSoulsCharacters {
             return this.createRayaLucariaLazuliScholar(x, z, angle, y, mobDef);
         } else if (type.includes('research_hall_enlarged_head') || type.includes('enlarged_head')) {
             return this.createResearchHallEnlargedHead(x, z, angle, y, mobDef);
+        // === 8 BRAND-NEW BESPOKE 3D MOB DISPATCHES (V83 EXPANSION) ===
+        } else if (type.includes('sens_manserpent_lightningblade') || type.includes('manserpent_lightningblade')) {
+            return this.createSensManserpentLightningblade(x, z, angle, y, mobDef);
+        } else if (type.includes('ariamis_phalanx_spearman') || type.includes('phalanx_spearman')) {
+            return this.createAriamisPhalanxSpearman(x, z, angle, y, mobDef);
+        } else if (type.includes('hemwick_mad_one_stalker') || type.includes('mad_one_stalker')) {
+            return this.createHemwickMadOneStalker(x, z, angle, y, mobDef);
+        } else if (type.includes('profaned_gargoyle_lancer') || type.includes('gargoyle_lancer')) {
+            return this.createProfanedGargoyleLancer(x, z, angle, y, mobDef);
+        } else if (type.includes('cathedral_grave_warden_kukri') || type.includes('grave_warden_kukri')) {
+            return this.createCathedralGraveWardenKukri(x, z, angle, y, mobDef);
+        } else if (type.includes('dragonfang_soldier_greathammer') || type.includes('dragonfang_soldier')) {
+            return this.createDragonfangSoldierGreathammer(x, z, angle, y, mobDef);
+        } else if (type.includes('zamor_hero_frost') || type.includes('zamor_hero')) {
+            return this.createZamorHeroFrost(x, z, angle, y, mobDef);
+        } else if (type.includes('cleanrot_finlay_spear_scythe') || type.includes('cleanrot_finlay')) {
+            return this.createCleanrotFinlaySpearScythe(x, z, angle, y, mobDef);
         }
 
         const root = new THREE.Group();
@@ -33739,6 +33756,881 @@ class DarkSoulsCharacters {
 
         root.scale.set(4.6, 4.6, 4.6);
         root.userData = { bodyGroup, auraLight: failuresAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // ========================================================================
+    // 8 BRAND-NEW BESPOKE 3D MOB ARCHETYPES (V83 EXPANSION)
+    // ========================================================================
+
+    // 1. SEN'S FORTRESS MANSERPENT LIGHTNINGBLADE (Cobra Hood & Lightning Shotel)
+    createSensManserpentLightningblade(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        bodyGroup.position.y = 1.0;
+        root.add(bodyGroup);
+
+        const reptileScaleMat = new THREE.MeshStandardMaterial({ color: 0x14532d, roughness: 0.75 });
+        const yellowLightningMat = new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xeab308, emissiveIntensity: 2.8 });
+        const bronzeArmorMat = new THREE.MeshStandardMaterial({ color: 0x78350f, metalness: 0.7, roughness: 0.4 });
+
+        // Coiling Serpentine Lower Body & Tail
+        const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.7, 2.2, 8), reptileScaleMat);
+        tail.position.set(0, 0.4, -0.4);
+        tail.rotation.x = 0.5;
+        bodyGroup.add(tail);
+
+        // Muscular Reptilian Torso with Bronze Chestpiece
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.65, 1.8, 8), reptileScaleMat);
+        torso.position.y = 1.4;
+        bodyGroup.add(torso);
+
+        const chestPlate = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.0, 0.6), bronzeArmorMat);
+        chestPlate.position.set(0, 1.5, 0.1);
+        bodyGroup.add(chestPlate);
+
+        // Cobra-Hooded Head with Glowing Yellow Slit Eyes
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.45, 8, 8), reptileScaleMat);
+        head.position.set(0, 2.4, 0.2);
+        bodyGroup.add(head);
+
+        const hood = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.9, 0.15), reptileScaleMat);
+        hood.position.set(0, 2.35, 0.05);
+        bodyGroup.add(hood);
+
+        const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.08, 4, 4), yellowLightningMat);
+        eyeL.position.set(-0.2, 2.45, 0.5);
+        bodyGroup.add(eyeL);
+        const eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.08, 4, 4), yellowLightningMat);
+        eyeR.position.set(0.2, 2.45, 0.5);
+        bodyGroup.add(eyeR);
+
+        // Serrated Lightning Flamberge Shotel
+        const shotelShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.7, 6), bronzeArmorMat);
+        shotelShaft.position.set(0.85, 1.3, 0.5);
+        shotelShaft.rotation.x = Math.PI / 4;
+        bodyGroup.add(shotelShaft);
+
+        const shotelBlade = new THREE.Mesh(new THREE.TorusGeometry(0.8, 0.08, 6, 12, Math.PI * 0.75), yellowLightningMat);
+        shotelBlade.position.set(1.0, 1.8, 0.8);
+        shotelBlade.rotation.y = Math.PI / 3;
+        bodyGroup.add(shotelBlade);
+
+        const sparkLight = new THREE.PointLight(0xfde047, 2.5, 16.0);
+        sparkLight.position.set(0.9, 1.8, 0.7);
+        bodyGroup.add(sparkLight);
+
+        root.scale.set(1.6, 1.6, 1.6);
+        root.userData = { bodyGroup, auraLight: sparkLight, hp: (mobDef && mobDef.hp) ? mobDef.hp : 4200 };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 2. ARIAMIS PHALANX SLIME SPEARMAN (Shield Wall & 3 Pike Spears)
+    createAriamisPhalanxSpearman(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        bodyGroup.position.y = 0.85;
+        root.add(bodyGroup);
+
+        const slimeGlossMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.15, metalness: 0.4 });
+        const bronzeShieldMat = new THREE.MeshStandardMaterial({ color: 0x92400e, metalness: 0.8, roughness: 0.4 });
+        const rustedSpearMat = new THREE.MeshStandardMaterial({ color: 0x78716c, metalness: 0.7 });
+
+        // Gelatinous Amorphous Slime Base
+        const slimeCore = new THREE.Mesh(new THREE.SphereGeometry(1.1, 10, 8), slimeGlossMat);
+        slimeCore.scale.set(1.3, 0.8, 1.1);
+        slimeCore.position.y = 0.6;
+        bodyGroup.add(slimeCore);
+
+        // Huge Oxidized Bronze Round Shield
+        const shield = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 0.2, 16), bronzeShieldMat);
+        shield.rotation.x = Math.PI / 2;
+        shield.position.set(0, 0.9, 0.9);
+        bodyGroup.add(shield);
+
+        const shieldBoss = new THREE.Mesh(new THREE.SphereGeometry(0.35, 8, 8), bronzeShieldMat);
+        shieldBoss.position.set(0, 0.9, 1.05);
+        bodyGroup.add(shieldBoss);
+
+        // 3 Thrusting Long Pike Spears Protruding from Shield Edge
+        for (let s = -1; s <= 1; s++) {
+            const spear = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 3.4, 6), rustedSpearMat);
+            spear.rotation.x = Math.PI / 2;
+            spear.rotation.y = s * 0.15;
+            spear.position.set(s * 0.7, 0.9 + s * 0.1, 2.0);
+            bodyGroup.add(spear);
+        }
+
+        const slimeLight = new THREE.PointLight(0x38bdf8, 1.8, 12.0);
+        slimeLight.position.set(0, 1.0, 0.6);
+        bodyGroup.add(slimeLight);
+
+        root.scale.set(1.5, 1.5, 1.5);
+        root.userData = { bodyGroup, auraLight: slimeLight, hp: (mobDef && mobDef.hp) ? mobDef.hp : 3900 };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 3. HEMWICK MAD ONE SHADOW STALKER (Sickle Claws & White Hair)
+    createHemwickMadOneStalker(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        bodyGroup.position.y = 1.05;
+        root.add(bodyGroup);
+
+        const pitchShadowMat = new THREE.MeshStandardMaterial({ color: 0x09090b, roughness: 0.95 });
+        const whiteHairMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.9 });
+        const rustedSickleMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, metalness: 0.75, roughness: 0.35 });
+
+        // Slender Emaciated Shadow Torso
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.45, 2.2, 8), pitchShadowMat);
+        torso.position.y = 1.3;
+        bodyGroup.add(torso);
+
+        // Elongated Shadow Legs
+        for (let l = 0; l < 2; l++) {
+            const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.16, 2.2, 6), pitchShadowMat);
+            leg.position.set((l === 0) ? -0.35 : 0.35, 0.1, 0);
+            bodyGroup.add(leg);
+        }
+
+        // Tangled Wild White Hair Crown
+        const hairMass = new THREE.Mesh(new THREE.ConeGeometry(0.75, 1.8, 8), whiteHairMat);
+        hairMass.rotation.x = Math.PI;
+        hairMass.position.set(0, 2.6, -0.2);
+        bodyGroup.add(hairMass);
+
+        // Glowing Crimson Red Eye Slits
+        const eyeGlow = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.08, 0.1), rustedSickleMat);
+        eyeGlow.position.set(0, 2.45, 0.25);
+        bodyGroup.add(eyeGlow);
+
+        // Dual Jagged Rusted Sickle Hooks
+        for (let h = 0; h < 2; h++) {
+            const side = (h === 0) ? -0.8 : 0.8;
+            const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 1.4, 6), pitchShadowMat);
+            arm.position.set(side, 1.5, 0.3);
+            arm.rotation.x = -Math.PI / 4;
+            bodyGroup.add(arm);
+
+            const sickle = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.06, 6, 12, Math.PI * 0.9), rustedSickleMat);
+            sickle.position.set(side, 1.3, 0.8);
+            sickle.rotation.y = (h === 0) ? 0.3 : -0.3;
+            bodyGroup.add(sickle);
+        }
+
+        const shadowLight = new THREE.PointLight(0x9333ea, 2.6, 16.0);
+        shadowLight.position.set(0, 2.0, 0.4);
+        bodyGroup.add(shadowLight);
+
+        root.scale.set(1.7, 1.7, 1.7);
+        root.userData = { bodyGroup, auraLight: shadowLight, hp: (mobDef && mobDef.hp) ? mobDef.hp : 3800 };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 4. PROFANED CAPITAL GARGOYLE LANCER (Basalt Wings & Flame Lance)
+    createProfanedGargoyleLancer(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        bodyGroup.position.y = 1.1;
+        root.add(bodyGroup);
+
+        const basaltGargoyleMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.85 });
+        const magmaFlameMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 3.2 });
+        const darkHornMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.9 });
+
+        // Chiseled Stone Torso & Gargoyle Legs
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.5, 0.6), basaltGargoyleMat);
+        torso.position.y = 1.4;
+        bodyGroup.add(torso);
+
+        // Horned Demonic Gargoyle Visage
+        const head = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.55, 0.55), basaltGargoyleMat);
+        head.position.set(0, 2.3, 0.15);
+        bodyGroup.add(head);
+
+        const hornL = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.7, 5), darkHornMat);
+        hornL.position.set(-0.3, 2.8, 0.1);
+        hornL.rotation.z = -0.4;
+        bodyGroup.add(hornL);
+        const hornR = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.7, 5), darkHornMat);
+        hornR.position.set(0.3, 2.8, 0.1);
+        hornR.rotation.z = 0.4;
+        bodyGroup.add(hornR);
+
+        // 2 Spreading Chiseled Stone Wings
+        for (let w = 0; w < 2; w++) {
+            const side = (w === 0) ? -1 : 1;
+            const wing = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.8, 0.12), basaltGargoyleMat);
+            wing.position.set(side * 1.2, 1.9, -0.4);
+            wing.rotation.y = side * 0.45;
+            bodyGroup.add(wing);
+        }
+
+        // Long Basalt Flame Lance
+        const lanceShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 3.2, 6), darkHornMat);
+        lanceShaft.position.set(0.7, 1.5, 0.8);
+        lanceShaft.rotation.x = Math.PI / 4;
+        bodyGroup.add(lanceShaft);
+
+        const lanceFlame = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.9, 6), magmaFlameMat);
+        lanceFlame.position.set(0.7, 2.6, 1.9);
+        lanceFlame.rotation.x = Math.PI / 4;
+        bodyGroup.add(lanceFlame);
+
+        const lanceLight = new THREE.PointLight(0xf97316, 2.8, 18.0);
+        lanceLight.position.set(0.7, 2.6, 1.9);
+        bodyGroup.add(lanceLight);
+
+        root.scale.set(1.8, 1.8, 1.8);
+        root.userData = { bodyGroup, auraLight: lanceLight, hp: (mobDef && mobDef.hp) ? mobDef.hp : 4450 };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 5. CATHEDRAL GRAVE WARDEN DUAL-KUKRI (Linen Wrappings & Bleed Kukris)
+    createCathedralGraveWardenKukri(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        bodyGroup.position.y = 0.95;
+        root.add(bodyGroup);
+
+        const mummyLinenMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.85 });
+        const raggedClothMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.9 });
+        const bleedSteelMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, metalness: 0.85, roughness: 0.3 });
+
+        // Wrapped Torso & Ragged Loincloth
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.48, 1.6, 8), mummyLinenMat);
+        torso.position.y = 1.25;
+        bodyGroup.add(torso);
+
+        const skirt = new THREE.Mesh(new THREE.ConeGeometry(0.7, 1.2, 8), raggedClothMat);
+        skirt.position.y = 0.6;
+        bodyGroup.add(skirt);
+
+        // Linen Hood with Shrouded Face
+        const hood = new THREE.Mesh(new THREE.SphereGeometry(0.4, 8, 8), mummyLinenMat);
+        hood.position.set(0, 2.2, 0);
+        bodyGroup.add(hood);
+
+        // Dual Serrated Grave Warden Kukris
+        for (let k = 0; k < 2; k++) {
+            const side = (k === 0) ? -0.65 : 0.65;
+            const kukri = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.1, 0.28), bleedSteelMat);
+            kukri.position.set(side, 1.1, 0.6);
+            kukri.rotation.set(0.4, 0, (k === 0) ? 0.35 : -0.35);
+            bodyGroup.add(kukri);
+        }
+
+        const bleedLight = new THREE.PointLight(0xdc2626, 2.4, 15.0);
+        bleedLight.position.set(0, 1.4, 0.5);
+        bodyGroup.add(bleedLight);
+
+        root.scale.set(1.5, 1.5, 1.5);
+        root.userData = { bodyGroup, auraLight: bleedLight, hp: (mobDef && mobDef.hp) ? mobDef.hp : 3750 };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 6. DRAGONFANG SOLDIER GREATHAMMER (Dragonbone Armor & Petrified Tooth)
+    createDragonfangSoldierGreathammer(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        bodyGroup.position.y = 1.05;
+        root.add(bodyGroup);
+
+        const dragonBoneMat = new THREE.MeshStandardMaterial({ color: 0xd6d3d1, roughness: 0.6, metalness: 0.4 });
+        const hornedHelmMat = new THREE.MeshStandardMaterial({ color: 0x78716c, metalness: 0.75, roughness: 0.35 });
+        const petrifiedToothMat = new THREE.MeshStandardMaterial({ color: 0x57534e, roughness: 0.9 });
+
+        // Heavy Dragonbone Plate Armor Torso
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.6, 0.8), dragonBoneMat);
+        torso.position.y = 1.4;
+        bodyGroup.add(torso);
+
+        // Horned Dragon Crest Helm
+        const helm = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.65, 0.65), hornedHelmMat);
+        helm.position.set(0, 2.35, 0.05);
+        bodyGroup.add(helm);
+
+        const hornCrest = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.8, 6), hornedHelmMat);
+        hornCrest.position.set(0, 2.9, -0.1);
+        hornCrest.rotation.x = -0.3;
+        bodyGroup.add(hornCrest);
+
+        // Massive Petrified Dragon Tooth Greathammer
+        const hammerShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 2.8, 6), dragonBoneMat);
+        hammerShaft.position.set(0.9, 1.5, 0.4);
+        hammerShaft.rotation.x = 0.2;
+        bodyGroup.add(hammerShaft);
+
+        const toothHead = new THREE.Mesh(new THREE.BoxGeometry(0.85, 1.4, 0.85), petrifiedToothMat);
+        toothHead.position.set(0.9, 2.7, 0.6);
+        bodyGroup.add(toothHead);
+
+        const fireLight = new THREE.PointLight(0xef4444, 2.6, 16.0);
+        fireLight.position.set(0.9, 2.7, 0.6);
+        bodyGroup.add(fireLight);
+
+        root.scale.set(1.85, 1.85, 1.85);
+        root.userData = { bodyGroup, auraLight: fireLight, hp: (mobDef && mobDef.hp) ? mobDef.hp : 4600 };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 7. ZAMOR ANCIENT HERO OF THE FROST (Porcelain Mask & Zamor Curved Blade)
+    createZamorHeroFrost(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        bodyGroup.position.y = 1.05;
+        root.add(bodyGroup);
+
+        const zamorSilverMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.85, roughness: 0.3 });
+        const iceBladeMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 2.8 });
+        const whiteMantleMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85 });
+
+        // Slender Silver-Chased Mail Torso
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 1.8, 8), zamorSilverMat);
+        torso.position.y = 1.4;
+        bodyGroup.add(torso);
+
+        // Porcelain Mask & Flowing Silver Hair
+        const mask = new THREE.Mesh(new THREE.SphereGeometry(0.38, 8, 8), zamorSilverMat);
+        mask.position.set(0, 2.4, 0.1);
+        bodyGroup.add(mask);
+
+        const hair = new THREE.Mesh(new THREE.ConeGeometry(0.6, 2.0, 8), whiteMantleMat);
+        hair.position.set(0, 2.1, -0.35);
+        hair.rotation.x = -0.3;
+        bodyGroup.add(hair);
+
+        // Curved Zamor Icy Scimitar
+        const curvedBlade = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.08, 6, 16, Math.PI * 0.7), iceBladeMat);
+        curvedBlade.position.set(0.7, 1.5, 0.5);
+        curvedBlade.rotation.set(0.3, 0.4, 0);
+        bodyGroup.add(curvedBlade);
+
+        const frostLight = new THREE.PointLight(0x38bdf8, 2.8, 18.0);
+        frostLight.position.set(0.7, 1.5, 0.5);
+        bodyGroup.add(frostLight);
+
+        root.scale.set(1.7, 1.7, 1.7);
+        root.userData = { bodyGroup, auraLight: frostLight, hp: (mobDef && mobDef.hp) ? mobDef.hp : 4100 };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 8. CLEANROT KNIGHT FINLAY (Winged Plume, Cleanrot Spear & Halo Scythe)
+    createCleanrotFinlaySpearScythe(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        bodyGroup.position.y = 1.0;
+        root.add(bodyGroup);
+
+        const cleanrotGoldMat = new THREE.MeshStandardMaterial({ color: 0xeab308, metalness: 0.9, roughness: 0.3 });
+        const crimsonCapeMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.75 });
+        const holyGlowMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xca8a04, emissiveIntensity: 2.8 });
+
+        // Fluted Brass/Gold Armor Torso
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.52, 1.7, 8), cleanrotGoldMat);
+        torso.position.y = 1.35;
+        bodyGroup.add(torso);
+
+        // Flowing Crimson Cape
+        const cape = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.8, 0.1), crimsonCapeMat);
+        cape.position.set(0, 1.1, -0.4);
+        cape.rotation.x = 0.2;
+        bodyGroup.add(cape);
+
+        // Winged Plume Knight Helmet
+        const helm = new THREE.Mesh(new THREE.SphereGeometry(0.42, 8, 8), cleanrotGoldMat);
+        helm.position.set(0, 2.35, 0);
+        bodyGroup.add(helm);
+
+        const plume = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.9, 6), crimsonCapeMat);
+        plume.position.set(0, 2.9, -0.15);
+        plume.rotation.x = -0.25;
+        bodyGroup.add(plume);
+
+        // Winged Golden Cleanrot Spear (Right Hand)
+        const spear = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 3.2, 6), cleanrotGoldMat);
+        spear.position.set(0.75, 1.4, 0.4);
+        spear.rotation.x = 0.3;
+        bodyGroup.add(spear);
+
+        // Glowing Golden Halo Scythe (Left Hand)
+        const scytheShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 2.4, 6), cleanrotGoldMat);
+        scytheShaft.position.set(-0.75, 1.2, 0.3);
+        scytheShaft.rotation.x = -0.2;
+        bodyGroup.add(scytheShaft);
+
+        const haloRing = new THREE.Mesh(new THREE.TorusGeometry(0.65, 0.08, 6, 16, Math.PI), holyGlowMat);
+        haloRing.position.set(-0.75, 2.2, 0.3);
+        scytheShaft.add(haloRing);
+
+        const holyLight = new THREE.PointLight(0xfacc15, 3.0, 20.0);
+        holyLight.position.set(0, 1.8, 0.5);
+        bodyGroup.add(holyLight);
+
+        root.scale.set(1.65, 1.65, 1.65);
+        root.userData = { bodyGroup, auraLight: holyLight, hp: (mobDef && mobDef.hp) ? mobDef.hp : 4500 };
+        this.scene.add(root);
+        return root;
+    }
+
+    // ========================================================================
+    // 8 BRAND-NEW APEX OUTSIDE LORDS (V83 EXPANSION)
+    // ========================================================================
+
+    // 1. IRON GOLEM, TITANIC WATCHER OF SEN'S FORTRESS (outside_iron_golem_battlement_spire)
+    createIronGolem(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, 48.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const ironPlateMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.85, roughness: 0.4 });
+        const coreGlowMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xeab308, emissiveIntensity: 3.6 });
+        const stoneGreaveMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8 });
+
+        // Monumental Iron Plate Torso with Exposed Core
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(3.6, 4.4, 2.6), ironPlateMat);
+        torso.position.y = 5.2;
+        bodyGroup.add(torso);
+
+        const core = new THREE.Mesh(new THREE.SphereGeometry(1.1, 10, 10), coreGlowMat);
+        core.position.set(0, 5.2, 1.1);
+        bodyGroup.add(core);
+
+        // Riveted Heavy Greave Legs
+        for (let l = 0; l < 2; l++) {
+            const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 1.2, 4.2, 8), stoneGreaveMat);
+            leg.position.set((l === 0) ? -1.4 : 1.4, 2.1, 0);
+            bodyGroup.add(leg);
+        }
+
+        // Heavy Iron Helmet with Central Slit
+        const helm = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.6, 1.6), ironPlateMat);
+        helm.position.set(0, 8.0, 0);
+        bodyGroup.add(helm);
+
+        const helmSlit = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.25, 0.2), coreGlowMat);
+        helmSlit.position.set(0, 8.0, 0.8);
+        bodyGroup.add(helmSlit);
+
+        // Colossal Iron Golem Cleaver Axe (6m shaft & curved crescent head)
+        const axeShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.25, 6.4, 8), ironPlateMat);
+        axeShaft.position.set(2.8, 5.8, 1.2);
+        axeShaft.rotation.x = 0.3;
+        bodyGroup.add(axeShaft);
+
+        const axeBlade = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.0, 0.35), ironPlateMat);
+        axeBlade.position.set(2.8, 8.4, 1.8);
+        bodyGroup.add(axeBlade);
+
+        const golemAura = new THREE.PointLight(0xfacc15, 8.5, 65.0);
+        golemAura.position.set(0, 5.5, 1.2);
+        bodyGroup.add(golemAura);
+
+        root.scale.set(5.0, 5.0, 5.0);
+        root.userData = { bodyGroup, auraLight: golemAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 2. CROSSBREED PRISCILLA, FLUFFY RECLUSE OF ARIAMIS (outside_crossbreed_priscilla_snowdrift_courtyard)
+    createCrossbreedPriscilla(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, 6.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const pureFurMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85 });
+        const porcelainSkinMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.5 });
+        const frostIceMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 3.0 });
+
+        // Slender Tall Maiden Torso & Flowing Fur Robes
+        const dress = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 2.2, 5.0, 12), pureFurMat);
+        dress.position.y = 2.5;
+        bodyGroup.add(dress);
+
+        // Porcelain Visage & White Hair
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.65, 8, 8), porcelainSkinMat);
+        head.position.set(0, 5.4, 0);
+        bodyGroup.add(head);
+
+        // Huge Fluffy Dragon Tail trailing behind
+        const dragonTail = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 1.4, 5.5, 10), pureFurMat);
+        dragonTail.position.set(0, 1.8, -2.4);
+        dragonTail.rotation.x = -1.1;
+        bodyGroup.add(dragonTail);
+
+        // Deadly Lifehunt Scythe with Curved Silver Frost Blade
+        const scythePole = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 5.8, 6), pureFurMat);
+        scythePole.position.set(1.6, 4.2, 0.8);
+        scythePole.rotation.z = -0.2;
+        bodyGroup.add(scythePole);
+
+        const scytheBlade = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.14, 6, 16, Math.PI * 0.7), frostIceMat);
+        scytheBlade.position.set(2.0, 6.6, 1.2);
+        scytheBlade.rotation.y = Math.PI / 4;
+        bodyGroup.add(scytheBlade);
+
+        const priscillaAura = new THREE.PointLight(0xbae6fd, 8.5, 60.0);
+        priscillaAura.position.set(0, 4.0, 0);
+        bodyGroup.add(priscillaAura);
+
+        root.scale.set(4.5, 4.5, 4.5);
+        root.userData = { bodyGroup, auraLight: priscillaAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 3. WITCH OF HEMWICK & MADDENING PHANTOM STALKERS (outside_witch_of_hemwick_graveyard_barn)
+    createWitchOfHemwick(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, -14.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const sootShawlMat = new THREE.MeshStandardMaterial({ color: 0x271c19, roughness: 0.95 });
+        const eyeballOrbMat = new THREE.MeshStandardMaterial({ color: 0xa855f7, emissive: 0x7e22ce, emissiveIntensity: 3.2 });
+        const rustedSickleMat = new THREE.MeshStandardMaterial({ color: 0x7f1d1d, metalness: 0.75, roughness: 0.4 });
+
+        // Hunched Withered Crone Torso
+        const croneBody = new THREE.Mesh(new THREE.SphereGeometry(1.6, 10, 8), sootShawlMat);
+        croneBody.scale.set(1.2, 1.5, 1.1);
+        croneBody.position.set(0, 2.2, 0);
+        bodyGroup.add(croneBody);
+
+        // 16 Gouged Protruding Eyeballs across Torso and Shawl
+        for (let e = 0; e < 16; e++) {
+            const angle = (e / 16) * Math.PI * 2;
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.22, 6, 6), eyeballOrbMat);
+            eye.position.set(Math.cos(angle) * 1.5, 2.2 + ((e % 3) - 1) * 0.6, Math.sin(angle) * 1.2);
+            bodyGroup.add(eye);
+        }
+
+        // Gnarled Bone-Harvesting Sickle Knife
+        const sickle = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.1, 6, 12, Math.PI * 0.8), rustedSickleMat);
+        sickle.position.set(1.4, 2.0, 0.8);
+        sickle.rotation.y = Math.PI / 3;
+        bodyGroup.add(sickle);
+
+        const hemwickAura = new THREE.PointLight(0xa855f7, 8.0, 55.0);
+        hemwickAura.position.set(0, 2.5, 0);
+        bodyGroup.add(hemwickAura);
+
+        root.scale.set(4.3, 4.3, 4.3);
+        root.userData = { bodyGroup, auraLight: hemwickAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 4. YHORM THE GIANT, SOVEREIGN OF THE PROFANED CAPITAL (outside_yhorm_profaned_capital_throne)
+    createYhormTheGiant(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, -28.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const basaltArmorMat = new THREE.MeshStandardMaterial({ color: 0x1c1917, roughness: 0.85, metalness: 0.3 });
+        const profanedCoreMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 3.8 });
+        const redGlowEyeMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 4.0 });
+
+        // Monumental Armored Basalt Torso
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(4.2, 5.0, 2.8), basaltArmorMat);
+        torso.position.y = 5.8;
+        bodyGroup.add(torso);
+
+        // Blazing Fiery Furnace Ribs
+        for (let r = 0; r < 4; r++) {
+            const rib = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.3, 0.3), profanedCoreMat);
+            rib.position.set(0, 4.4 + r * 0.8, 1.4);
+            bodyGroup.add(rib);
+        }
+
+        // Colossal Great Helm with Horns & Glowing Eye Void
+        const helm = new THREE.Mesh(new THREE.BoxGeometry(2.0, 2.2, 2.0), basaltArmorMat);
+        helm.position.set(0, 9.0, 0.2);
+        bodyGroup.add(helm);
+
+        const eyeVoid = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.35, 0.3), redGlowEyeMat);
+        eyeVoid.position.set(0, 9.0, 1.1);
+        bodyGroup.add(eyeVoid);
+
+        // Massive Heavy Legs
+        for (let l = 0; l < 2; l++) {
+            const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.3, 4.8, 8), basaltArmorMat);
+            leg.position.set((l === 0) ? -1.6 : 1.6, 2.4, 0);
+            bodyGroup.add(leg);
+        }
+
+        // Monumental 7-meter Great Machete
+        const macheteShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.25, 4.5, 6), basaltArmorMat);
+        macheteShaft.position.set(3.0, 5.0, 1.5);
+        macheteShaft.rotation.x = 0.3;
+        bodyGroup.add(macheteShaft);
+
+        const macheteBlade = new THREE.Mesh(new THREE.BoxGeometry(0.4, 4.8, 1.8), profanedCoreMat);
+        macheteBlade.position.set(3.0, 7.8, 2.2);
+        bodyGroup.add(macheteBlade);
+
+        const yhormAura = new THREE.PointLight(0xf97316, 9.5, 70.0);
+        yhormAura.position.set(0, 6.0, 1.2);
+        bodyGroup.add(yhormAura);
+
+        root.scale.set(5.4, 5.4, 5.4);
+        root.userData = { bodyGroup, auraLight: yhormAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 5. DEACONS OF THE DEEP & ARCHDEACON ROYCE (outside_deacons_of_the_deep_chapel)
+    createDeaconsOfTheDeep(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, -4.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const deepBlueChasubleMat = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.7 });
+        const crimsonVestmentMat = new THREE.MeshStandardMaterial({ color: 0x881337, roughness: 0.75 });
+        const archdeaconGoldMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.85, roughness: 0.35 });
+        const deepCandleGlowMat = new THREE.MeshStandardMaterial({ color: 0x6366f1, emissive: 0x4338ca, emissiveIntensity: 3.0 });
+
+        // Central Archdeacon Royce
+        const royceTorso = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.6, 4.6, 10), deepBlueChasubleMat);
+        royceTorso.position.set(0, 2.3, 0);
+        bodyGroup.add(royceTorso);
+
+        // Ornate Tall Mitre Crown
+        const mitre = new THREE.Mesh(new THREE.ConeGeometry(0.8, 2.2, 6), archdeaconGoldMat);
+        mitre.position.set(0, 5.4, 0);
+        bodyGroup.add(mitre);
+
+        // Golden Candlestick Staff with 5 Candle Flames
+        const staff = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 5.4, 6), archdeaconGoldMat);
+        staff.position.set(1.4, 3.2, 0.8);
+        bodyGroup.add(staff);
+
+        for (let c = -2; c <= 2; c++) {
+            const flame = new THREE.Mesh(new THREE.SphereGeometry(0.2, 6, 6), deepCandleGlowMat);
+            flame.position.set(1.4 + c * 0.35, 6.0, 0.8);
+            bodyGroup.add(flame);
+        }
+
+        // 2 Flanking Deacons in Crimson Vestments
+        for (let d = 0; d < 2; d++) {
+            const deacon = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 1.2, 3.8, 8), crimsonVestmentMat);
+            deacon.position.set((d === 0) ? -2.2 : 2.2, 1.9, -0.6);
+            bodyGroup.add(deacon);
+        }
+
+        const deaconsAura = new THREE.PointLight(0x6366f1, 8.5, 65.0);
+        deaconsAura.position.set(0, 4.5, 0.8);
+        bodyGroup.add(deaconsAura);
+
+        root.scale.set(4.6, 4.6, 4.6);
+        root.userData = { bodyGroup, auraLight: deaconsAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 6. GUARDIAN DRAGON OF THE SHATTERED AERIE (outside_guardian_dragon_aerie_spires)
+    createGuardianDragon(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, 52.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const dragonScalesMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.7 });
+        const wingMembraneMat = new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: 0.85 });
+        const fireGulletMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 3.6 });
+
+        // Muscular Dragon Torso & Neck
+        const torso = new THREE.Mesh(new THREE.ConeGeometry(1.6, 4.5, 8), dragonScalesMat);
+        torso.rotation.x = Math.PI / 2;
+        torso.position.set(0, 3.4, 0);
+        bodyGroup.add(torso);
+
+        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 1.2, 3.2, 8), dragonScalesMat);
+        neck.position.set(0, 5.0, 1.8);
+        neck.rotation.x = -0.4;
+        bodyGroup.add(neck);
+
+        // Horned Draconic Head & Fire Gullet
+        const head = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.9, 2.2), dragonScalesMat);
+        head.position.set(0, 6.4, 3.0);
+        bodyGroup.add(head);
+
+        const gullet = new THREE.Mesh(new THREE.SphereGeometry(0.55, 6, 6), fireGulletMat);
+        gullet.position.set(0, 6.2, 3.4);
+        bodyGroup.add(gullet);
+
+        // 2 Spreading 8-meter Bat Wings
+        for (let w = 0; w < 2; w++) {
+            const side = (w === 0) ? -1 : 1;
+            const wing = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.15, 2.4), wingMembraneMat);
+            wing.position.set(side * 3.2, 4.5, 0.2);
+            wing.rotation.z = side * 0.25;
+            bodyGroup.add(wing);
+        }
+
+        // Long Barbed Wyvern Tail
+        const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.8, 5.0, 6), dragonScalesMat);
+        tail.position.set(0, 2.6, -3.2);
+        tail.rotation.x = 1.1;
+        bodyGroup.add(tail);
+
+        const dragonAura = new THREE.PointLight(0xef4444, 9.0, 70.0);
+        dragonAura.position.set(0, 5.5, 1.5);
+        bodyGroup.add(dragonAura);
+
+        root.scale.set(5.0, 5.0, 5.0);
+        root.userData = { bodyGroup, auraLight: dragonAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 7. FIRE GIANT, LAST TITAN OF THE FORBIDDEN PEAKS (outside_fire_giant_frozen_plateau)
+    createFireGiant(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, 18.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const giantFleshMat = new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: 0.9 });
+        const redHairBeardMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.95 });
+        const fellGodEyeMat = new THREE.MeshStandardMaterial({ color: 0xe11d48, emissive: 0xbe123c, emissiveIntensity: 3.8 });
+        const cauldronStoneMat = new THREE.MeshStandardMaterial({ color: 0x374151, roughness: 0.85 });
+
+        // Monumental Primeval Titan Torso
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(4.8, 5.6, 3.4), giantFleshMat);
+        torso.position.y = 5.8;
+        bodyGroup.add(torso);
+
+        // Blazing Eye of the Fell God in Center of Chest
+        const chestEye = new THREE.Mesh(new THREE.SphereGeometry(1.4, 10, 10), fellGodEyeMat);
+        chestEye.position.set(0, 6.0, 1.6);
+        bodyGroup.add(chestEye);
+
+        // Braided Red Beard & Wild Hair
+        const beard = new THREE.Mesh(new THREE.ConeGeometry(1.8, 3.2, 8), redHairBeardMat);
+        beard.position.set(0, 6.8, 1.2);
+        bodyGroup.add(beard);
+
+        // Colossal Stone Cauldron Dish Lid Shield (Left Arm)
+        const cauldronShield = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 0.4, 16), cauldronStoneMat);
+        cauldronShield.rotation.x = Math.PI / 2;
+        cauldronShield.position.set(-3.2, 5.5, 1.4);
+        bodyGroup.add(cauldronShield);
+
+        // Massive Heavy Legs
+        for (let l = 0; l < 2; l++) {
+            const leg = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.5, 4.6, 8), giantFleshMat);
+            leg.position.set((l === 0) ? -1.8 : 1.8, 2.3, 0);
+            bodyGroup.add(leg);
+        }
+
+        const fireGiantAura = new THREE.PointLight(0xe11d48, 10.0, 75.0);
+        fireGiantAura.position.set(0, 6.0, 1.5);
+        bodyGroup.add(fireGiantAura);
+
+        root.scale.set(5.6, 5.6, 5.6);
+        root.userData = { bodyGroup, auraLight: fireGiantAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 8. MALENIA, GODDESS OF ROT (TRUE BLOOM ASCENSION) (outside_malenia_haligtree_roots_sanctuary)
+    createMaleniaGoddessOfRot(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, -32.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const unalloyedGoldMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.9, roughness: 0.25 });
+        const scarletPetalMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xe11d48, emissiveIntensity: 3.5 });
+        const silkDraperyMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, roughness: 0.65 });
+
+        // Slender Celestial Torso & Silk Drapery
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 1.2, 4.4, 10), silkDraperyMat);
+        torso.position.y = 2.6;
+        bodyGroup.add(torso);
+
+        // Winged Gold Helm
+        const helm = new THREE.Mesh(new THREE.SphereGeometry(0.65, 8, 8), unalloyedGoldMat);
+        helm.position.set(0, 5.4, 0);
+        bodyGroup.add(helm);
+
+        for (let w = 0; w < 2; w++) {
+            const side = (w === 0) ? -0.8 : 0.8;
+            const wingFeather = new THREE.Mesh(new THREE.ConeGeometry(0.2, 1.6, 6), unalloyedGoldMat);
+            wingFeather.position.set(side, 6.2, 0);
+            wingFeather.rotation.z = (w === 0) ? 0.35 : -0.35;
+            bodyGroup.add(wingFeather);
+        }
+
+        // Shimmering Scarlet Aeonia Butterfly Wings (4 spreading petals)
+        for (let p = 0; p < 4; p++) {
+            const angle = (p / 4) * Math.PI * 2;
+            const wingPetal = new THREE.Mesh(new THREE.DodecahedronGeometry(1.8, 1), scarletPetalMat);
+            wingPetal.position.set(Math.cos(angle) * 2.8, 4.8 + Math.sin(angle) * 1.4, -0.6);
+            bodyGroup.add(wingPetal);
+        }
+
+        // 3.5m Hand of Malenia Katana (Right Prosthetic Arm)
+        const prostheticArm = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 2.4, 6), unalloyedGoldMat);
+        prostheticArm.position.set(1.4, 3.4, 0.4);
+        prostheticArm.rotation.x = 0.4;
+        bodyGroup.add(prostheticArm);
+
+        const katanaBlade = new THREE.Mesh(new THREE.BoxGeometry(0.08, 4.2, 0.25), unalloyedGoldMat);
+        katanaBlade.position.set(1.8, 4.2, 2.2);
+        katanaBlade.rotation.x = Math.PI / 3;
+        bodyGroup.add(katanaBlade);
+
+        const maleniaAura = new THREE.PointLight(0xf43f5e, 9.5, 75.0);
+        maleniaAura.position.set(0, 4.5, 0.5);
+        bodyGroup.add(maleniaAura);
+
+        root.scale.set(4.6, 4.6, 4.6);
+        root.userData = { bodyGroup, auraLight: maleniaAura };
         this.scene.add(root);
         return root;
     }
