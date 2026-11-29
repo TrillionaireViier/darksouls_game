@@ -67,7 +67,7 @@ Use the **⚔️ BOSS ROSTER** button or the **Bonfire Altar** to challenge any 
    - *Abilities*: Relentless 3-hit flaming sword flurry, 360° radiant Sunlight Burst shockwave (`playSunlightFlame()`), lunging flame thrust.
    - *Reward*: 20,000 Souls
 
-### 🌲 Outside Realm Apex Bosses & 369 Legendary Boss Roster
+### 🌲 Outside Realm Apex Bosses & 377 Legendary Boss Roster
 Traverse beyond the West Courtyard Gatehouse into the expansive Outside wilderness to challenge 281 legendary bosses across all Soulsborne eras:
 - **Maliketh, The Black Blade (Маликейт Черный Клинок)** — Abyssal Eclipse Chasm
   - Wolf-beast anatomy in golden dragon plate, wielding the colossal Destined Death Greatsword radiating crimson-black vortex waves.
@@ -276,7 +276,27 @@ Encounter newly crafted, fully rigged Three.js procedural 3D creatures with cust
 
 ## 🌲 Outside Realm Expeditions & Apex Lords (649 Fast-Travel Locations & 173 Outside Zones)
 
-The outside world beyond the Royal Citadel gates spans over 4,200 meters of primeval terrain, ancient archtree forests, volcanic calderas, and abyssal ruins, featuring 157 bespoke Outside locations, 156 active mob patrols, and 118 apex Soulsborne lords:
+The outside world beyond the Royal Citadel gates spans over 4,500 meters of primeval terrain, ancient archtree forests, volcanic calderas, and abyssal ruins, featuring 157 bespoke Outside locations, 156 active mob patrols, and 118 apex Soulsborne lords:
+
+### 🌟 8 Brand-New Bespoke 3D Mob Archetypes (V86 Expansion)
+- **Ancestral Follower Shaman**: Horned woodland beast-man clad in fur pelt with sweeping deer antlers channeling ancestral spirit arrows from a horned greatbow.
+- **Ghostflame Skeletal Bird**: Skeletal scavenger bird with glowing cyan eye fires and exposed ribcage swooping down with razor bone talons.
+- **Curseblade Shadow Dancer**: Agile horned ascetic dancer wearing a golden smiling demon mask lunging with dual spinning circular chakram scythes.
+- **Catacomb Grave Warden Skeleton**: Heavy armored skeletal guardian wearing an iron spiked collar and iron coif brandishing dual curved executioner cleavers.
+- **Hornsent Inquisitor Phantom**: Spectral inquisitor in pleated gold vestments and multi-needle mask thrusting with a glowing holy candle rapier.
+- **Fingercreeper Broodling**: Creepy eight-jointed severed pale hand adorned with golden rings skittering across floors to strangle prey.
+- **Spectral Skeleton Rower**: Translucent cyan waterlogged skeleton wielding a heavy splintered ship oar dripping with spectral fen brine.
+- **Vulgar Militia Beast-Hunter**: Diminutive rogue hunter wearing a wide iron kettle helm and green hood wielding a vicious serrated saw-hook halberd.
+
+### 👑 8 Brand-New Apex Outside Lords & Arenas (V86 Expansion)
+- **Regal Ancestor Spirit, Spectral God of the Underground (outside_regal_ancestor_spirit_hallowed_grounds)**: Siofra Ancestral Woods & Hallowed Horn Grounds (-48.0m) &bull; Colossal cerulean spectral stag crowned with branching crystalline antlers soaring through celestial air and channeling ghostflame breath.
+- **Death Rite Bird, Herald of the Ancient Ghostflame (outside_death_rite_bird_ghostflame_vale)**: Mountaintops Consecrated Vale & Ghostflame Pyre (+38.0m) &bull; Titanic skeletal avian horror with predatory skull and turquoise eye fires wielding the jagged Death's Poker and explosive ghostflame ignition.
+- **Curseblade Labirith, Dancing Ascetic of the Hornsent (outside_curseblade_labirith_mist_catacomb)**: Gravesite Plain Mist Labyrinth (-16.0m) &bull; Sinister horned ascetic in a golden lion mask performing relentless acrobatic leap cyclones with dual giant circular chakram scythes.
+- **Death Knight, Paragon of the Surrogate Prince (outside_death_knight_catacombs_sanctuary)**: Fog Rift Catacombs Crypt (-36.0m) &bull; Towering champion in antique eagle-crested golden armor wielding dual golden lightning war axes crackling with Death's golden lightning.
+- **Jori, Elder Inquisitor of the Abyssal Woods (outside_jori_elder_inquisitor_shrine)**: Darklight Church of Inquisitor (-24.0m) &bull; Grotesque hunchbacked inquisitor in golden multi-horned vestments swinging the monumental Great Barbed Candle staff and golden spiral arcs.
+- **Count Ymir, High Priest of the Finger Cradle (outside_count_ymir_manus_metyr_cathedral)**: Cathedral of Manus Metyr Altar (+28.0m) &bull; Astrological high priest in midnight-indigo velvet robes with celestial brass headdress casting Fleeting Microcosm gravitational vortexes.
+- **Tibia Mariner, Voyager of the Dead (outside_tibia_mariner_spectral_graves)**: Wyndham Ruined Basin Fen (-14.0m) &bull; Spectral skeletal voyager standing in an ornate ghost barge rowing with a heavy bone oar and summoning colossal laser skeleton giants.
+- **Black Blade Kindred, Guardian of Destined Death (outside_black_blade_kindred_bestial_sanctum)**: Dragonbarrow Bestial Sanctum Plaza (+46.0m) &bull; Titanic basalt stone gargoyle with jagged obsidian wings wielding the colossal Black Blade Halberd radiating red-black Destined Death vortexes.
 
 ### 🌟 8 Brand-New Bespoke 3D Mob Archetypes (V85 Expansion)
 - **Imperious Grave Warden Colossus**: Heavy stone armor plate, slitted bucket helm, dual stone tower greatshields, spiked halberd on back, and cyan soul lantern on belt.

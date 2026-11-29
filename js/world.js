@@ -1047,8 +1047,41 @@ class DarkSoulsWorld {
             return -2.0;
         }
 
-        // 5b. Outside Realm & Extended Expeditions: x in [-4250, -28], z in [-1850, 1850]
-        if (x >= -4250 && x <= -28 && z >= -1850 && z <= 1850) {
+        // 5b. Outside Realm & Extended Expeditions: x in [-4550, -28], z in [-1950, 1950]
+        if (x >= -4550 && x <= -28 && z >= -1950 && z <= 1950) {
+            // === 8 BRAND-NEW ASCENDED OUTSIDE REALM EXPEDITIONS (V86 EXPANSION) ===
+            // 1. Siofra Ancestral Woods & Hallowed Horn Grounds (outside_regal_ancestor_spirit_hallowed_grounds) (elev: -48.0m)
+            if (x >= -4260 && x <= -4170 && z >= -365 && z <= -275) {
+                return -48.0;
+            }
+            // 2. Mountaintops Consecrated Vale & Ghostflame Pyre (outside_death_rite_bird_ghostflame_vale) (elev: +38.0m)
+            if (x >= -4290 && x <= -4200 && z >= 195 && z <= 285) {
+                return 38.0;
+            }
+            // 3. Gravesite Plain & Looming Mist Labyrinth (outside_curseblade_labirith_mist_catacomb) (elev: -16.0m)
+            if (x >= -4320 && x <= -4230 && z >= -305 && z <= -215) {
+                return -16.0;
+            }
+            // 4. Fog Rift Catacombs & Golden Lightning Crypt (outside_death_knight_catacombs_sanctuary) (elev: -36.0m)
+            if (x >= -4350 && x <= -4260 && z >= 265 && z <= 355) {
+                return -36.0;
+            }
+            // 5. Darklight Sanctuary & Church of the Inquisitor (outside_jori_elder_inquisitor_shrine) (elev: -24.0m)
+            if (x >= -4380 && x <= -4290 && z >= -225 && z <= -135) {
+                return -24.0;
+            }
+            // 6. Cathedral of Manus Metyr & Celestial Finger Altar (outside_count_ymir_manus_metyr_cathedral) (elev: +28.0m)
+            if (x >= -4410 && x <= -4320 && z >= 165 && z <= 255) {
+                return 28.0;
+            }
+            // 7. Wyndham Ruined Basin & Spectral Mist Fen (outside_tibia_mariner_spectral_graves) (elev: -14.0m)
+            if (x >= -4440 && x <= -4350 && z >= -365 && z <= -275) {
+                return -14.0;
+            }
+            // 8. Dragonbarrow Cliffs & Bestial Sanctum Plaza (outside_black_blade_kindred_bestial_sanctum) (elev: +46.0m)
+            if (x >= -4470 && x <= -4380 && z >= 225 && z <= 315) {
+                return 46.0;
+            }
             // === 8 BRAND-NEW ASCENDED OUTSIDE REALM EXPEDITIONS (V85 EXPANSION) ===
             // 1. Undead Crypt & Sovereign's Throne of Ash (outside_vendrick_undead_crypt_throne) (elev: -28.0m)
             if (x >= -4020 && x <= -3930 && z >= -365 && z <= -275) {
@@ -4360,6 +4393,7 @@ class DarkSoulsWorld {
         this.buildEightAscendedOutsideExpeditionsV83(outsideGroup);
         this.buildEightAscendedOutsideExpeditionsV84(outsideGroup);
         this.buildEightAscendedOutsideExpeditionsV85(outsideGroup);
+        this.buildEightAscendedOutsideExpeditionsV86(outsideGroup);
 
         this.scene.add(outsideGroup);
     }
@@ -10971,6 +11005,370 @@ class DarkSoulsWorld {
         // Archdragon Waypoint
         this.createWaypointAltar(-4185, 44.0, 245, "Archdragon Peak & Sun-Scorched Bell Colonnade", 0xf97316, outsideGroup, true,
             "Ancient Wyvern, Behemoth of Archdragon Peak... Scale the stone gantry ruins to deliver a devastating plunging attack!");
+    }
+
+    buildEightAscendedOutsideExpeditionsV86(outsideGroup) {
+        // ====================================================================
+        // 8 BRAND-NEW ASCENDED OUTSIDE REALM EXPEDITIONS (V86 EXPANSION)
+        // ====================================================================
+
+        // --------------------------------------------------------------------
+        // 1. SIOFRA ANCESTRAL WOODS & HALLOWED HORN GROUNDS
+        // Center: (-4215, -48.0, -320) | Elev: -48.0m | Theme: Spectral Cerulean Moss, Stone Horn Monoliths & Regal Ancestor Spirit
+        // --------------------------------------------------------------------
+        const ancestralStoneMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.9, metalness: 0.2 });
+        const spiritHornMat = new THREE.MeshStandardMaterial({ color: 0x67e8f9, roughness: 0.3, metalness: 0.7, emissive: 0x0891b2, emissiveIntensity: 0.8 });
+        const ghostflameBlueMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 3.0 });
+        const azureMossMat = new THREE.MeshStandardMaterial({ color: 0x064e3b, roughness: 0.95 });
+
+        // Vast Circular Horn Altar Platform
+        const ancestralDais = new THREE.Mesh(new THREE.CylinderGeometry(28, 30, 4.0, 16), ancestralStoneMat);
+        ancestralDais.position.set(-4215, -50.0, -320);
+        ancestralDais.receiveShadow = true;
+        outsideGroup.add(ancestralDais);
+
+        // Ring of Cerulean Spirit Moss
+        const mossRing = new THREE.Mesh(new THREE.RingGeometry(18, 26, 16), azureMossMat);
+        mossRing.rotation.x = -Math.PI / 2;
+        mossRing.position.set(-4215, -47.95, -320);
+        outsideGroup.add(mossRing);
+
+        // 8 Spiraling Giant Stone Horn Monoliths with Turquoise Ghostflame
+        for (let h = 0; h < 8; h++) {
+            const angle = (h / 8) * Math.PI * 2;
+            const hx = -4215 + Math.cos(angle) * 22;
+            const hz = -320 + Math.sin(angle) * 22;
+
+            const hornBase = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 2.0, 10.0, 8), ancestralStoneMat);
+            hornBase.position.set(hx, -43.0, hz);
+            outsideGroup.add(hornBase);
+
+            const hornTip = new THREE.Mesh(new THREE.ConeGeometry(1.2, 8.0, 6), spiritHornMat);
+            hornTip.position.set(hx + Math.cos(angle) * 1.5, -34.0, hz + Math.sin(angle) * 1.5);
+            hornTip.rotation.z = Math.sin(angle) * 0.35;
+            outsideGroup.add(hornTip);
+
+            const spiritFire = new THREE.Mesh(new THREE.SphereGeometry(1.0, 8, 8), ghostflameBlueMat);
+            spiritFire.position.set(hx, -37.5, hz);
+            outsideGroup.add(spiritFire);
+        }
+
+        // Ancestral Waypoint Altar
+        this.createWaypointAltar(-4215, -48.0, -295, "Siofra Ancestral Woods & Hallowed Horn Grounds", 0x38bdf8, outsideGroup, true,
+            "Regal Ancestor Spirit, Spectral God of the Underground... Evade its soaring celestial stag leaps and strike during its spirit breath recovery!");
+
+        // --------------------------------------------------------------------
+        // 2. MOUNTAINTOPS CONSECRATED VALE & GHOSTFLAME PYRE
+        // Center: (-4245, 38.0, 240) | Elev: +38.0m | Theme: Blighted Permafrost, Charred Bone Totems & Death Rite Bird
+        // --------------------------------------------------------------------
+        const permafrostMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.85, metalness: 0.3 });
+        const charredBoneMat = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.95 });
+        const deathflameGlowMat = new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x06b6d4, emissiveIntensity: 3.2 });
+        const graveAshMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 1.0 });
+
+        // Monumental Frost-Cracked Stone Pyre Dais
+        const pyreDais = new THREE.Mesh(new THREE.CylinderGeometry(26, 28, 4.0, 12), permafrostMat);
+        pyreDais.position.set(-4245, 36.0, 240);
+        pyreDais.receiveShadow = true;
+        outsideGroup.add(pyreDais);
+
+        // Ash Circle
+        const ashDisc = new THREE.Mesh(new THREE.CircleGeometry(16, 16), graveAshMat);
+        ashDisc.rotation.x = -Math.PI / 2;
+        ashDisc.position.set(-4245, 38.05, 240);
+        outsideGroup.add(ashDisc);
+
+        // 6 Charred Bone Totem Obelisks
+        for (let b = 0; b < 6; b++) {
+            const angle = (b / 6) * Math.PI * 2;
+            const bx = -4245 + Math.cos(angle) * 20;
+            const bz = 240 + Math.sin(angle) * 20;
+
+            const totem = new THREE.Mesh(new THREE.BoxGeometry(2.4, 14.0, 2.4), charredBoneMat);
+            totem.position.set(bx, 45.0, bz);
+            outsideGroup.add(totem);
+
+            const ribSpikes = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.25, 6, 8), charredBoneMat);
+            ribSpikes.position.set(bx, 48.0, bz);
+            ribSpikes.rotation.x = Math.PI / 2;
+            outsideGroup.add(ribSpikes);
+
+            const pyreFire = new THREE.Mesh(new THREE.OctahedronGeometry(1.2), deathflameGlowMat);
+            pyreFire.position.set(bx, 53.5, bz);
+            outsideGroup.add(pyreFire);
+        }
+
+        // Ghostflame Waypoint Altar
+        this.createWaypointAltar(-4245, 38.0, 215, "Mountaintops Consecrated Vale & Ghostflame Pyre", 0x22d3ee, outsideGroup, true,
+            "Death Rite Bird, Herald of the Ancient Ghostflame... Dodge its soaring divebomb talon strikes and roll clear of sweeping Ghostflame Ignition trails!");
+
+        // --------------------------------------------------------------------
+        // 3. GRAVESITE PLAIN & LOOMING MIST LABYRINTH
+        // Center: (-4275, -16.0, -260) | Elev: -16.0m | Theme: Swirling Hornsent Prayer Mist & Curseblade Labirith
+        // --------------------------------------------------------------------
+        const hornsentCobbleMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.8, metalness: 0.2 });
+        const ceremonialGoldMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.4, metalness: 0.8 });
+        const cursebladeAmberMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xb45309, emissiveIntensity: 2.4 });
+
+        // Octagonal Flagstone Mist Arena
+        const labirithDais = new THREE.Mesh(new THREE.CylinderGeometry(27, 29, 3.5, 8), hornsentCobbleMat);
+        labirithDais.position.set(-4275, -17.75, -260);
+        labirithDais.receiveShadow = true;
+        outsideGroup.add(labirithDais);
+
+        // 8 Spiraling Hornsent Prayer Pillars with Ceremonial Chakram Rings
+        for (let p = 0; p < 8; p++) {
+            const angle = (p / 8) * Math.PI * 2;
+            const px = -4275 + Math.cos(angle) * 21;
+            const pz = -260 + Math.sin(angle) * 21;
+
+            const pillar = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.6, 12.0, 8), hornsentCobbleMat);
+            pillar.position.set(px, -10.0, pz);
+            outsideGroup.add(pillar);
+
+            const chakramRing = new THREE.Mesh(new THREE.TorusGeometry(1.4, 0.2, 8, 16), ceremonialGoldMat);
+            chakramRing.position.set(px, -3.0, pz);
+            chakramRing.rotation.y = angle;
+            outsideGroup.add(chakramRing);
+
+            const prayerFlame = new THREE.Mesh(new THREE.SphereGeometry(0.85, 8, 8), cursebladeAmberMat);
+            prayerFlame.position.set(px, -3.0, pz);
+            outsideGroup.add(prayerFlame);
+        }
+
+        // Curseblade Waypoint Altar
+        this.createWaypointAltar(-4275, -16.0, -235, "Gravesite Plain & Looming Mist Labyrinth", 0xf59e0b, outsideGroup, true,
+            "Curseblade Labirith, Dancing Ascetic of the Hornsent... Guard against continuous spinning chakram cyclones and punish after airborne slam!");
+
+        // --------------------------------------------------------------------
+        // 4. FOG RIFT CATACOMBS & GOLDEN LIGHTNING CRYPT
+        // Center: (-4305, -36.0, 310) | Elev: -36.0m | Theme: Subterranean Basalt Tomb & Death Knight
+        // --------------------------------------------------------------------
+        const catacombBasaltMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.85, metalness: 0.3 });
+        const deathKnightGoldMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.3, metalness: 0.85 });
+        const goldenLightningGlowMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xeab308, emissiveIntensity: 3.5 });
+
+        // Monumental Sarcophagus Crypt Dais
+        const cryptDais = new THREE.Mesh(new THREE.BoxGeometry(46, 4.0, 46), catacombBasaltMat);
+        cryptDais.position.set(-4305, -38.0, 310);
+        cryptDais.receiveShadow = true;
+        outsideGroup.add(cryptDais);
+
+        // 4 Grand Sarcophagi of the Surrogate Prince
+        const sarcOffsets = [
+            [-12, -12], [12, -12], [-12, 12], [12, 12]
+        ];
+        sarcOffsets.forEach(([sx, sz]) => {
+            const sarc = new THREE.Mesh(new THREE.BoxGeometry(4.0, 3.2, 7.5), catacombBasaltMat);
+            sarc.position.set(-4305 + sx, -34.4, 310 + sz);
+            outsideGroup.add(sarc);
+
+            const crest = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.4, 5.0), deathKnightGoldMat);
+            crest.position.set(-4305 + sx, -32.6, 310 + sz);
+            outsideGroup.add(crest);
+        });
+
+        // 4 Gilded Lightning Pylon Spires
+        const pylonOffsets = [
+            [-18, 0], [18, 0], [0, -18], [0, 18]
+        ];
+        pylonOffsets.forEach(([px, pz]) => {
+            const pylon = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.8, 16.0, 6), catacombBasaltMat);
+            pylon.position.set(-4305 + px, -28.0, 310 + pz);
+            outsideGroup.add(pylon);
+
+            const lightningGem = new THREE.Mesh(new THREE.OctahedronGeometry(1.2), goldenLightningGlowMat);
+            lightningGem.position.set(-4305 + px, -18.5, 310 + pz);
+            outsideGroup.add(lightningGem);
+        });
+
+        // Death Knight Waypoint Altar
+        this.createWaypointAltar(-4305, -36.0, 285, "Fog Rift Catacombs & Golden Lightning Crypt", 0xfacc15, outsideGroup, true,
+            "Death Knight, Paragon of the Surrogate Prince... Watch for instant golden lightning blink dashes and roll backward from twin-axe whirlwinds!");
+
+        // --------------------------------------------------------------------
+        // 5. DARKLIGHT SANCTUARY & CHURCH OF THE INQUISITOR
+        // Center: (-4335, -24.0, -180) | Elev: -24.0m | Theme: Sunken Timber Church & Jori Elder Inquisitor
+        // --------------------------------------------------------------------
+        const rottenTimberMat = new THREE.MeshStandardMaterial({ color: 0x3f2d20, roughness: 0.95 });
+        const barbedCandleGoldMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.45, metalness: 0.75 });
+        const sacredHaloMat = new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xca8a04, emissiveIntensity: 2.8 });
+
+        // Cruciform Wooden Church Hall Floor
+        const churchFloor = new THREE.Mesh(new THREE.BoxGeometry(48, 3.0, 36), rottenTimberMat);
+        churchFloor.position.set(-4335, -25.5, -180);
+        churchFloor.receiveShadow = true;
+        outsideGroup.add(churchFloor);
+
+        // 6 Heavy Rotten Oak Pew Rows
+        for (let r = -2; r <= 2; r++) {
+            if (r === 0) continue;
+            const pewL = new THREE.Mesh(new THREE.BoxGeometry(10, 1.8, 2.0), rottenTimberMat);
+            pewL.position.set(-4335 - 10, -23.1, -180 + r * 6);
+            outsideGroup.add(pewL);
+
+            const pewR = new THREE.Mesh(new THREE.BoxGeometry(10, 1.8, 2.0), rottenTimberMat);
+            pewR.position.set(-4335 + 10, -23.1, -180 + r * 6);
+            outsideGroup.add(pewR);
+        }
+
+        // 8 Giant Barbed Candlestick Sconces with Radiant Holy Flames
+        for (let c = 0; c < 8; c++) {
+            const angle = (c / 8) * Math.PI * 2;
+            const cx = -4335 + Math.cos(angle) * 19;
+            const cz = -180 + Math.sin(angle) * 14;
+
+            const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.7, 8.0, 8), barbedCandleGoldMat);
+            stick.position.set(cx, -20.0, cz);
+            outsideGroup.add(stick);
+
+            const candleFlame = new THREE.Mesh(new THREE.SphereGeometry(0.7, 8, 8), sacredHaloMat);
+            candleFlame.position.set(cx, -15.5, cz);
+            outsideGroup.add(candleFlame);
+        }
+
+        // Inquisitor Waypoint Altar
+        this.createWaypointAltar(-4335, -24.0, -155, "Darklight Sanctuary & Church of the Inquisitor", 0xfde047, outsideGroup, true,
+            "Jori, Elder Inquisitor of the Abyssal Woods... Close the distance rapidly to disrupt his golden spiral incantation volleys and phantom summons!");
+
+        // --------------------------------------------------------------------
+        // 6. CATHEDRAL OF MANUS METYR & CELESTIAL FINGER ALTAR
+        // Center: (-4365, 28.0, 210) | Elev: +28.0m | Theme: Midnight Indigo Rotunda & Count Ymir
+        // --------------------------------------------------------------------
+        const midnightMarbleMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.35, metalness: 0.75 });
+        const celestialBrassMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.3, metalness: 0.85 });
+        const cosmicPurpleGlowMat = new THREE.MeshStandardMaterial({ color: 0xc084fc, emissive: 0x7e22ce, emissiveIntensity: 3.2 });
+        const starOrbMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 2.8 });
+
+        // Monumental Indigo Rotunda Dais
+        const rotundaDais = new THREE.Mesh(new THREE.CylinderGeometry(27, 29, 3.5, 24), midnightMarbleMat);
+        rotundaDais.position.set(-4365, 26.25, 210);
+        rotundaDais.receiveShadow = true;
+        outsideGroup.add(rotundaDais);
+
+        // 6 Celestial Armillary Sphere Arches with Floating Cosmic Orbs
+        for (let a = 0; a < 6; a++) {
+            const angle = (a / 6) * Math.PI * 2;
+            const ax = -4365 + Math.cos(angle) * 21;
+            const az = 210 + Math.sin(angle) * 21;
+
+            const pillar = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.4, 12.0, 8), midnightMarbleMat);
+            pillar.position.set(ax, 34.0, az);
+            outsideGroup.add(pillar);
+
+            const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.0, 0.2, 8, 20), celestialBrassMat);
+            ring1.position.set(ax, 41.5, az);
+            outsideGroup.add(ring1);
+
+            const ring2 = new THREE.Mesh(new THREE.TorusGeometry(1.4, 0.18, 8, 20), celestialBrassMat);
+            ring2.position.set(ax, 41.5, az);
+            ring2.rotation.x = Math.PI / 2;
+            outsideGroup.add(ring2);
+
+            const cosmicCenter = new THREE.Mesh(new THREE.SphereGeometry(0.85, 12, 12), cosmicPurpleGlowMat);
+            cosmicCenter.position.set(ax, 41.5, az);
+            outsideGroup.add(cosmicCenter);
+        }
+
+        // Central High Priest Astral Lectern
+        const lecternCenter = new THREE.Mesh(new THREE.CylinderGeometry(2.5, 3.2, 3.0, 8), celestialBrassMat);
+        lecternCenter.position.set(-4365, 29.5, 210);
+        outsideGroup.add(lecternCenter);
+
+        const microcosmOrb = new THREE.Mesh(new THREE.SphereGeometry(1.2, 16, 16), starOrbMat);
+        microcosmOrb.position.set(-4365, 32.2, 210);
+        outsideGroup.add(microcosmOrb);
+
+        // Ymir Waypoint Altar
+        this.createWaypointAltar(-4365, 28.0, 185, "Cathedral of Manus Metyr & Celestial Finger Altar", 0xc084fc, outsideGroup, true,
+            "Count Ymir, High Priest of the Finger Cradle... Evade his Fleeting Microcosm gravitational implosion and sever his fingerling guardians!");
+
+        // --------------------------------------------------------------------
+        // 7. WYNDHAM RUINED BASIN & SPECTRAL MIST FEN
+        // Center: (-4395, -14.0, -320) | Elev: -14.0m | Theme: Sunken Wetland Brine, Shipwrecks & Tibia Mariner
+        // --------------------------------------------------------------------
+        const marshPeatMat = new THREE.MeshStandardMaterial({ color: 0x1c1917, roughness: 0.95 });
+        const murkyWaterMat = new THREE.MeshStandardMaterial({ color: 0x064e3b, roughness: 0.1, metalness: 0.8, transparent: true, opacity: 0.85 });
+        const shipWoodMat = new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.85 });
+        const ghostBrineGlowMat = new THREE.MeshStandardMaterial({ color: 0x5eead4, emissive: 0x0d9488, emissiveIntensity: 2.6 });
+
+        // Sunken Wetland Basin Basin
+        const marshBasin = new THREE.Mesh(new THREE.CylinderGeometry(28, 30, 3.5, 16), marshPeatMat);
+        marshBasin.position.set(-4395, -15.75, -320);
+        marshBasin.receiveShadow = true;
+        outsideGroup.add(marshBasin);
+
+        // Shimmering Murky Water Pool
+        const swampWater = new THREE.Mesh(new THREE.CircleGeometry(24, 16), murkyWaterMat);
+        swampWater.rotation.x = -Math.PI / 2;
+        swampWater.position.set(-4395, -13.9, -320);
+        outsideGroup.add(swampWater);
+
+        // 6 Rotting Oak Ship Masts with Ghost Lanterns
+        for (let m = 0; m < 6; m++) {
+            const angle = (m / 6) * Math.PI * 2;
+            const mx = -4395 + Math.cos(angle) * 20;
+            const mz = -320 + Math.sin(angle) * 20;
+
+            const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.6, 14.0, 8), shipWoodMat);
+            mast.position.set(mx, -7.0, mz);
+            mast.rotation.z = (Math.random() - 0.5) * 0.2;
+            outsideGroup.add(mast);
+
+            const yardarm = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 5.0, 6), shipWoodMat);
+            yardarm.position.set(mx, -2.0, mz);
+            yardarm.rotation.x = Math.PI / 2;
+            outsideGroup.add(yardarm);
+
+            const ghostLantern = new THREE.Mesh(new THREE.SphereGeometry(0.8, 8, 8), ghostBrineGlowMat);
+            ghostLantern.position.set(mx, -3.2, mz);
+            outsideGroup.add(ghostLantern);
+        }
+
+        // Mariner Waypoint Altar
+        this.createWaypointAltar(-4395, -14.0, -295, "Wyndham Ruined Basin & Spectral Mist Fen", 0x5eead4, outsideGroup, true,
+            "Tibia Mariner, Voyager of the Dead... Sprint alongside his ghost barge to avoid spectral tidal waves and shatter his giant laser skeleton summons!");
+
+        // --------------------------------------------------------------------
+        // 8. DRAGONBARROW CLIFFS & BESTIAL SANCTUM PLAZA
+        // Center: (-4425, 46.0, 270) | Elev: +46.0m | Theme: Red-Earth Clifftop Plaza & Black Blade Kindred
+        // --------------------------------------------------------------------
+        const dragonbarrowStoneMat = new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.9, metalness: 0.2 });
+        const blackGargoyleMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5, metalness: 0.8 });
+        const destinedDeathGlowMat = new THREE.MeshStandardMaterial({ color: 0xe11d48, emissive: 0x9f1239, emissiveIntensity: 3.5 });
+
+        // Monumental Sanctum Plaza Platform
+        const plazaDais = new THREE.Mesh(new THREE.CylinderGeometry(28, 31, 4.5, 20), dragonbarrowStoneMat);
+        plazaDais.position.set(-4425, 43.75, 270);
+        plazaDais.receiveShadow = true;
+        outsideGroup.add(plazaDais);
+
+        // 6 Colossal Black Stone Gargoyle Pylon Watchtowers
+        for (let g = 0; g < 6; g++) {
+            const angle = (g / 6) * Math.PI * 2;
+            const gx = -4425 + Math.cos(angle) * 22;
+            const gz = 270 + Math.sin(angle) * 22;
+
+            const pylon = new THREE.Mesh(new THREE.BoxGeometry(3.0, 16.0, 3.0), blackGargoyleMat);
+            pylon.position.set(gx, 54.0, gz);
+            outsideGroup.add(pylon);
+
+            const gargoyleWingL = new THREE.Mesh(new THREE.BoxGeometry(0.3, 4.0, 2.5), blackGargoyleMat);
+            gargoyleWingL.position.set(gx - 1.8, 59.0, gz);
+            outsideGroup.add(gargoyleWingL);
+
+            const gargoyleWingR = new THREE.Mesh(new THREE.BoxGeometry(0.3, 4.0, 2.5), blackGargoyleMat);
+            gargoyleWingR.position.set(gx + 1.8, 59.0, gz);
+            outsideGroup.add(gargoyleWingR);
+
+            const destinedFire = new THREE.Mesh(new THREE.OctahedronGeometry(1.2), destinedDeathGlowMat);
+            destinedFire.position.set(gx, 63.5, gz);
+            outsideGroup.add(destinedFire);
+        }
+
+        // Kindred Waypoint Altar
+        this.createWaypointAltar(-4425, 46.0, 245, "Dragonbarrow Cliffs & Bestial Sanctum Plaza", 0xe11d48, outsideGroup, true,
+            "Black Blade Kindred, Guardian of Destined Death... Maintain distance from his red-black Corpse Wax whirlwinds and punish his airborne twinblade recoveries!");
     }
 
     createFloorSoapstone(x, y, z, colorHex, title, desc) {

@@ -606,7 +606,7 @@
                 this.drawZoneRect(ctx, -35, -95, 70, 50, "rgba(15, 30, 40, 0.65)", "#00e5ff", "SERPENT SANCTUARY (-4m)");
 
                 // Outside Realm: Darkroot Archtrees & Expanded Wildlands
-                this.drawZoneRect(ctx, -4250, -1450, 4222, 2900, "rgba(18, 45, 28, 0.35)", "#22c55e", "OUTSIDE REALM & EXPEDITIONS: WEST WILDLANDS & ARCHTREES (0m)");
+                this.drawZoneRect(ctx, -4550, -1550, 4522, 3100, "rgba(18, 45, 28, 0.35)", "#22c55e", "OUTSIDE REALM & EXPEDITIONS: WEST WILDLANDS & ARCHTREES (0m)");
                 this.drawZoneRect(ctx, -85, 20, 60, 40, "rgba(10, 45, 60, 0.65)", "#00f5ff", "🛸 FALLEN STARSHIP BAZAAR (30 MERCHANTS)");
                 this.drawZoneRect(ctx, -285, 50, 50, 50, "rgba(55, 15, 15, 0.60)", "#ef4444", "🌋 JAGGED PEAK CALDERA (+4m)");
                 this.drawZoneRect(ctx, -195, -135, 40, 40, "rgba(50, 15, 25, 0.60)", "#f97316", "🏰 SHADOW KEEP RAMPARTS (+4m)");
@@ -762,6 +762,15 @@
                 this.drawZoneRect(ctx, -4125, 210, 40, 40, "rgba(65, 50, 15, 0.65)", "#facc15", "📜 ALL-KNOWING LIBRARY (+24m)");
                 this.drawZoneRect(ctx, -4155, -320, 40, 40, "rgba(15, 45, 75, 0.65)", "#67e8f9", "🐯 FRIGID BLIZZARD WASTE (-32m)");
                 this.drawZoneRect(ctx, -4185, 270, 40, 40, "rgba(75, 35, 10, 0.65)", "#f97316", "🐲 ARCHDRAGON BELL PEAK (+44m)");
+                // 8 Brand-New Outside Realm Expeditions (V86 Expansion)
+                this.drawZoneRect(ctx, -4215, -320, 40, 40, "rgba(15, 45, 75, 0.65)", "#38bdf8", "🦌 SIOFRA ANCESTRAL WOODS (-48m)");
+                this.drawZoneRect(ctx, -4245, 240, 40, 40, "rgba(25, 40, 60, 0.65)", "#22d3ee", "🦅 GHOSTFLAME VALE PYRE (+38m)");
+                this.drawZoneRect(ctx, -4275, -260, 40, 40, "rgba(65, 45, 15, 0.65)", "#f59e0b", "🎭 CURSEBLADE LABYRINTH (-16m)");
+                this.drawZoneRect(ctx, -4305, 310, 40, 40, "rgba(65, 55, 15, 0.65)", "#facc15", "⚡ FOG RIFT DEATH CRYPT (-36m)");
+                this.drawZoneRect(ctx, -4335, -180, 40, 40, "rgba(50, 30, 15, 0.65)", "#fde047", "🕯️ DARKLIGHT INQUISITOR (-24m)");
+                this.drawZoneRect(ctx, -4365, 210, 40, 40, "rgba(45, 15, 65, 0.65)", "#c084fc", "🌌 MANUS METYR CATHEDRAL (+28m)");
+                this.drawZoneRect(ctx, -4395, -320, 40, 40, "rgba(15, 55, 50, 0.65)", "#5eead4", "🛶 WYNDHAM SPECTRAL FEN (-14m)");
+                this.drawZoneRect(ctx, -4425, 270, 40, 40, "rgba(65, 15, 30, 0.65)", "#e11d48", "⚔️ BESTIAL SANCTUM PLAZA (+46m)");
             }
 
             // 3. Draw All World Pins

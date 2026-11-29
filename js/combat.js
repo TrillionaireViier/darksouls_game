@@ -6539,6 +6539,127 @@ class DarkSoulsCombat {
                 radius: 11.2,
                 spawnPos: { x: -4185, z: 270 },
                 create: (cf, x, z) => cf.createAncientWyvernArchdragon ? cf.createAncientWyvernArchdragon(x, z) : cf.createSoulsborneBoss({ id: 'ancient_wyvern_archdragon', theme: 'fire', bossScale: 6.2 }, x, z)
+            },
+            // === 8 BRAND-NEW APEX OUTSIDE REALM BOSSES (V86 EXPANSION) ===
+            {
+                id: 'outside_regal_ancestor_spirit_hallowed_grounds',
+                name: 'REGAL ANCESTOR SPIRIT, SPECTRAL GOD OF THE UNDERGROUND',
+                title: 'Outside Realm: Siofra Ancestral Woods &bull; Ethereal Stag Leaps, Ghostflame Breath & Celestial Antlers',
+                unlockLocationId: 'outside_regal_ancestor_spirit_hallowed_grounds',
+                icon: '🦌',
+                theme: 'magic',
+                bossScale: 5.4,
+                maxHp: 270000,
+                damage: 4100,
+                souls: 45000000,
+                radius: 10.0,
+                spawnPos: { x: -4215, z: -320 },
+                create: (cf, x, z) => cf.createRegalAncestorSpirit ? cf.createRegalAncestorSpirit(x, z) : cf.createSoulsborneBoss({ id: 'regal_ancestor_spirit', theme: 'magic', bossScale: 5.4 }, x, z)
+            },
+            {
+                id: 'outside_death_rite_bird_ghostflame_vale',
+                name: 'DEATH RITE BIRD, HERALD OF THE ANCIENT GHOSTFLAME',
+                title: 'Outside Realm: Mountaintops Consecrated Vale &bull; Death\'s Poker, Ghostflame Ignition & Sweeping Obsidian Wings',
+                unlockLocationId: 'outside_death_rite_bird_ghostflame_vale',
+                icon: '🦅',
+                theme: 'frost',
+                bossScale: 5.5,
+                maxHp: 275000,
+                damage: 4150,
+                souls: 46000000,
+                radius: 10.2,
+                spawnPos: { x: -4245, z: 240 },
+                create: (cf, x, z) => cf.createDeathRiteBird ? cf.createDeathRiteBird(x, z) : cf.createSoulsborneBoss({ id: 'death_rite_bird', theme: 'frost', bossScale: 5.5 }, x, z)
+            },
+            {
+                id: 'outside_curseblade_labirith_mist_catacomb',
+                name: 'CURSEBLADE LABIRITH, DANCING ASCETIC OF THE HORNSENT',
+                title: 'Outside Realm: Gravesite Plain &bull; Dual Circular Chakram Scythes, Acrobatic Leaps & Smiling Lion Mask',
+                unlockLocationId: 'outside_curseblade_labirith_mist_catacomb',
+                icon: '🎭',
+                theme: 'holy',
+                bossScale: 5.0,
+                maxHp: 268000,
+                damage: 4080,
+                souls: 44500000,
+                radius: 9.0,
+                spawnPos: { x: -4275, z: -260 },
+                create: (cf, x, z) => cf.createCursebladeLabirith ? cf.createCursebladeLabirith(x, z) : cf.createSoulsborneBoss({ id: 'curseblade_labirith', theme: 'holy', bossScale: 5.0 }, x, z)
+            },
+            {
+                id: 'outside_death_knight_catacombs_sanctuary',
+                name: 'DEATH KNIGHT, PARAGON OF THE SURROGATE PRINCE',
+                title: 'Outside Realm: Fog Rift Catacombs &bull; Twin Golden Lightning Axes, Blink Flurry & Prince\'s Golden Crest',
+                unlockLocationId: 'outside_death_knight_catacombs_sanctuary',
+                icon: '⚡',
+                theme: 'lightning',
+                bossScale: 5.2,
+                maxHp: 278000,
+                damage: 4200,
+                souls: 47000000,
+                radius: 9.6,
+                spawnPos: { x: -4305, z: 310 },
+                create: (cf, x, z) => cf.createDeathKnightCatacombs ? cf.createDeathKnightCatacombs(x, z) : cf.createSoulsborneBoss({ id: 'death_knight_catacombs', theme: 'lightning', bossScale: 5.2 }, x, z)
+            },
+            {
+                id: 'outside_jori_elder_inquisitor_shrine',
+                name: 'JORI, ELDER INQUISITOR OF THE ABYSSAL WOODS',
+                title: 'Outside Realm: Darklight Sanctuary &bull; Great Barbed Candle Staff, Golden Spiral Arcs & Inquisitor Summons',
+                unlockLocationId: 'outside_jori_elder_inquisitor_shrine',
+                icon: '🕯️',
+                theme: 'holy',
+                bossScale: 5.0,
+                maxHp: 272000,
+                damage: 4120,
+                souls: 45500000,
+                radius: 9.4,
+                spawnPos: { x: -4335, z: -180 },
+                create: (cf, x, z) => cf.createJoriElderInquisitor ? cf.createJoriElderInquisitor(x, z) : cf.createSoulsborneBoss({ id: 'jori_elder_inquisitor', theme: 'holy', bossScale: 5.0 }, x, z)
+            },
+            {
+                id: 'outside_count_ymir_manus_metyr_cathedral',
+                name: 'COUNT YMIR, HIGH PRIEST OF THE FINGER CRADLE',
+                title: 'Outside Realm: Cathedral of Manus Metyr &bull; Fleeting Microcosm, Celestial Finger Headdress & Staff of Great Beyond',
+                unlockLocationId: 'outside_count_ymir_manus_metyr_cathedral',
+                icon: '🌌',
+                theme: 'magic',
+                bossScale: 4.8,
+                maxHp: 274000,
+                damage: 4160,
+                souls: 46500000,
+                radius: 9.2,
+                spawnPos: { x: -4365, z: 210 },
+                create: (cf, x, z) => cf.createCountYmirManusMetyr ? cf.createCountYmirManusMetyr(x, z) : cf.createSoulsborneBoss({ id: 'count_ymir_manus_metyr', theme: 'magic', bossScale: 4.8 }, x, z)
+            },
+            {
+                id: 'outside_tibia_mariner_spectral_graves',
+                name: 'TIBIA MARINER, VOYAGER OF THE DEAD',
+                title: 'Outside Realm: Wyndham Ruined Basin &bull; Spectral Ghost Barge, Heavy Bone Oar & Colossal Giant Skeleton Summons',
+                unlockLocationId: 'outside_tibia_mariner_spectral_graves',
+                icon: '🛶',
+                theme: 'water',
+                bossScale: 5.2,
+                maxHp: 280000,
+                damage: 4220,
+                souls: 48000000,
+                radius: 9.8,
+                spawnPos: { x: -4395, z: -320 },
+                create: (cf, x, z) => cf.createTibiaMariner ? cf.createTibiaMariner(x, z) : cf.createSoulsborneBoss({ id: 'tibia_mariner', theme: 'water', bossScale: 5.2 }, x, z)
+            },
+            {
+                id: 'outside_black_blade_kindred_bestial_sanctum',
+                name: 'BLACK BLADE KINDRED, GUARDIAN OF DESTINED DEATH',
+                title: 'Outside Realm: Dragonbarrow Cliffs &bull; Destined Death Red-Black Halberd, Corpse Wax Cyclone & Basalt Gargoyle Wings',
+                unlockLocationId: 'outside_black_blade_kindred_bestial_sanctum',
+                icon: '⚔️',
+                theme: 'dark',
+                bossScale: 6.0,
+                maxHp: 290000,
+                damage: 4350,
+                souls: 50000000,
+                radius: 10.6,
+                spawnPos: { x: -4425, z: 270 },
+                create: (cf, x, z) => cf.createBlackBladeKindred ? cf.createBlackBladeKindred(x, z) : cf.createSoulsborneBoss({ id: 'black_blade_kindred', theme: 'dark', bossScale: 6.0 }, x, z)
             }
         ];
     }
@@ -7008,7 +7129,7 @@ class DarkSoulsCombat {
                 'skeleton_wheel', 'boreal_outrider', 'fingercreeper', 'bloodfiend_cleaver',
                 'nightjar_tengu', 'golden_envoy', 'church_nightmare', 'ironclad_turtle',
                 'fire_monk_prelate', 'hornsent_inquisitor', 'syan_mirror_squire', 'chaos_fire_harpy',
-                'messmer_fire_knight', 'winter_lantern_brain', 'gargoyle_profaned_herald', 'lothric_knights_greatlance', 'dark_chasm_havel_phantom', 'desert_pyromancer_sorceress', 'yharnam_scourge_werewolf', 'carthus_skeleton_assassin', 'depths_butcher_executioner', 'amana_water_priestess', 'lothric_royal_winged_knight', 'forbidden_woods_snake_host', 'new_londo_darkwraith_knight', 'blighttown_blowdart_hollow', 'yharnam_cloaked_beast_patient', 'moonside_hardhead_spider', 'cathedral_knight_garden', 'alonne_captain_forge', 'yahargul_snatcher_kidnapper', 'divine_horned_warrior', 'yahargul_bell_ringing_woman', 'demon_ruins_taurus_statue', 'purgatory_skeletal_halberdier', 'darkroot_treant_sentinel', 'smouldering_ghru_pyromancer', 'undead_settlement_evangelist', 'raya_lucaria_lazuli_scholar', 'research_hall_enlarged_head', 'sens_manserpent_lightningblade', 'ariamis_phalanx_spearman', 'hemwick_mad_one_stalker', 'profaned_gargoyle_lancer', 'cathedral_grave_warden_kukri', 'dragonfang_soldier_greathammer', 'zamor_hero_frost', 'cleanrot_finlay_spear_scythe', 'heide_old_knight_colossus', 'undead_assassin_thief_dual_daggers', 'sages_apprentice_crystal_catalyst', 'winged_misbegotten_striker', 'enhanced_undead_jailer_manacles', 'glintstone_miner_pickaxe', 'nox_swordstress_flowing_blade', 'shadow_keep_fire_knight', 'imperious_grave_warden_dual_shields', 'bloathead_sorcerer_dark_bead', 'mensis_cage_puppeteer_blade', 'millwood_knight_earth_seeker', 'sanctum_priestess_hex_chime', 'perfumer_tricia_spark_aromatic', 'frozen_kirin_reindeer_lightning', 'man_serpent_chain_axe_cleaver'
+                'messmer_fire_knight', 'winter_lantern_brain', 'gargoyle_profaned_herald', 'lothric_knights_greatlance', 'dark_chasm_havel_phantom', 'desert_pyromancer_sorceress', 'yharnam_scourge_werewolf', 'carthus_skeleton_assassin', 'depths_butcher_executioner', 'amana_water_priestess', 'lothric_royal_winged_knight', 'forbidden_woods_snake_host', 'new_londo_darkwraith_knight', 'blighttown_blowdart_hollow', 'yharnam_cloaked_beast_patient', 'moonside_hardhead_spider', 'cathedral_knight_garden', 'alonne_captain_forge', 'yahargul_snatcher_kidnapper', 'divine_horned_warrior', 'yahargul_bell_ringing_woman', 'demon_ruins_taurus_statue', 'purgatory_skeletal_halberdier', 'darkroot_treant_sentinel', 'smouldering_ghru_pyromancer', 'undead_settlement_evangelist', 'raya_lucaria_lazuli_scholar', 'research_hall_enlarged_head', 'sens_manserpent_lightningblade', 'ariamis_phalanx_spearman', 'hemwick_mad_one_stalker', 'profaned_gargoyle_lancer', 'cathedral_grave_warden_kukri', 'dragonfang_soldier_greathammer', 'zamor_hero_frost', 'cleanrot_finlay_spear_scythe', 'heide_old_knight_colossus', 'undead_assassin_thief_dual_daggers', 'sages_apprentice_crystal_catalyst', 'winged_misbegotten_striker', 'enhanced_undead_jailer_manacles', 'glintstone_miner_pickaxe', 'nox_swordstress_flowing_blade', 'shadow_keep_fire_knight', 'imperious_grave_warden_dual_shields', 'bloathead_sorcerer_dark_bead', 'mensis_cage_puppeteer_blade', 'millwood_knight_earth_seeker', 'sanctum_priestess_hex_chime', 'perfumer_tricia_spark_aromatic', 'frozen_kirin_reindeer_lightning', 'man_serpent_chain_axe_cleaver', 'ancestral_follower_shaman', 'ghostflame_skeletal_bird', 'curseblade_shadow_dancer', 'catacomb_grave_warden_skeleton', 'hornsent_inquisitor_phantom', 'fingercreeper_broodling', 'spectral_skeleton_rower', 'vulgar_militia_beasthunter'
             ];
             const mType = types[idx % types.length];
             const isGorgon = (mType === 'gorgon_medusa');
