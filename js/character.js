@@ -4046,6 +4046,23 @@ class DarkSoulsCharacters {
             return this.createZamorHeroFrost(x, z, angle, y, mobDef);
         } else if (type.includes('cleanrot_finlay_spear_scythe') || type.includes('cleanrot_finlay')) {
             return this.createCleanrotFinlaySpearScythe(x, z, angle, y, mobDef);
+        // === 8 BRAND-NEW BESPOKE 3D MOB DISPATCHES (V84 EXPANSION) ===
+        } else if (type.includes('heide_old_knight_colossus') || type.includes('heide_old_knight')) {
+            return this.createHeideOldKnightColossus(x, z, angle, y, mobDef);
+        } else if (type.includes('undead_assassin_thief_dual_daggers') || type.includes('undead_assassin_thief')) {
+            return this.createUndeadAssassinThief(x, z, angle, y, mobDef);
+        } else if (type.includes('sages_apprentice_crystal_catalyst') || type.includes('sages_apprentice')) {
+            return this.createSagesApprentice(x, z, angle, y, mobDef);
+        } else if (type.includes('winged_misbegotten_striker') || type.includes('winged_misbegotten')) {
+            return this.createWingedMisbegottenStriker(x, z, angle, y, mobDef);
+        } else if (type.includes('enhanced_undead_jailer_manacles') || type.includes('enhanced_undead_jailer')) {
+            return this.createEnhancedUndeadJailer(x, z, angle, y, mobDef);
+        } else if (type.includes('glintstone_miner_pickaxe') || type.includes('glintstone_miner')) {
+            return this.createGlintstoneMinerPickaxe(x, z, angle, y, mobDef);
+        } else if (type.includes('nox_swordstress_flowing_blade') || type.includes('nox_swordstress')) {
+            return this.createNoxSwordstressFlowingBlade(x, z, angle, y, mobDef);
+        } else if (type.includes('shadow_keep_fire_knight') || type.includes('fire_knight')) {
+            return this.createShadowKeepFireKnight(x, z, angle, y, mobDef);
         }
 
         const root = new THREE.Group();
@@ -34631,6 +34648,820 @@ class DarkSoulsCharacters {
 
         root.scale.set(4.6, 4.6, 4.6);
         root.userData = { bodyGroup, auraLight: maleniaAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // ========================================================================
+    // 8 BRAND-NEW BESPOKE 3D MOB ARCHETYPES (V84 EXPANSION)
+    // ========================================================================
+
+    // 1. HEIDE OLD KNIGHT COLOSSUS (Cracked Green Stone Greatsword)
+    createHeideOldKnightColossus(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        bodyGroup.position.y = 1.1;
+        root.add(bodyGroup);
+
+        const crackedBasaltMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.9, metalness: 0.2 });
+        const greenPatinaMat = new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.8 });
+        const cyanRunicMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 2.5 });
+
+        // Monumental Chunky Golem Legs
+        const legL = new THREE.Mesh(new THREE.BoxGeometry(0.55, 1.8, 0.6), crackedBasaltMat);
+        legL.position.set(-0.4, 0.9, 0);
+        bodyGroup.add(legL);
+        const legR = new THREE.Mesh(new THREE.BoxGeometry(0.55, 1.8, 0.6), crackedBasaltMat);
+        legR.position.set(0.4, 0.9, 0);
+        bodyGroup.add(legR);
+
+        // Massive Heavy Torso with Patinated Cuirass
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.6, 0.9), crackedBasaltMat);
+        torso.position.y = 2.4;
+        bodyGroup.add(torso);
+
+        const cuirassPlate = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.2, 0.3), greenPatinaMat);
+        cuirassPlate.position.set(0, 2.5, 0.45);
+        bodyGroup.add(cuirassPlate);
+
+        // Slitted Visor Helm with Glowing Cyan Core
+        const helm = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.8, 0.7), crackedBasaltMat);
+        helm.position.set(0, 3.4, 0.1);
+        bodyGroup.add(helm);
+
+        const eyeVisor = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.12, 0.2), cyanRunicMat);
+        eyeVisor.position.set(0, 3.45, 0.45);
+        bodyGroup.add(eyeVisor);
+
+        // Colossal Stone Greatsword
+        const swordHilt = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 1.0, 6), crackedBasaltMat);
+        swordHilt.position.set(1.1, 2.0, 0.4);
+        bodyGroup.add(swordHilt);
+
+        const swordBlade = new THREE.Mesh(new THREE.BoxGeometry(0.45, 3.2, 0.18), greenPatinaMat);
+        swordBlade.position.set(1.1, 3.6, 0.4);
+        bodyGroup.add(swordBlade);
+
+        const runicLight = new THREE.PointLight(0x38bdf8, 2.4, 15.0);
+        runicLight.position.set(1.1, 3.6, 0.4);
+        bodyGroup.add(runicLight);
+
+        root.scale.set(1.8, 1.8, 1.8);
+        root.userData = { bodyGroup, auraLight: runicLight, hp: (mobDef && mobDef.hp) ? mobDef.hp : 4600 };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 2. UNDEAD ASSASSIN THIEF (Dual Bleed Bandit Daggers & Dark Cowl)
+    createUndeadAssassinThief(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        bodyGroup.position.y = 0.85;
+        root.add(bodyGroup);
+
+        const darkLeatherMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.9 });
+        const bleedEdgeMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xb91c1c, emissiveIntensity: 2.8 });
+        const thiefClothMat = new THREE.MeshStandardMaterial({ color: 0x27272a, roughness: 0.85 });
+
+        // Slender Agile Torso in Leather Brigandine
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 1.4, 8), darkLeatherMat);
+        torso.position.y = 1.3;
+        bodyGroup.add(torso);
+
+        // Cowled Assassin Head with Shadowed Face
+        const cowl = new THREE.Mesh(new THREE.SphereGeometry(0.38, 8, 8), thiefClothMat);
+        cowl.position.set(0, 2.15, 0);
+        bodyGroup.add(cowl);
+
+        const glowingEye = new THREE.Mesh(new THREE.SphereGeometry(0.06, 4, 4), bleedEdgeMat);
+        glowingEye.position.set(0.12, 2.2, 0.32);
+        bodyGroup.add(glowingEye);
+
+        // Twin Serrated Bandit Daggers with Crimson Bleed Trail
+        for (let d = -1; d <= 1; d += 2) {
+            const dagger = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.9, 0.18), bleedEdgeMat);
+            dagger.position.set(d * 0.65, 1.2, 0.4);
+            dagger.rotation.x = Math.PI / 4;
+            bodyGroup.add(dagger);
+        }
+
+        const bleedLight = new THREE.PointLight(0xef4444, 2.0, 12.0);
+        bleedLight.position.set(0, 1.4, 0.4);
+        bodyGroup.add(bleedLight);
+
+        root.scale.set(1.35, 1.35, 1.35);
+        root.userData = { bodyGroup, auraLight: bleedLight, hp: (mobDef && mobDef.hp) ? mobDef.hp : 3800 };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 3. SAGE'S APPRENTICE (Big Floppy Scholar Hat & Amethyst Crystal Wand)
+    createSagesApprentice(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        bodyGroup.position.y = 0.9;
+        root.add(bodyGroup);
+
+        const scholarRobeMat = new THREE.MeshStandardMaterial({ color: 0x312e81, roughness: 0.85 });
+        const bigHatMat = new THREE.MeshStandardMaterial({ color: 0x1e1b4b, roughness: 0.9 });
+        const crystalAmethystMat = new THREE.MeshStandardMaterial({ color: 0xc084fc, emissive: 0xa855f7, emissiveIntensity: 3.2 });
+        const silverSteelMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.8, roughness: 0.3 });
+
+        // Flowing Indigo Scholar Robe Cone
+        const robe = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.8, 1.6, 10), scholarRobeMat);
+        robe.position.y = 1.1;
+        bodyGroup.add(robe);
+
+        // Enormous Floppy Conical Sorcerer Hat
+        const hatBrim = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 0.08, 16), bigHatMat);
+        hatBrim.position.set(0, 2.0, 0);
+        hatBrim.rotation.x = 0.15;
+        bodyGroup.add(hatBrim);
+
+        const hatCone = new THREE.Mesh(new THREE.ConeGeometry(0.6, 1.2, 8), bigHatMat);
+        hatCone.position.set(0, 2.6, -0.1);
+        hatCone.rotation.x = -0.2;
+        bodyGroup.add(hatCone);
+
+        // Crystal Catalyst Staff with Floating Amethyst Node
+        const staff = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.06, 2.0, 6), silverSteelMat);
+        staff.position.set(0.7, 1.4, 0.3);
+        bodyGroup.add(staff);
+
+        const crystalTip = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), crystalAmethystMat);
+        crystalTip.position.set(0.7, 2.45, 0.3);
+        bodyGroup.add(crystalTip);
+
+        const arcaneLight = new THREE.PointLight(0xa855f7, 2.5, 15.0);
+        arcaneLight.position.set(0.7, 2.45, 0.3);
+        bodyGroup.add(arcaneLight);
+
+        root.scale.set(1.4, 1.4, 1.4);
+        root.userData = { bodyGroup, auraLight: arcaneLight, hp: (mobDef && mobDef.hp) ? mobDef.hp : 4100 };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 4. WINGED MISBEGOTTEN STRIKER (Feathered Harpy Wings & Rusted Cleaver)
+    createWingedMisbegottenStriker(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        bodyGroup.position.y = 1.0;
+        root.add(bodyGroup);
+
+        const beastFurMat = new THREE.MeshStandardMaterial({ color: 0x7c2d12, roughness: 0.9 });
+        const harpyFeatherMat = new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.85 });
+        const rustedCleaverMat = new THREE.MeshStandardMaterial({ color: 0x78350f, metalness: 0.65, roughness: 0.45 });
+        const beastEyeMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 2.8 });
+
+        // Hunched Feral Beast Torso
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.55, 1.5, 8), beastFurMat);
+        torso.position.set(0, 1.2, -0.15);
+        torso.rotation.x = 0.3;
+        bodyGroup.add(torso);
+
+        // Canine Snout Head with Flaming Amber Eyes
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.4, 8, 8), beastFurMat);
+        head.position.set(0, 2.05, 0.25);
+        bodyGroup.add(head);
+
+        const snout = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.25, 0.45), beastFurMat);
+        snout.position.set(0, 2.0, 0.55);
+        bodyGroup.add(snout);
+
+        const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.07, 4, 4), beastEyeMat);
+        eyeL.position.set(-0.16, 2.15, 0.5);
+        bodyGroup.add(eyeL);
+        const eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.07, 4, 4), beastEyeMat);
+        eyeR.position.set(0.16, 2.15, 0.5);
+        bodyGroup.add(eyeR);
+
+        // 2 Spreading Feathered Harpy Wings
+        for (let w = -1; w <= 1; w += 2) {
+            const wing = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.8, 0.12), harpyFeatherMat);
+            wing.position.set(w * 1.0, 1.6, -0.5);
+            wing.rotation.y = w * 0.4;
+            wing.rotation.z = w * 0.35;
+            bodyGroup.add(wing);
+        }
+
+        // Heavy Rusted Cleaver
+        const cleaver = new THREE.Mesh(new THREE.BoxGeometry(0.25, 1.3, 0.5), rustedCleaverMat);
+        cleaver.position.set(0.85, 1.2, 0.4);
+        cleaver.rotation.x = 0.4;
+        bodyGroup.add(cleaver);
+
+        const feralLight = new THREE.PointLight(0xf97316, 2.2, 14.0);
+        feralLight.position.set(0, 1.8, 0.3);
+        bodyGroup.add(feralLight);
+
+        root.scale.set(1.5, 1.5, 1.5);
+        root.userData = { bodyGroup, auraLight: feralLight, hp: (mobDef && mobDef.hp) ? mobDef.hp : 4300 };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 5. ENHANCED UNDEAD JAILER (Mask of the Sinner & Spiked Barbed Manacles)
+    createEnhancedUndeadJailer(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        bodyGroup.position.y = 1.05;
+        root.add(bodyGroup);
+
+        const bruisedPaleMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.9 });
+        const spikedMaskMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.8, roughness: 0.4 });
+        const barbedChainMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.85, roughness: 0.35 });
+        const eerieCyanMat = new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x0891b2, emissiveIntensity: 2.5 });
+
+        // Towering Gaunt Bruised Torso
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 1.9, 8), bruisedPaleMat);
+        torso.position.y = 1.5;
+        bodyGroup.add(torso);
+
+        // Iron Cage Sinner Mask with Spikes
+        const mask = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.75, 0.65), spikedMaskMat);
+        mask.position.set(0, 2.65, 0.05);
+        bodyGroup.add(mask);
+
+        for (let sp = 0; sp < 4; sp++) {
+            const spike = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.4, 4), spikedMaskMat);
+            spike.position.set((sp % 2 === 0 ? -0.3 : 0.3), 2.7, (sp < 2 ? 0.35 : -0.35));
+            spike.rotation.x = Math.PI / 4;
+            bodyGroup.add(spike);
+        }
+
+        // Barbed Wire Flail with Heavy Spiked Ball
+        const chainLink = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.4, 6), barbedChainMat);
+        chainLink.position.set(0.85, 1.4, 0.3);
+        bodyGroup.add(chainLink);
+
+        const flailBall = new THREE.Mesh(new THREE.DodecahedronGeometry(0.3, 1), eerieCyanMat);
+        flailBall.position.set(0.85, 0.6, 0.3);
+        bodyGroup.add(flailBall);
+
+        const jailerLight = new THREE.PointLight(0x06b6d4, 2.2, 14.0);
+        jailerLight.position.set(0, 2.2, 0.2);
+        bodyGroup.add(jailerLight);
+
+        root.scale.set(1.7, 1.7, 1.7);
+        root.userData = { bodyGroup, auraLight: jailerLight, hp: (mobDef && mobDef.hp) ? mobDef.hp : 4400 };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 6. GLINTSTONE MINER PICKAXE (Rock-Crusted Skin & Magma Lantern)
+    createGlintstoneMinerPickaxe(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        bodyGroup.position.y = 0.95;
+        root.add(bodyGroup);
+
+        const rockySkinMat = new THREE.MeshStandardMaterial({ color: 0x3f3f46, roughness: 0.95 });
+        const minerApronMat = new THREE.MeshStandardMaterial({ color: 0x713f12, roughness: 0.85 });
+        const ironPickaxeMat = new THREE.MeshStandardMaterial({ color: 0x27272a, metalness: 0.8, roughness: 0.4 });
+        const magmaOilMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 3.0 });
+
+        // Sturdy Rock-Crusted Miner Torso with Leather Apron
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.3, 0.6), rockySkinMat);
+        torso.position.y = 1.3;
+        bodyGroup.add(torso);
+
+        const apron = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.1, 0.15), minerApronMat);
+        apron.position.set(0, 1.2, 0.32);
+        bodyGroup.add(apron);
+
+        // Craggy Miner Head
+        const head = new THREE.Mesh(new THREE.DodecahedronGeometry(0.4, 1), rockySkinMat);
+        head.position.set(0, 2.15, 0);
+        bodyGroup.add(head);
+
+        // Heavy Dual-Pronged Mining Pickaxe
+        const pickShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.6, 6), minerApronMat);
+        pickShaft.position.set(0.75, 1.5, 0.3);
+        pickShaft.rotation.x = 0.3;
+        bodyGroup.add(pickShaft);
+
+        const pickHead = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.18, 1.0), ironPickaxeMat);
+        pickHead.position.set(0.75, 2.25, 0.5);
+        pickHead.rotation.y = Math.PI / 4;
+        bodyGroup.add(pickHead);
+
+        // Glowing Magma Oil Lantern in Off-Hand
+        const lantern = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.45, 8), magmaOilMat);
+        lantern.position.set(-0.7, 1.0, 0.3);
+        bodyGroup.add(lantern);
+
+        const minerLight = new THREE.PointLight(0xf59e0b, 2.4, 15.0);
+        minerLight.position.set(-0.7, 1.0, 0.3);
+        bodyGroup.add(minerLight);
+
+        root.scale.set(1.5, 1.5, 1.5);
+        root.userData = { bodyGroup, auraLight: minerLight, hp: (mobDef && mobDef.hp) ? mobDef.hp : 4500 };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 7. NOX SWORDSTRESS FLOWING BLADE (Mirror-Silver Crown & Flowing Waterblade)
+    createNoxSwordstressFlowingBlade(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        bodyGroup.position.y = 0.95;
+        root.add(bodyGroup);
+
+        const noxSilkMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5, metalness: 0.3 });
+        const silverMirrorMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.95, roughness: 0.15 });
+        const celestialLiquidMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 2.8, metalness: 0.9 });
+
+        // Slender Graceful Robed Torso
+        const dress = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.75, 1.6, 12), noxSilkMat);
+        dress.position.y = 1.1;
+        bodyGroup.add(dress);
+
+        // Conical Mirror-Silver Helm & Crown
+        const silverCone = new THREE.Mesh(new THREE.ConeGeometry(0.4, 0.9, 8), silverMirrorMat);
+        silverCone.position.set(0, 2.25, 0);
+        bodyGroup.add(silverCone);
+
+        // Segmented Liquid Mercury Flowing Whip-Blade
+        for (let s = 0; s < 5; s++) {
+            const seg = new THREE.Mesh(new THREE.SphereGeometry(0.14 - s * 0.015, 6, 6), celestialLiquidMat);
+            seg.position.set(0.65 + s * 0.18, 1.4 - s * 0.12, 0.4 + s * 0.15);
+            bodyGroup.add(seg);
+        }
+
+        const noxLight = new THREE.PointLight(0x38bdf8, 2.4, 15.0);
+        noxLight.position.set(0.8, 1.6, 0.5);
+        bodyGroup.add(noxLight);
+
+        root.scale.set(1.45, 1.45, 1.45);
+        root.userData = { bodyGroup, auraLight: noxLight, hp: (mobDef && mobDef.hp) ? mobDef.hp : 4250 };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 8. SHADOW KEEP FIRE KNIGHT (Crimson Silk Surcoat & Blazing Flame Dagger)
+    createShadowKeepFireKnight(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        bodyGroup.position.y = 1.0;
+        root.add(bodyGroup);
+
+        const blackPlateMat = new THREE.MeshStandardMaterial({ color: 0x18181b, metalness: 0.85, roughness: 0.3 });
+        const crimsonSilkMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.6 });
+        const flameDaggerMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 3.4 });
+
+        // Slender Royal Plate Torso draped in Crimson Robes
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.5, 1.6, 8), blackPlateMat);
+        torso.position.y = 1.4;
+        bodyGroup.add(torso);
+
+        const cape = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.8, 0.15), crimsonSilkMat);
+        cape.position.set(0, 1.3, -0.32);
+        bodyGroup.add(cape);
+
+        // Fluted Black Crested Helmet
+        const helm = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.35, 0.6, 8), blackPlateMat);
+        helm.position.set(0, 2.4, 0.05);
+        bodyGroup.add(helm);
+
+        // Blazing Messmer Flame Dagger
+        const dagger = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.2, 0.18), flameDaggerMat);
+        dagger.position.set(0.75, 1.4, 0.4);
+        dagger.rotation.x = Math.PI / 4;
+        bodyGroup.add(dagger);
+
+        const knightLight = new THREE.PointLight(0xf97316, 2.5, 16.0);
+        knightLight.position.set(0.75, 1.4, 0.4);
+        bodyGroup.add(knightLight);
+
+        root.scale.set(1.55, 1.55, 1.55);
+        root.userData = { bodyGroup, auraLight: knightLight, hp: (mobDef && mobDef.hp) ? mobDef.hp : 4700 };
+        this.scene.add(root);
+        return root;
+    }
+
+    // ========================================================================
+    // 8 BRAND-NEW APEX OUTSIDE REALM BOSSES (V84 EXPANSION)
+    // ========================================================================
+
+    // 1. DRAGONRIDER OF HEIDE'S SUNKEN BASILICA (outside_dragonrider_heides_tower_spire)
+    createDragonriderHeide(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, 22.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const bronzeHeavyMat = new THREE.MeshStandardMaterial({ color: 0x92400e, metalness: 0.85, roughness: 0.35 });
+        const redPlumeMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.7 });
+        const goldAccentsMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.9, roughness: 0.25 });
+
+        // Monumental Heavily Armored Dragonrider Torso & Paunch
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 2.1, 3.8, 10), bronzeHeavyMat);
+        torso.position.y = 3.2;
+        bodyGroup.add(torso);
+
+        // Colossal Bronze Crested Helmet with Blood-Red Plume
+        const helm = new THREE.Mesh(new THREE.SphereGeometry(1.1, 8, 8), bronzeHeavyMat);
+        helm.position.set(0, 5.5, 0.2);
+        bodyGroup.add(helm);
+
+        const plume = new THREE.Mesh(new THREE.BoxGeometry(0.4, 1.8, 2.0), redPlumeMat);
+        plume.position.set(0, 6.4, -0.4);
+        bodyGroup.add(plume);
+
+        // Monumental 6-Meter Twin-Blade Dragonrider Halberd
+        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 7.0, 8), bronzeHeavyMat);
+        shaft.position.set(2.4, 4.0, 0.8);
+        shaft.rotation.x = 0.2;
+        bodyGroup.add(shaft);
+
+        const bladeTop = new THREE.Mesh(new THREE.BoxGeometry(0.6, 2.0, 0.15), goldAccentsMat);
+        bladeTop.position.set(2.4, 7.2, 1.2);
+        bodyGroup.add(bladeTop);
+
+        // Great Tower Greatshield
+        const towerShield = new THREE.Mesh(new THREE.BoxGeometry(2.2, 4.2, 0.35), bronzeHeavyMat);
+        towerShield.position.set(-2.0, 3.4, 1.0);
+        towerShield.rotation.y = 0.3;
+        bodyGroup.add(towerShield);
+
+        const dragonriderAura = new THREE.PointLight(0xf59e0b, 7.5, 55.0);
+        dragonriderAura.position.set(0, 4.5, 0);
+        bodyGroup.add(dragonriderAura);
+
+        root.scale.set(4.8, 4.8, 4.8);
+        root.userData = { bodyGroup, auraLight: dragonriderAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 2. CAPRA DEMON & TWIN HELLHOUND PACK (outside_capra_demon_burg_cobblestone)
+    createCapraDemonBurg(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, -16.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const demonFleshMat = new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.85 });
+        const ramBoneMat = new THREE.MeshStandardMaterial({ color: 0xd6d3d1, roughness: 0.6 });
+        const demonMacheteMat = new THREE.MeshStandardMaterial({ color: 0x1f2937, metalness: 0.85, roughness: 0.4 });
+        const flameEyeMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 3.5 });
+
+        // Muscular Bestial Torso
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.7, 3.6, 8), demonFleshMat);
+        torso.position.y = 3.0;
+        bodyGroup.add(torso);
+
+        // Goat Skull Head with Curved Ram Horns
+        const skull = new THREE.Mesh(new THREE.ConeGeometry(0.85, 2.0, 6), ramBoneMat);
+        skull.position.set(0, 5.0, 0.5);
+        skull.rotation.x = 0.8;
+        bodyGroup.add(skull);
+
+        for (let h = -1; h <= 1; h += 2) {
+            const horn = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.22, 6, 12, Math.PI * 0.9), ramBoneMat);
+            horn.position.set(h * 1.1, 5.8, 0);
+            horn.rotation.y = h * Math.PI / 4;
+            bodyGroup.add(horn);
+        }
+
+        const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.16, 4, 4), flameEyeMat);
+        eyeL.position.set(-0.35, 5.4, 0.8);
+        bodyGroup.add(eyeL);
+        const eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.16, 4, 4), flameEyeMat);
+        eyeR.position.set(0.35, 5.4, 0.8);
+        bodyGroup.add(eyeR);
+
+        // Dual Jagged Demon Great Machetes
+        for (let m = -1; m <= 1; m += 2) {
+            const machete = new THREE.Mesh(new THREE.BoxGeometry(0.3, 4.4, 0.8), demonMacheteMat);
+            machete.position.set(m * 2.2, 3.6, 1.2);
+            machete.rotation.x = Math.PI / 6;
+            bodyGroup.add(machete);
+        }
+
+        const capraAura = new THREE.PointLight(0xef4444, 7.8, 55.0);
+        capraAura.position.set(0, 4.0, 0);
+        bodyGroup.add(capraAura);
+
+        root.scale.set(4.5, 4.5, 4.5);
+        root.userData = { bodyGroup, auraLight: capraAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 3. CRYSTAL SAGE, SCHOLAR OF THE GRAND ARCHIVES (outside_crystal_sage_marsh_pagoda)
+    createCrystalSageMarsh(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, 8.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const sageRobeMat = new THREE.MeshStandardMaterial({ color: 0x1e1b4b, roughness: 0.9 });
+        const sageBrimMat = new THREE.MeshStandardMaterial({ color: 0x2e1065, roughness: 0.85 });
+        const purpleCrystalMat = new THREE.MeshStandardMaterial({ color: 0xc084fc, emissive: 0xa855f7, emissiveIntensity: 3.6 });
+        const crystalRapierMat = new THREE.MeshStandardMaterial({ color: 0xe9d5ff, metalness: 0.9, roughness: 0.2 });
+
+        // Monumental Flowing Sorcerer Robes
+        const robe = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 2.4, 4.2, 12), sageRobeMat);
+        robe.position.y = 2.4;
+        bodyGroup.add(robe);
+
+        // Huge 4-Meter Wide Brimmed Crystal Sage Hat
+        const brim = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, 0.2, 24), sageBrimMat);
+        brim.position.set(0, 4.8, 0);
+        brim.rotation.x = 0.2;
+        bodyGroup.add(brim);
+
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(1.6, 2.5, 12), sageBrimMat);
+        cone.position.set(0, 6.0, -0.4);
+        cone.rotation.x = -0.3;
+        bodyGroup.add(cone);
+
+        // Floating Giant Purple Crystal Catalyst Sphere
+        const orb = new THREE.Mesh(new THREE.DodecahedronGeometry(1.2, 1), purpleCrystalMat);
+        orb.position.set(-2.0, 4.0, 1.2);
+        bodyGroup.add(orb);
+
+        // Ornate Crystal Rapier
+        const rapier = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 4.6, 6), crystalRapierMat);
+        rapier.position.set(2.0, 3.2, 1.0);
+        rapier.rotation.x = Math.PI / 4;
+        bodyGroup.add(rapier);
+
+        const sageAura = new THREE.PointLight(0xa855f7, 8.5, 60.0);
+        sageAura.position.set(0, 4.5, 0);
+        bodyGroup.add(sageAura);
+
+        root.scale.set(4.6, 4.6, 4.6);
+        root.userData = { bodyGroup, auraLight: sageAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 4. LEONINE MISBEGOTTEN, SCION OF MORNE (outside_leonine_misbegotten_courtyard)
+    createLeonineMisbegottenCourtyard(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, -6.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const lionManeMat = new THREE.MeshStandardMaterial({ color: 0x9a3412, roughness: 0.9 });
+        const feralMuscleMat = new THREE.MeshStandardMaterial({ color: 0x7c2d12, roughness: 0.85 });
+        const graftedSwordMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.85, roughness: 0.35 });
+        const feralAmberMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 3.5 });
+
+        // Muscular Feral Beast Torso & Great Mane
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.8, 3.6, 8), feralMuscleMat);
+        torso.position.set(0, 2.8, -0.2);
+        torso.rotation.x = 0.35;
+        bodyGroup.add(torso);
+
+        const mane = new THREE.Mesh(new THREE.SphereGeometry(1.8, 10, 10), lionManeMat);
+        mane.position.set(0, 4.8, 0.4);
+        bodyGroup.add(mane);
+
+        // Beast Head with Gaping Fanged Maw
+        const muzzle = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.8, 1.4), feralMuscleMat);
+        muzzle.position.set(0, 4.6, 1.4);
+        bodyGroup.add(muzzle);
+
+        // Colossal Grafted Blade Greatsword (Dozens of Welded Swords)
+        const colSword = new THREE.Mesh(new THREE.BoxGeometry(0.5, 5.6, 1.2), graftedSwordMat);
+        colSword.position.set(2.4, 3.8, 1.2);
+        colSword.rotation.x = Math.PI / 5;
+        bodyGroup.add(colSword);
+
+        const misbegottenAura = new THREE.PointLight(0xf97316, 8.2, 58.0);
+        misbegottenAura.position.set(0, 4.2, 0.5);
+        bodyGroup.add(misbegottenAura);
+
+        root.scale.set(4.7, 4.7, 4.7);
+        root.userData = { bodyGroup, auraLight: misbegottenAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 5. THE LOST SINNER, PENITENT OF CHAOS (outside_lost_sinner_water_prison)
+    createLostSinnerPrison(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, -34.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const penitentWrapsMat = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.95 });
+        const sinnerMaskMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.85, roughness: 0.35 });
+        const curvedBladeMat = new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.9, roughness: 0.25 });
+        const chaosBugGlowMat = new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x0891b2, emissiveIntensity: 3.5 });
+
+        // Gaunt Agile Penitent Torso Wrapped in Shrouds
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.8, 1.3, 3.8, 8), penitentWrapsMat);
+        torso.position.y = 2.8;
+        bodyGroup.add(torso);
+
+        // Spiked Prisoner Headcage with Black Blindfold Ribbons
+        const headCage = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.4, 1.2), sinnerMaskMat);
+        headCage.position.set(0, 5.0, 0);
+        bodyGroup.add(headCage);
+
+        // Tiny Glowing Chaos Bug Peeking from Eye Slit
+        const chaosBug = new THREE.Mesh(new THREE.SphereGeometry(0.2, 6, 6), chaosBugGlowMat);
+        chaosBug.position.set(0.3, 5.1, 0.65);
+        bodyGroup.add(chaosBug);
+
+        // Monumental Two-Handed Long Executioner Curved Sword
+        const executionerSword = new THREE.Mesh(new THREE.BoxGeometry(0.35, 5.8, 0.7), curvedBladeMat);
+        executionerSword.position.set(1.6, 4.2, 1.5);
+        executionerSword.rotation.x = Math.PI / 4;
+        bodyGroup.add(executionerSword);
+
+        const sinnerAura = new THREE.PointLight(0x06b6d4, 8.0, 55.0);
+        sinnerAura.position.set(0, 4.5, 0);
+        bodyGroup.add(sinnerAura);
+
+        root.scale.set(4.6, 4.6, 4.6);
+        root.userData = { bodyGroup, auraLight: sinnerAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 6. MAGMA WYRM MAKAR, WYRM OF THE PRECIPICE (outside_magma_wyrm_makar_caldera)
+    createMagmaWyrmMakarCaldera(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, 38.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const volcanicScalesMat = new THREE.MeshStandardMaterial({ color: 0x1c1917, roughness: 0.95 });
+        const boilingMagmaMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 3.8 });
+        const obsidianSwordMat = new THREE.MeshStandardMaterial({ color: 0x09090b, metalness: 0.9, roughness: 0.2 });
+
+        // Immense Low-Slung Quadrupedal Lava Wyrm Torso
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(3.6, 2.4, 6.5), volcanicScalesMat);
+        torso.position.set(0, 2.0, 0);
+        bodyGroup.add(torso);
+
+        // Broad Horn-Crowned Dragon Skull
+        const head = new THREE.Mesh(new THREE.ConeGeometry(1.6, 3.2, 6), volcanicScalesMat);
+        head.position.set(0, 2.8, 4.0);
+        head.rotation.x = Math.PI / 2;
+        bodyGroup.add(head);
+
+        // Glowing Molten Lava Throat Core
+        const lavaThroat = new THREE.Mesh(new THREE.SphereGeometry(1.1, 8, 8), boilingMagmaMat);
+        lavaThroat.position.set(0, 2.2, 3.6);
+        bodyGroup.add(lavaThroat);
+
+        // Massive Heavy Tail trailing behind
+        const wyrmTail = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 1.6, 5.0, 8), volcanicScalesMat);
+        wyrmTail.position.set(0, 1.5, -4.5);
+        wyrmTail.rotation.x = -0.4;
+        bodyGroup.add(wyrmTail);
+
+        // Colossal Curved Obsidian Guillotine Sword Held in Right Claw
+        const wyrmSword = new THREE.Mesh(new THREE.BoxGeometry(0.5, 6.2, 1.4), obsidianSwordMat);
+        wyrmSword.position.set(2.8, 3.5, 2.2);
+        wyrmSword.rotation.x = Math.PI / 4;
+        bodyGroup.add(wyrmSword);
+
+        const makarAura = new THREE.PointLight(0xef4444, 9.5, 75.0);
+        makarAura.position.set(0, 3.5, 2.0);
+        bodyGroup.add(makarAura);
+
+        root.scale.set(5.4, 5.4, 5.4);
+        root.userData = { bodyGroup, auraLight: makarAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 7. VALIANT GARGOYLE & TWIN TWINBLADE (outside_valiant_gargoyle_aqueduct_terrace)
+    createValiantGargoylesAqueduct(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, -38.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const gargoyleStoneMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.8, metalness: 0.25 });
+        const corpseWaxMat = new THREE.MeshStandardMaterial({ color: 0xca8a04, roughness: 0.5 });
+        const ghostflameAuraMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 3.2 });
+
+        // Muscular Chiseled Stone Torso
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.9, 3.8, 8), gargoyleStoneMat);
+        torso.position.y = 3.2;
+        bodyGroup.add(torso);
+
+        // Grotesque Horned Gargoyle Visage
+        const head = new THREE.Mesh(new THREE.DodecahedronGeometry(1.1, 1), gargoyleStoneMat);
+        head.position.set(0, 5.4, 0.3);
+        bodyGroup.add(head);
+
+        // 2 Spreading Ragged Stone Wings
+        for (let w = -1; w <= 1; w += 2) {
+            const wing = new THREE.Mesh(new THREE.BoxGeometry(4.0, 2.4, 0.2), gargoyleStoneMat);
+            wing.position.set(w * 2.8, 4.4, -1.2);
+            wing.rotation.y = w * 0.45;
+            wing.rotation.z = w * 0.25;
+            bodyGroup.add(wing);
+        }
+
+        // Gargoyle Greatsword in Right Hand
+        const greatsword = new THREE.Mesh(new THREE.BoxGeometry(0.4, 5.2, 0.8), corpseWaxMat);
+        greatsword.position.set(2.4, 3.8, 1.2);
+        greatsword.rotation.x = Math.PI / 4;
+        bodyGroup.add(greatsword);
+
+        const gargoyleAura = new THREE.PointLight(0x38bdf8, 8.8, 65.0);
+        gargoyleAura.position.set(0, 4.5, 0.5);
+        bodyGroup.add(gargoyleAura);
+
+        root.scale.set(5.2, 5.2, 5.2);
+        root.userData = { bodyGroup, auraLight: gargoyleAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 8. GOLDEN HIPPOPOTAMUS, BEHEMOTH OF SCADUTREE (outside_golden_hippopotamus_scadutree_spire)
+    createGoldenHippopotamusSpire(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, 28.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const behemothHideMat = new THREE.MeshStandardMaterial({ color: 0x3f3f46, roughness: 0.9 });
+        const holyGoldQuillMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xeab308, emissiveIntensity: 3.8 });
+        const mawTeethMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, roughness: 0.4 });
+
+        // Monumental Bulky Behemoth Torso
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(4.2, 3.2, 6.8), behemothHideMat);
+        torso.position.set(0, 2.6, 0);
+        bodyGroup.add(torso);
+
+        // Enormous Gaping Jaw with Giant Teeth
+        const upperJaw = new THREE.Mesh(new THREE.BoxGeometry(3.0, 1.6, 3.2), behemothHideMat);
+        upperJaw.position.set(0, 3.8, 3.8);
+        bodyGroup.add(upperJaw);
+
+        const lowerJaw = new THREE.Mesh(new THREE.BoxGeometry(3.0, 1.2, 3.2), behemothHideMat);
+        lowerJaw.position.set(0, 1.8, 3.8);
+        bodyGroup.add(lowerJaw);
+
+        // Huge Humanoid-Sized Teeth in Gaping Maw
+        for (let t = -1; t <= 1; t += 2) {
+            const tooth = new THREE.Mesh(new THREE.ConeGeometry(0.35, 1.4, 4), mawTeethMat);
+            tooth.position.set(t * 1.0, 2.6, 4.8);
+            bodyGroup.add(tooth);
+        }
+
+        // Dozens of Divine Golden Quills Sprouting Along Back
+        for (let q = 0; q < 8; q++) {
+            const qx = (q % 2 === 0 ? -1.2 : 1.2);
+            const qz = -2.0 + Math.floor(q / 2) * 1.5;
+
+            const quill = new THREE.Mesh(new THREE.ConeGeometry(0.25, 2.6, 6), holyGoldQuillMat);
+            quill.position.set(qx, 4.6, qz);
+            quill.rotation.x = -0.3;
+            quill.rotation.z = (q % 2 === 0 ? -0.4 : 0.4);
+            bodyGroup.add(quill);
+        }
+
+        const hippoAura = new THREE.PointLight(0xfacc15, 9.8, 75.0);
+        hippoAura.position.set(0, 4.0, 1.0);
+        bodyGroup.add(hippoAura);
+
+        root.scale.set(5.5, 5.5, 5.5);
+        root.userData = { bodyGroup, auraLight: hippoAura };
         this.scene.add(root);
         return root;
     }

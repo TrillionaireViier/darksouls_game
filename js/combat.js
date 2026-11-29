@@ -6297,6 +6297,127 @@ class DarkSoulsCombat {
                 radius: 8.5,
                 spawnPos: { x: -3655, z: 280 },
                 create: (cf, x, z) => cf.createMaleniaGoddessOfRot ? cf.createMaleniaGoddessOfRot(x, z) : cf.createSoulsborneBoss({ id: 'malenia_goddess_of_rot', theme: 'blood', bossScale: 4.6 }, x, z)
+            },
+            // === 8 BRAND-NEW APEX OUTSIDE REALM BOSSES (V84 EXPANSION) ===
+            {
+                id: 'outside_dragonrider_heides_tower_spire',
+                name: 'DRAGONRIDER OF HEIDE\'S SUNKEN BASILICA',
+                title: 'Outside Realm: Heide\'s Tower &bull; Twin-Blade Halberd, Tower Shield & Submerged Sea Basin',
+                unlockLocationId: 'outside_dragonrider_heides_tower_spire',
+                icon: '🛡️',
+                theme: 'stone',
+                bossScale: 4.8,
+                maxHp: 215000,
+                damage: 3680,
+                souls: 32000000,
+                radius: 8.8,
+                spawnPos: { x: -3685, z: -320 },
+                create: (cf, x, z) => cf.createDragonriderHeide ? cf.createDragonriderHeide(x, z) : cf.createSoulsborneBoss({ id: 'dragonrider_heide', theme: 'stone', bossScale: 4.8 }, x, z)
+            },
+            {
+                id: 'outside_capra_demon_burg_cobblestone',
+                name: 'CAPRA DEMON & TWIN HELLHOUND PACK',
+                title: 'Outside Realm: Lower Undead Burg &bull; Demonic Machete Flurries, Narrow Stairs & Spiked Pit',
+                unlockLocationId: 'outside_capra_demon_burg_cobblestone',
+                icon: '🐐',
+                theme: 'beast',
+                bossScale: 4.5,
+                maxHp: 205000,
+                damage: 3600,
+                souls: 30000000,
+                radius: 8.0,
+                spawnPos: { x: -3715, z: 240 },
+                create: (cf, x, z) => cf.createCapraDemonBurg ? cf.createCapraDemonBurg(x, z) : cf.createSoulsborneBoss({ id: 'capra_demon_burg', theme: 'beast', bossScale: 4.5 }, x, z)
+            },
+            {
+                id: 'outside_crystal_sage_marsh_pagoda',
+                name: 'CRYSTAL SAGE, SCHOLAR OF THE GRAND ARCHIVES',
+                title: 'Outside Realm: Crucifixion Woods &bull; Crystal Soul Spears, Sorcery Clones & Arcane Pagoda',
+                unlockLocationId: 'outside_crystal_sage_marsh_pagoda',
+                icon: '🔮',
+                theme: 'magic',
+                bossScale: 4.6,
+                maxHp: 212000,
+                damage: 3660,
+                souls: 31500000,
+                radius: 8.2,
+                spawnPos: { x: -3745, z: -260 },
+                create: (cf, x, z) => cf.createCrystalSageMarsh ? cf.createCrystalSageMarsh(x, z) : cf.createSoulsborneBoss({ id: 'crystal_sage_marsh', theme: 'magic', bossScale: 4.6 }, x, z)
+            },
+            {
+                id: 'outside_leonine_misbegotten_courtyard',
+                name: 'LEONINE MISBEGOTTEN, SCION OF THE MORNE REBELLION',
+                title: 'Outside Realm: Castle Morne Courtyard &bull; Feral Grafted Blade Greatsword, Leaping Slashes & Beast Roar',
+                unlockLocationId: 'outside_leonine_misbegotten_courtyard',
+                icon: '🦁',
+                theme: 'beast',
+                bossScale: 4.7,
+                maxHp: 218000,
+                damage: 3720,
+                souls: 33000000,
+                radius: 8.6,
+                spawnPos: { x: -3775, z: 310 },
+                create: (cf, x, z) => cf.createLeonineMisbegottenCourtyard ? cf.createLeonineMisbegottenCourtyard(x, z) : cf.createSoulsborneBoss({ id: 'leonine_misbegotten_courtyard', theme: 'beast', bossScale: 4.7 }, x, z)
+            },
+            {
+                id: 'outside_lost_sinner_water_prison',
+                name: 'THE LOST SINNER, PENITENT OF THE BED OF CHAOS',
+                title: 'Outside Realm: Sinner\'s Rise &bull; Shadow Leaping Thrusts, Chaos Bug & Blinding Executioner Blade',
+                unlockLocationId: 'outside_lost_sinner_water_prison',
+                icon: '⛓️',
+                theme: 'dark',
+                bossScale: 4.6,
+                maxHp: 222000,
+                damage: 3750,
+                souls: 34000000,
+                radius: 8.4,
+                spawnPos: { x: -3805, z: -180 },
+                create: (cf, x, z) => cf.createLostSinnerPrison ? cf.createLostSinnerPrison(x, z) : cf.createSoulsborneBoss({ id: 'lost_sinner_prison', theme: 'dark', bossScale: 4.6 }, x, z)
+            },
+            {
+                id: 'outside_magma_wyrm_makar_caldera',
+                name: 'MAGMA WYRM MAKAR, WYRM OF THE MOLTEN PRECIPICE',
+                title: 'Outside Realm: Ruin-Strewn Precipice &bull; Boiling Lava Spills, Guillotine Greatsword & Horn Charge',
+                unlockLocationId: 'outside_magma_wyrm_makar_caldera',
+                icon: '🦎',
+                theme: 'fire',
+                bossScale: 5.4,
+                maxHp: 230000,
+                damage: 3820,
+                souls: 36000000,
+                radius: 9.8,
+                spawnPos: { x: -3835, z: 210 },
+                create: (cf, x, z) => cf.createMagmaWyrmMakarCaldera ? cf.createMagmaWyrmMakarCaldera(x, z) : cf.createSoulsborneBoss({ id: 'magma_wyrm_makar_caldera', theme: 'fire', bossScale: 5.4 }, x, z)
+            },
+            {
+                id: 'outside_valiant_gargoyle_aqueduct_terrace',
+                name: 'VALIANT GARGOYLE & TWIN TWINBLADE GARGOYLE',
+                title: 'Outside Realm: Siofra River Aqueduct &bull; Necrotic Poison Breath, Gargoyle Greatsword & Corpse-Wax Twinblade',
+                unlockLocationId: 'outside_valiant_gargoyle_aqueduct_terrace',
+                icon: '🏛️',
+                theme: 'stone',
+                bossScale: 5.2,
+                maxHp: 226000,
+                damage: 3780,
+                souls: 35000000,
+                radius: 9.2,
+                spawnPos: { x: -3865, z: -320 },
+                create: (cf, x, z) => cf.createValiantGargoylesAqueduct ? cf.createValiantGargoylesAqueduct(x, z) : cf.createSoulsborneBoss({ id: 'valiant_gargoyles_aqueduct', theme: 'stone', bossScale: 5.2 }, x, z)
+            },
+            {
+                id: 'outside_golden_hippopotamus_scadutree_spire',
+                name: 'GOLDEN HIPPOPOTAMUS, BEHEMOTH OF THE SCADUTREE',
+                title: 'Outside Realm: Shadow Keep Scadutree Base &bull; Golden Needle Barrage, Gaping Maw Bite & Behemoth Slam',
+                unlockLocationId: 'outside_golden_hippopotamus_scadutree_spire',
+                icon: '🦛',
+                theme: 'holy',
+                bossScale: 5.5,
+                maxHp: 235000,
+                damage: 3850,
+                souls: 37500000,
+                radius: 10.2,
+                spawnPos: { x: -3895, z: 270 },
+                create: (cf, x, z) => cf.createGoldenHippopotamusSpire ? cf.createGoldenHippopotamusSpire(x, z) : cf.createSoulsborneBoss({ id: 'golden_hippopotamus_spire', theme: 'holy', bossScale: 5.5 }, x, z)
             }
         ];
     }
@@ -6721,7 +6842,16 @@ class DarkSoulsCombat {
             [-3565.0, -4.0, -160.0], [-3573.0, -4.0, -168.0], [-3557.0, -4.0, -152.0],   // Cathedral of the Deep (Grave Warden Kukris)
             [-3595.0, 52.0, 190.0], [-3603.0, 52.0, 198.0], [-3587.0, 52.0, 182.0],       // Dragon-Aerie (Dragonfang Soldiers)
             [-3625.0, 18.0, -360.0], [-3633.0, 18.0, -368.0], [-3617.0, 18.0, -352.0],   // Mountaintops of Giants (Zamor Frost Heroes)
-            [-3655.0, -32.0, 280.0], [-3663.0, -32.0, 288.0], [-3647.0, -32.0, 272.0]    // Haligtree Roots (Cleanrot Finlay Knights)
+            [-3655.0, -32.0, 280.0], [-3663.0, -32.0, 288.0], [-3647.0, -32.0, 272.0],   // Haligtree Roots (Cleanrot Finlay Knights)
+            // 8 Brand-New Outside Ascended Expeditions Patrols (V84 Expansion):
+            [-3685.0, 22.0, -320.0], [-3693.0, 22.0, -328.0], [-3677.0, 22.0, -312.0],   // Heide's Tower (Heide Old Knights)
+            [-3715.0, -16.0, 240.0], [-3723.0, -16.0, 248.0], [-3707.0, -16.0, 232.0],   // Lower Burg (Undead Assassin Thieves)
+            [-3745.0, 8.0, -260.0], [-3753.0, 8.0, -268.0], [-3737.0, 8.0, -252.0],       // Crucifixion Woods (Sage's Apprentices)
+            [-3775.0, -6.0, 310.0], [-3783.0, -6.0, 318.0], [-3767.0, -6.0, 302.0],       // Castle Morne (Winged Misbegotten)
+            [-3805.0, -34.0, -180.0], [-3813.0, -34.0, -188.0], [-3797.0, -34.0, -172.0], // Sinner's Rise (Enhanced Jailers)
+            [-3835.0, 38.0, 210.0], [-3843.0, 38.0, 218.0], [-3827.0, 38.0, 202.0],       // Ruin-Strewn Precipice (Glintstone Miners)
+            [-3865.0, -38.0, -320.0], [-3873.0, -38.0, -328.0], [-3857.0, -38.0, -312.0], // Siofra Aqueduct (Nox Swordstresses)
+            [-3895.0, 28.0, 270.0], [-3903.0, 28.0, 278.0], [-3887.0, 28.0, 262.0]        // Shadow Keep (Shadow Keep Fire Knights)
         ];
         outsidePositions.forEach((pos, idx) => {
             const types = [
@@ -6748,7 +6878,7 @@ class DarkSoulsCombat {
                 'skeleton_wheel', 'boreal_outrider', 'fingercreeper', 'bloodfiend_cleaver',
                 'nightjar_tengu', 'golden_envoy', 'church_nightmare', 'ironclad_turtle',
                 'fire_monk_prelate', 'hornsent_inquisitor', 'syan_mirror_squire', 'chaos_fire_harpy',
-                'messmer_fire_knight', 'winter_lantern_brain', 'gargoyle_profaned_herald', 'lothric_knights_greatlance', 'dark_chasm_havel_phantom', 'desert_pyromancer_sorceress', 'yharnam_scourge_werewolf', 'carthus_skeleton_assassin', 'depths_butcher_executioner', 'amana_water_priestess', 'lothric_royal_winged_knight', 'forbidden_woods_snake_host', 'new_londo_darkwraith_knight', 'blighttown_blowdart_hollow', 'yharnam_cloaked_beast_patient', 'moonside_hardhead_spider', 'cathedral_knight_garden', 'alonne_captain_forge', 'yahargul_snatcher_kidnapper', 'divine_horned_warrior', 'yahargul_bell_ringing_woman', 'demon_ruins_taurus_statue', 'purgatory_skeletal_halberdier', 'darkroot_treant_sentinel', 'smouldering_ghru_pyromancer', 'undead_settlement_evangelist', 'raya_lucaria_lazuli_scholar', 'research_hall_enlarged_head', 'sens_manserpent_lightningblade', 'ariamis_phalanx_spearman', 'hemwick_mad_one_stalker', 'profaned_gargoyle_lancer', 'cathedral_grave_warden_kukri', 'dragonfang_soldier_greathammer', 'zamor_hero_frost', 'cleanrot_finlay_spear_scythe'
+                'messmer_fire_knight', 'winter_lantern_brain', 'gargoyle_profaned_herald', 'lothric_knights_greatlance', 'dark_chasm_havel_phantom', 'desert_pyromancer_sorceress', 'yharnam_scourge_werewolf', 'carthus_skeleton_assassin', 'depths_butcher_executioner', 'amana_water_priestess', 'lothric_royal_winged_knight', 'forbidden_woods_snake_host', 'new_londo_darkwraith_knight', 'blighttown_blowdart_hollow', 'yharnam_cloaked_beast_patient', 'moonside_hardhead_spider', 'cathedral_knight_garden', 'alonne_captain_forge', 'yahargul_snatcher_kidnapper', 'divine_horned_warrior', 'yahargul_bell_ringing_woman', 'demon_ruins_taurus_statue', 'purgatory_skeletal_halberdier', 'darkroot_treant_sentinel', 'smouldering_ghru_pyromancer', 'undead_settlement_evangelist', 'raya_lucaria_lazuli_scholar', 'research_hall_enlarged_head', 'sens_manserpent_lightningblade', 'ariamis_phalanx_spearman', 'hemwick_mad_one_stalker', 'profaned_gargoyle_lancer', 'cathedral_grave_warden_kukri', 'dragonfang_soldier_greathammer', 'zamor_hero_frost', 'cleanrot_finlay_spear_scythe', 'heide_old_knight_colossus', 'undead_assassin_thief_dual_daggers', 'sages_apprentice_crystal_catalyst', 'winged_misbegotten_striker', 'enhanced_undead_jailer_manacles', 'glintstone_miner_pickaxe', 'nox_swordstress_flowing_blade', 'shadow_keep_fire_knight'
             ];
             const mType = types[idx % types.length];
             const isGorgon = (mType === 'gorgon_medusa');

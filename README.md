@@ -67,7 +67,7 @@ Use the **⚔️ BOSS ROSTER** button or the **Bonfire Altar** to challenge any 
    - *Abilities*: Relentless 3-hit flaming sword flurry, 360° radiant Sunlight Burst shockwave (`playSunlightFlame()`), lunging flame thrust.
    - *Reward*: 20,000 Souls
 
-### 🌲 Outside Realm Apex Bosses & 353 Legendary Boss Roster
+### 🌲 Outside Realm Apex Bosses & 361 Legendary Boss Roster
 Traverse beyond the West Courtyard Gatehouse into the expansive Outside wilderness to challenge 281 legendary bosses across all Soulsborne eras:
 - **Maliketh, The Black Blade (Маликейт Черный Клинок)** — Abyssal Eclipse Chasm
   - Wolf-beast anatomy in golden dragon plate, wielding the colossal Destined Death Greatsword radiating crimson-black vortex waves.
@@ -274,9 +274,29 @@ Encounter newly crafted, fully rigged Three.js procedural 3D creatures with cust
 
 ---
 
-## 🌲 Outside Realm Expeditions & Apex Lords (641 Fast-Travel Locations & 165 Outside Zones)
+## 🌲 Outside Realm Expeditions & Apex Lords (649 Fast-Travel Locations & 173 Outside Zones)
 
-The outside world beyond the Royal Citadel gates spans over 3,650 meters of primeval terrain, ancient archtree forests, volcanic calderas, and abyssal ruins, featuring 149 bespoke Outside locations, 148 active mob patrols, and 110 apex Soulsborne lords:
+The outside world beyond the Royal Citadel gates spans over 3,900 meters of primeval terrain, ancient archtree forests, volcanic calderas, and abyssal ruins, featuring 157 bespoke Outside locations, 156 active mob patrols, and 118 apex Soulsborne lords:
+
+### 🌟 8 Brand-New Bespoke 3D Mob Archetypes (V84 Expansion)
+1. **Heide Old Knight Stone Colossus (Cracked Green Stone Greatsword)**: Towering green-patinated cracked stone golem swinging a monumental rectangular basalt greatsword with glowing cyan runic eyes.
+2. **Lower Burg Undead Assassin Thief (Dual Bleed Bandit Daggers & Dark Cowl)**: Dark cowled shadow stalker in blackened leather brigandine, dual-wielding serrated bleed bandit daggers with blazing crimson eye slits.
+3. **Sage's Apprentice Crystal Scholar (Big Floppy Scholar Hat & Amethyst Crystal Wand)**: Scholar in oversized brimmed floppy hat and flowing indigo robes, casting homing soul darts from a crystal staff node.
+4. **Winged Misbegotten Harpy Striker (Feathered Harpy Wings & Rusted Cleaver)**: Feral chimera beast with feathered harpy wings and canine fangs, leaping through the air with a rusted iron cleaver.
+5. **Enhanced Sinner Jailer Flayer (Mask of the Sinner & Spiked Barbed Manacles)**: Bruised gaunt warden encased in spiked sinner mask and heavy barbed wire chains, swinging an iron flail through flooded corridors.
+6. **Precipice Glintstone Miner Pickaxe (Rock-Crusted Skin & Magma Lantern)**: Rock-crusted miner with crystalline skin and leather apron, swinging a massive dual-pronged mining pickaxe with a magma lantern.
+7. **Nox Swordstress Flowing Waterblade (Mirror-Silver Crown & Flowing Waterblade)**: Graceful assassin in conical mirror-silver helm and silk robes, wielding a segmented liquid mercury flowing whip-sword.
+8. **Shadow Keep Crimson Fire Knight (Crimson Silk Surcoat & Blazing Flame Dagger)**: Slender knight in crimson silk robes and fluted black steel, lunging with blazing flame daggers imbued with Messmer's fire.
+
+### 👑 8 Brand-New Apex Outside Lords & Arenas (V84 Expansion)
+1. **Dragonrider of Heide's Sunken Basilica (Heide's Tower of Flame & Submerged Basilica Terrace)**: Massive red-plumed bronze armor, colossal 6m twin-blade dragonrider halberd, and tower greatshield standing above flooded ruins (+22.0m elevation).
+2. **Capra Demon & Twin Hellhound Pack (Lower Undead Burg & Cramped Cobblestone Altar)**: Demonic goat skull with curved ram horns, muscular crimson beast torso, and dual colossal jagged demon machetes in a cramped courtyard (-16.0m elevation).
+3. **Crystal Sage, Scholar of the Grand Archives (Crucifixion Woods & Sunken Crystal Sage Pagoda)**: Enormous wide-brimmed sage hat dripping with amethyst crystals, tattered indigo robes, floating sorcery catalyst, and crystal rapier (+8.0m elevation).
+4. **Leonine Misbegotten, Scion of the Morne Rebellion (Castle Morne Courtyard & Misbegotten Pyre)**: Feral red-maned beast lion wielding the colossal Grafted Blade Greatsword welded from dozens of swords, roaring with animalistic fury (-6.0m elevation).
+5. **The Lost Sinner, Penitent of the Bed of Chaos (Sinner's Rise & Flooded Water Prison Dungeon)**: Spiked iron prisoner headcage with black eye ribbons, ragged penitent wraps, and a monumental two-handed long curved executioner sword (-34.0m elevation).
+6. **Magma Wyrm Makar, Wyrm of the Molten Precipice (Ruin-Strewn Precipice & Magma Wyrm Caldera)**: Immense quadrupedal lava dragon with horned skull, boiling magma throat core, and colossal curved obsidian guillotine sword (+38.0m elevation).
+7. **Valiant Gargoyle & Twin Twinblade Gargoyle (Siofra River Aqueduct & Eternal Waterfall Terrace)**: Chiseled stone gargoyle with necrotic green rot veins, ragged wings, colossal corpse-wax gargoyle greatsword, and twinblade (-38.0m elevation).
+8. **Golden Hippopotamus, Behemoth of the Scadutree (Shadow Keep Scadutree Base & Sunken Church Courtyard)**: Colossal behemoth with gaping tooth-lined maw and dozens of divine golden quills sprouting along back and flanks (+28.0m elevation).
 
 ### 🌟 8 Brand-New Bespoke 3D Mob Archetypes (V83 Expansion)
 1. **Sen's Fortress Manserpent Lightningblade (Cobra Hood & Lightning Shotel)**: Hulking reptilian ophidian warrior with scaled cobra hood, swinging a serrated curved shotel infused with yellow lightning sparks.

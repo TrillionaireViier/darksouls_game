@@ -606,7 +606,7 @@
                 this.drawZoneRect(ctx, -35, -95, 70, 50, "rgba(15, 30, 40, 0.65)", "#00e5ff", "SERPENT SANCTUARY (-4m)");
 
                 // Outside Realm: Darkroot Archtrees & Expanded Wildlands
-                this.drawZoneRect(ctx, -3720, -1250, 3692, 2500, "rgba(18, 45, 28, 0.35)", "#22c55e", "OUTSIDE REALM & EXPEDITIONS: WEST WILDLANDS & ARCHTREES (0m)");
+                this.drawZoneRect(ctx, -3960, -1350, 3932, 2700, "rgba(18, 45, 28, 0.35)", "#22c55e", "OUTSIDE REALM & EXPEDITIONS: WEST WILDLANDS & ARCHTREES (0m)");
                 this.drawZoneRect(ctx, -85, 20, 60, 40, "rgba(10, 45, 60, 0.65)", "#00f5ff", "🛸 FALLEN STARSHIP BAZAAR (30 MERCHANTS)");
                 this.drawZoneRect(ctx, -285, 50, 50, 50, "rgba(55, 15, 15, 0.60)", "#ef4444", "🌋 JAGGED PEAK CALDERA (+4m)");
                 this.drawZoneRect(ctx, -195, -135, 40, 40, "rgba(50, 15, 25, 0.60)", "#f97316", "🏰 SHADOW KEEP RAMPARTS (+4m)");
@@ -744,6 +744,15 @@
                 this.drawZoneRect(ctx, -3595, 190, 40, 40, "rgba(75, 20, 20, 0.65)", "#ef4444", "🐉 DRAGON-AERIE CLOUD PEAK (+52m)");
                 this.drawZoneRect(ctx, -3625, -360, 40, 40, "rgba(85, 20, 35, 0.65)", "#e11d48", "🌋 GIANTS FROZEN PLATEAU (+18m)");
                 this.drawZoneRect(ctx, -3655, 280, 40, 40, "rgba(80, 15, 35, 0.65)", "#f43f5e", "🌺 HALIGTREE ROT SANCTUARY (-32m)");
+                // 8 Brand-New Outside Realm Expeditions (V84 Expansion)
+                this.drawZoneRect(ctx, -3685, -320, 40, 40, "rgba(20, 45, 60, 0.65)", "#f59e0b", "🛡️ HEIDE'S BASILICA (+22m)");
+                this.drawZoneRect(ctx, -3715, 240, 40, 40, "rgba(50, 15, 20, 0.65)", "#ef4444", "🐐 LOWER BURG COBBLE (-16m)");
+                this.drawZoneRect(ctx, -3745, -260, 40, 40, "rgba(45, 15, 65, 0.65)", "#a855f7", "🔮 SAGE CRUCIFIXION (+8m)");
+                this.drawZoneRect(ctx, -3775, 310, 40, 40, "rgba(65, 25, 10, 0.65)", "#f97316", "🦁 CASTLE MORNE PYRE (-6m)");
+                this.drawZoneRect(ctx, -3805, -180, 40, 40, "rgba(15, 45, 55, 0.65)", "#06b6d4", "⛓️ SINNER'S WATER PRISON (-34m)");
+                this.drawZoneRect(ctx, -3835, 210, 40, 40, "rgba(75, 15, 25, 0.65)", "#e11d48", "🦎 MAGMA WYRM PRECIPICE (+38m)");
+                this.drawZoneRect(ctx, -3865, -320, 40, 40, "rgba(15, 35, 75, 0.65)", "#38bdf8", "🏛️ SIOFRA AQUEDUCT (-38m)");
+                this.drawZoneRect(ctx, -3895, 270, 40, 40, "rgba(65, 50, 15, 0.65)", "#facc15", "🦛 SCADUTREE CHURCH (+28m)");
             }
 
             // 3. Draw All World Pins

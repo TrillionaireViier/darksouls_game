@@ -1047,8 +1047,41 @@ class DarkSoulsWorld {
             return -2.0;
         }
 
-        // 5b. Outside Realm & Extended Expeditions: x in [-3720, -28], z in [-1650, 1650]
-        if (x >= -3720 && x <= -28 && z >= -1650 && z <= 1650) {
+        // 5b. Outside Realm & Extended Expeditions: x in [-3960, -28], z in [-1750, 1750]
+        if (x >= -3960 && x <= -28 && z >= -1750 && z <= 1750) {
+            // === 8 BRAND-NEW ASCENDED OUTSIDE REALM EXPEDITIONS (V84 EXPANSION) ===
+            // 1. Heide's Tower of Flame & Submerged Basilica Terrace (outside_dragonrider_heides_tower_spire) (elev: +22.0m)
+            if (x >= -3730 && x <= -3640 && z >= -365 && z <= -275) {
+                return 22.0;
+            }
+            // 2. Lower Undead Burg & Cramped Cobblestone Altar (outside_capra_demon_burg_cobblestone) (elev: -16.0m)
+            if (x >= -3760 && x <= -3670 && z >= 195 && z <= 285) {
+                return -16.0;
+            }
+            // 3. Crucifixion Woods & Sunken Crystal Sage Pagoda (outside_crystal_sage_marsh_pagoda) (elev: +8.0m)
+            if (x >= -3790 && x <= -3700 && z >= -305 && z <= -215) {
+                return 8.0;
+            }
+            // 4. Castle Morne Courtyard & Misbegotten Pyre (outside_leonine_misbegotten_courtyard) (elev: -6.0m)
+            if (x >= -3820 && x <= -3730 && z >= 265 && z <= 355) {
+                return -6.0;
+            }
+            // 5. Sinner's Rise & Flooded Water Prison Dungeon (outside_lost_sinner_water_prison) (elev: -34.0m)
+            if (x >= -3850 && x <= -3760 && z >= -225 && z <= -135) {
+                return -34.0;
+            }
+            // 6. Ruin-Strewn Precipice & Magma Wyrm Caldera (outside_magma_wyrm_makar_caldera) (elev: +38.0m)
+            if (x >= -3880 && x <= -3790 && z >= 165 && z <= 255) {
+                return 38.0;
+            }
+            // 7. Siofra River Aqueduct & Eternal Waterfall Terrace (outside_valiant_gargoyle_aqueduct_terrace) (elev: -38.0m)
+            if (x >= -3910 && x <= -3820 && z >= -365 && z <= -275) {
+                return -38.0;
+            }
+            // 8. Shadow Keep Scadutree Base & Sunken Church Courtyard (outside_golden_hippopotamus_scadutree_spire) (elev: +28.0m)
+            if (x >= -3940 && x <= -3850 && z >= 225 && z <= 315) {
+                return 28.0;
+            }
             // === 8 BRAND-NEW ASCENDED OUTSIDE REALM EXPEDITIONS (V83 EXPANSION) ===
             // 1. Sen's Fortress High Battlement & Iron Spire (outside_iron_golem_battlement_spire) (elev: +48.0m)
             if (x >= -3490 && x <= -3400 && z >= -365 && z <= -275) {
@@ -4292,6 +4325,7 @@ class DarkSoulsWorld {
         this.buildEightAscendedOutsideExpeditionsV81(outsideGroup);
         this.buildEightAscendedOutsideExpeditionsV82(outsideGroup);
         this.buildEightAscendedOutsideExpeditionsV83(outsideGroup);
+        this.buildEightAscendedOutsideExpeditionsV84(outsideGroup);
 
         this.scene.add(outsideGroup);
     }
@@ -10232,6 +10266,365 @@ class DarkSoulsWorld {
         outsideGroup.add(maleniaLight);
 
         this.createFloorSoapstone(-3655, -32.0, 292, "#f43f5e", "🌺 HALIGTREE ROOTS GODDESS OF ROT SANCTUARY", "Malenia's blade dances with blinding elegance! When she ascends into the air, sprint away from her triple Waterfowl flurry, then punish the blooming aeonia explosion!");
+    }
+
+    buildEightAscendedOutsideExpeditionsV84(outsideGroup) {
+        // ====================================================================
+        // 8 BRAND-NEW ASCENDED OUTSIDE REALM EXPEDITIONS (V84 EXPANSION)
+        // ====================================================================
+
+        // --------------------------------------------------------------------
+        // 1. HEIDE'S TOWER OF FLAME & SUBMERGED BASILICA TERRACE
+        // Center: (-3685, 22.0, -320) | Elev: +22.0m | Theme: Sunken Sea Cathedral, Green Stone & Dragonrider
+        // --------------------------------------------------------------------
+        const heideStoneMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.75, metalness: 0.2 });
+        const seaGreenBronzeMat = new THREE.MeshStandardMaterial({ color: 0x0d9488, metalness: 0.75, roughness: 0.35 });
+        const flameBeaconMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 3.2 });
+        const oceanWaterMat = new THREE.MeshStandardMaterial({ color: 0x0369a1, roughness: 0.1, metalness: 0.8 });
+
+        // Monumental Circular Basilica Terrace Platform
+        const heidePlatform = new THREE.Mesh(new THREE.CylinderGeometry(28, 30, 4.0, 24), heideStoneMat);
+        heidePlatform.position.set(-3685, 20.0, -320);
+        heidePlatform.receiveShadow = true;
+        outsideGroup.add(heidePlatform);
+
+        // Submerged Water Rim Basin
+        const oceanRim = new THREE.Mesh(new THREE.RingGeometry(28, 42, 24), oceanWaterMat);
+        oceanRim.rotation.x = -Math.PI / 2;
+        oceanRim.position.set(-3685, 19.5, -320);
+        outsideGroup.add(oceanRim);
+
+        // 6 Colossal Fluted Aqueduct Pillars
+        for (let p = 0; p < 6; p++) {
+            const angle = (p / 6) * Math.PI * 2;
+            const px = -3685 + Math.cos(angle) * 22;
+            const pz = -320 + Math.sin(angle) * 22;
+
+            const pillar = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 2.0, 16.0, 12), heideStoneMat);
+            pillar.position.set(px, 28.0, pz);
+            outsideGroup.add(pillar);
+
+            const pillarCap = new THREE.Mesh(new THREE.BoxGeometry(4.2, 1.2, 4.2), seaGreenBronzeMat);
+            pillarCap.position.set(px, 36.6, pz);
+            outsideGroup.add(pillarCap);
+        }
+
+        // Central Eternal Tower of Flame Lighthouse Beacon
+        const beaconBase = new THREE.Mesh(new THREE.CylinderGeometry(3.5, 4.5, 8.0, 12), heideStoneMat);
+        beaconBase.position.set(-3685, 26.0, -320);
+        outsideGroup.add(beaconBase);
+
+        const eternalBrazier = new THREE.Mesh(new THREE.DodecahedronGeometry(2.4, 1), flameBeaconMat);
+        eternalBrazier.position.set(-3685, 31.5, -320);
+        outsideGroup.add(eternalBrazier);
+
+        const heideLight = new THREE.PointLight(0xf59e0b, 3.2, 65);
+        heideLight.position.set(-3685, 33.0, -320);
+        outsideGroup.add(heideLight);
+
+        this.createFloorSoapstone(-3685, 22.0, -308, "#f59e0b", "🛡️ HEIDE'S TOWER OF FLAME & SUBMERGED BASILICA", "The Dragonrider's twin-blade halberd hits with crushing force! Circle right to slip beneath his thrusts, and do not fall into the sea!");
+
+        // --------------------------------------------------------------------
+        // 2. LOWER UNDEAD BURG & CRAMPED COBBLESTONE ALTAR
+        // Center: (-3715, -16.0, 240) | Elev: -16.0m | Theme: Claustrophobic Alley, Spikes & Capra Demon
+        // --------------------------------------------------------------------
+        const darkBurgCobbleMat = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.95 });
+        const rottenWoodMat = new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.9 });
+        const rustySpikeMat = new THREE.MeshStandardMaterial({ color: 0x374151, metalness: 0.8, roughness: 0.6 });
+        const bloodAltarMat = new THREE.MeshStandardMaterial({ color: 0x7f1d1d, roughness: 0.6 });
+
+        // Narrow Cobblestone Court Platform
+        const burgFloor = new THREE.Mesh(new THREE.BoxGeometry(46, 3.0, 42), darkBurgCobbleMat);
+        burgFloor.position.set(-3715, -17.5, 240);
+        outsideGroup.add(burgFloor);
+
+        // 2 High Medieval Flanking Alley Walls
+        const leftWall = new THREE.Mesh(new THREE.BoxGeometry(46, 14.0, 3.5), darkBurgCobbleMat);
+        leftWall.position.set(-3715, -10.0, 219);
+        outsideGroup.add(leftWall);
+
+        const rightWall = new THREE.Mesh(new THREE.BoxGeometry(46, 14.0, 3.5), darkBurgCobbleMat);
+        rightWall.position.set(-3715, -10.0, 261);
+        outsideGroup.add(rightWall);
+
+        // Weathered Wooden Staircase to Cramped Archway
+        const narrowStairs = new THREE.Mesh(new THREE.BoxGeometry(10, 8.0, 6.0), rottenWoodMat);
+        narrowStairs.position.set(-3732, -12.5, 240);
+        narrowStairs.rotation.z = -0.35;
+        outsideGroup.add(narrowStairs);
+
+        // Spiked Iron Barricades & Butcher Tables
+        for (let b = -1; b <= 1; b += 2) {
+            const barricade = new THREE.Mesh(new THREE.BoxGeometry(2.0, 3.5, 12.0), rustySpikeMat);
+            barricade.position.set(-3705, -14.5, 240 + b * 12);
+            outsideGroup.add(barricade);
+
+            const butcherTable = new THREE.Mesh(new THREE.BoxGeometry(4.0, 2.0, 3.0), bloodAltarMat);
+            butcherTable.position.set(-3715, -15.0, 240 + b * 8);
+            outsideGroup.add(butcherTable);
+        }
+
+        const capraTorch = new THREE.PointLight(0xef4444, 2.8, 55);
+        capraTorch.position.set(-3715, -10.0, 240);
+        outsideGroup.add(capraTorch);
+
+        this.createFloorSoapstone(-3715, -16.0, 252, "#ef4444", "🐐 LOWER UNDEAD BURG COBBLESTONE ALTAR", "Beware the tight arena! Immediately sprint up the narrow stairs to eliminate the vicious hellhound pack, then plunge down upon the Capra Demon!");
+
+        // --------------------------------------------------------------------
+        // 3. CRUCIFIXION WOODS & SUNKEN CRYSTAL SAGE PAGODA
+        // Center: (-3745, 8.0, -260) | Elev: +8.0m | Theme: Murky Marsh, Crystal Clusters & Crystal Sage
+        // --------------------------------------------------------------------
+        const marshMudMat = new THREE.MeshStandardMaterial({ color: 0x14532d, roughness: 0.95 });
+        const submergedRuinMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.85 });
+        const purpleCrystalMat = new THREE.MeshStandardMaterial({ color: 0xc084fc, emissive: 0xa855f7, emissiveIntensity: 3.4, roughness: 0.1 });
+        const cyanCrystalMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 2.8 });
+
+        // Murky Marsh Platform
+        const marshPlat = new THREE.Mesh(new THREE.BoxGeometry(52, 3.0, 52), marshMudMat);
+        marshPlat.position.set(-3745, 6.5, -260);
+        outsideGroup.add(marshPlat);
+
+        // Sunken Stone Pagoda Pavilion Ruins
+        const pagodaRoof = new THREE.Mesh(new THREE.ConeGeometry(9.0, 5.0, 8), submergedRuinMat);
+        pagodaRoof.position.set(-3745, 18.0, -260);
+        outsideGroup.add(pagodaRoof);
+
+        for (let c = 0; c < 4; c++) {
+            const angle = (c / 4) * Math.PI * 2 + Math.PI / 4;
+            const cx = -3745 + Math.cos(angle) * 7.5;
+            const cz = -260 + Math.sin(angle) * 7.5;
+
+            const col = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.2, 10.0, 8), submergedRuinMat);
+            col.position.set(cx, 13.0, cz);
+            outsideGroup.add(col);
+        }
+
+        // 6 Sprouting Clusters of Arcane Sorcery Crystals
+        for (let k = 0; k < 6; k++) {
+            const angle = (k / 6) * Math.PI * 2;
+            const kx = -3745 + Math.cos(angle) * 18;
+            const kz = -260 + Math.sin(angle) * 18;
+
+            const mat = (k % 2 === 0) ? purpleCrystalMat : cyanCrystalMat;
+            const crystal = new THREE.Mesh(new THREE.OctahedronGeometry(2.4, 0), mat);
+            crystal.position.set(kx, 10.5, kz);
+            crystal.scale.set(0.8, 2.5, 0.8);
+            outsideGroup.add(crystal);
+        }
+
+        const sageLight = new THREE.PointLight(0xa855f7, 3.0, 60);
+        sageLight.position.set(-3745, 14.0, -260);
+        outsideGroup.add(sageLight);
+
+        this.createFloorSoapstone(-3745, 8.0, -248, "#a855f7", "🔮 CRUCIFIXION WOODS CRYSTAL SAGE PAGODA", "The Crystal Sage summons illusions to overwhelm your defenses! Seek out the purple-glowing true sage while shattering the blue crystal replicas with throwing knives!");
+
+        // --------------------------------------------------------------------
+        // 4. CASTLE MORNE COURTYARD & MISBEGOTTEN PYRE
+        // Center: (-3775, -6.0, 310) | Elev: -6.0m | Theme: Coastal Ramparts, Ash Pyres & Leonine Misbegotten
+        // --------------------------------------------------------------------
+        const coastalBasaltMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.85 });
+        const ashTimberMat = new THREE.MeshStandardMaterial({ color: 0x27272a, roughness: 0.9 });
+        const wildFlameMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 3.5 });
+        const rustedGraftMat = new THREE.MeshStandardMaterial({ color: 0x854d0e, metalness: 0.7, roughness: 0.4 });
+
+        // Monumental Castle Courtyard Terrace
+        const morneFloor = new THREE.Mesh(new THREE.BoxGeometry(54, 3.0, 50), coastalBasaltMat);
+        morneFloor.position.set(-3775, -7.5, 310);
+        outsideGroup.add(morneFloor);
+
+        // Central Burning Pyre of the Rebellion
+        const pyreLogs = new THREE.Mesh(new THREE.CylinderGeometry(4.0, 6.0, 5.0, 8), ashTimberMat);
+        pyreLogs.position.set(-3775, -3.5, 310);
+        outsideGroup.add(pyreLogs);
+
+        const pyreFlame = new THREE.Mesh(new THREE.DodecahedronGeometry(2.8, 1), wildFlameMat);
+        pyreFlame.position.set(-3775, 0.5, 310);
+        outsideGroup.add(pyreFlame);
+
+        // 4 Ruined Coastal Stone Rampart Piers
+        for (let r = 0; r < 4; r++) {
+            const rx = -3775 + ((r % 2 === 0) ? -20 : 20);
+            const rz = 310 + ((r < 2) ? -18 : 18);
+
+            const battlement = new THREE.Mesh(new THREE.BoxGeometry(7.0, 9.0, 7.0), coastalBasaltMat);
+            battlement.position.set(rx, -2.5, rz);
+            outsideGroup.add(battlement);
+
+            const warBanner = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 8.0, 6), rustedGraftMat);
+            warBanner.position.set(rx, 5.0, rz);
+            outsideGroup.add(warBanner);
+        }
+
+        const morneLight = new THREE.PointLight(0xf97316, 3.0, 60);
+        morneLight.position.set(-3775, 3.0, 310);
+        outsideGroup.add(morneLight);
+
+        this.createFloorSoapstone(-3775, -6.0, 322, "#f97316", "🦁 CASTLE MORNE MISBEGOTTEN PYRE", "The Leonine Misbegotten leaps with ferocious animalistic fury! Guard counter his sweeping greatsword flurries to break his beast stance!");
+
+        // --------------------------------------------------------------------
+        // 5. SINNER'S RISE & FLOODED WATER PRISON DUNGEON
+        // Center: (-3805, -34.0, -180) | Elev: -34.0m | Theme: Subterranean Flooded Cells, Chains & Lost Sinner
+        // --------------------------------------------------------------------
+        const floodedBrickMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.9 });
+        const sunkenWaterMat = new THREE.MeshStandardMaterial({ color: 0x042f2e, roughness: 0.1, metalness: 0.85 });
+        const ironCageMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.85, roughness: 0.4 });
+        const sinnerGlowMat = new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x0891b2, emissiveIntensity: 2.6 });
+
+        // Sunken Water Prison Platform
+        const prisonBasin = new THREE.Mesh(new THREE.BoxGeometry(50, 3.0, 50), floodedBrickMat);
+        prisonBasin.position.set(-3805, -35.5, -180);
+        outsideGroup.add(prisonBasin);
+
+        const murkyWaterLayer = new THREE.Mesh(new THREE.PlaneGeometry(48, 48), sunkenWaterMat);
+        murkyWaterLayer.rotation.x = -Math.PI / 2;
+        murkyWaterLayer.position.set(-3805, -33.9, -180);
+        outsideGroup.add(murkyWaterLayer);
+
+        // 4 Hanging Iron Gibbet Cages Suspended on Massive Chains
+        for (let g = 0; g < 4; g++) {
+            const angle = (g / 4) * Math.PI * 2;
+            const gx = -3805 + Math.cos(angle) * 16;
+            const gz = -180 + Math.sin(angle) * 16;
+
+            const cage = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 4.0, 8, 1, true), ironCageMat);
+            cage.position.set(gx, -27.0, gz);
+            outsideGroup.add(cage);
+
+            const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 12.0, 6), ironCageMat);
+            chain.position.set(gx, -20.0, gz);
+            outsideGroup.add(chain);
+
+            const cageTorch = new THREE.Mesh(new THREE.SphereGeometry(0.5, 6, 6), sinnerGlowMat);
+            cageTorch.position.set(gx, -27.0, gz);
+            outsideGroup.add(cageTorch);
+        }
+
+        const sinnerLight = new THREE.PointLight(0x06b6d4, 2.8, 55);
+        sinnerLight.position.set(-3805, -26.0, -180);
+        outsideGroup.add(sinnerLight);
+
+        this.createFloorSoapstone(-3805, -34.0, -168, "#06b6d4", "⛓️ SINNER'S RISE FLOODED WATER PRISON", "The Lost Sinner darts through the shadows with blinding leaping thrusts! Keep your shield raised and watch the water ripples to anticipate her acrobatic slash!");
+
+        // --------------------------------------------------------------------
+        // 6. RUIN-STREWN PRECIPICE & MAGMA WYRM CALDERA
+        // Center: (-3835, 38.0, 210) | Elev: +38.0m | Theme: Cliffside Mine, Molten Lava & Magma Wyrm Makar
+        // --------------------------------------------------------------------
+        const volcanicPrecipiceMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.9 });
+        const boilingMagmaMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 3.8 });
+        const mineTimberMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.85 });
+
+        // Monumental High Mountain Mine Platform
+        const precipicePlat = new THREE.Mesh(new THREE.BoxGeometry(56, 4.0, 52), volcanicPrecipiceMat);
+        precipicePlat.position.set(-3835, 36.0, 210);
+        outsideGroup.add(precipicePlat);
+
+        // Boiling Molten Lava Basin Ring
+        const magmaCaldera = new THREE.Mesh(new THREE.RingGeometry(8, 20, 20), boilingMagmaMat);
+        magmaCaldera.rotation.x = -Math.PI / 2;
+        magmaCaldera.position.set(-3835, 38.05, 210);
+        outsideGroup.add(magmaCaldera);
+
+        // Mining Timber Scaffolds & Pulley Cranes
+        for (let m = 0; m < 3; m++) {
+            const mx = -3835 + (m - 1) * 18;
+            const mz = 210 - 20;
+
+            const scaffold = new THREE.Mesh(new THREE.BoxGeometry(3.0, 16.0, 3.0), mineTimberMat);
+            scaffold.position.set(mx, 46.0, mz);
+            outsideGroup.add(scaffold);
+
+            const crossbeam = new THREE.Mesh(new THREE.BoxGeometry(14.0, 1.2, 2.0), mineTimberMat);
+            crossbeam.position.set(mx, 52.0, mz);
+            outsideGroup.add(crossbeam);
+        }
+
+        const makarLight = new THREE.PointLight(0xe11d48, 3.5, 70);
+        makarLight.position.set(-3835, 46.0, 210);
+        outsideGroup.add(makarLight);
+
+        this.createFloorSoapstone(-3835, 38.0, 222, "#e11d48", "🦎 RUIN-STREWN PRECIPICE MAGMA WYRM CALDERA", "Magma Wyrm Makar charges across the caldera spewing searing magma paths! Bait his standing guillotine greatsword slam, then punish his horn-crowned skull!");
+
+        // --------------------------------------------------------------------
+        // 7. SIOFRA RIVER AQUEDUCT & ETERNAL WATERFALL TERRACE
+        // Center: (-3865, -38.0, -320) | Elev: -38.0m | Theme: Subterranean Roman Aqueducts, Ghostflame & Valiant Gargoyles
+        // --------------------------------------------------------------------
+        const aqueductPillarMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.7, metalness: 0.3 });
+        const ghostflameCyanMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 3.4 });
+        const celestialWaterMat = new THREE.MeshStandardMaterial({ color: 0x082f49, roughness: 0.15, metalness: 0.75 });
+
+        // Monumental Terrace Overlooking Subterranean Void
+        const aqueductPlat = new THREE.Mesh(new THREE.BoxGeometry(54, 3.0, 54), aqueductPillarMat);
+        aqueductPlat.position.set(-3865, -39.5, -320);
+        outsideGroup.add(aqueductPlat);
+
+        const subterraneanPool = new THREE.Mesh(new THREE.PlaneGeometry(50, 50), celestialWaterMat);
+        subterraneanPool.rotation.x = -Math.PI / 2;
+        subterraneanPool.position.set(-3865, -37.95, -320);
+        outsideGroup.add(subterraneanPool);
+
+        // 4 Monumental Roman Aqueduct Arches
+        for (let a = 0; a < 4; a++) {
+            const angle = (a / 4) * Math.PI * 2;
+            const ax = -3865 + Math.cos(angle) * 20;
+            const az = -320 + Math.sin(angle) * 20;
+
+            const archCol = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 2.5, 18.0, 8), aqueductPillarMat);
+            archCol.position.set(ax, -30.0, az);
+            outsideGroup.add(archCol);
+
+            const archBeam = new THREE.Mesh(new THREE.BoxGeometry(5.0, 2.0, 5.0), aqueductPillarMat);
+            archBeam.position.set(ax, -20.0, az);
+            outsideGroup.add(archBeam);
+
+            const ghostBrazier = new THREE.Mesh(new THREE.OctahedronGeometry(1.4, 0), ghostflameCyanMat);
+            ghostBrazier.position.set(ax, -18.0, az);
+            outsideGroup.add(ghostBrazier);
+        }
+
+        const gargoyleLight = new THREE.PointLight(0x38bdf8, 3.4, 65);
+        gargoyleLight.position.set(-3865, -28.0, -320);
+        outsideGroup.add(gargoyleLight);
+
+        this.createFloorSoapstone(-3865, -38.0, -308, "#38bdf8", "🏛️ SIOFRA RIVER AQUEDUCT WATERFALL TERRACE", "The Valiant Gargoyles breathe necrotic poison mist! Burn down the first gargoyle before the twinblade-wielding brother arrives to join the battle!");
+
+        // --------------------------------------------------------------------
+        // 8. SHADOW KEEP SCADUTREE BASE & SUNKEN CHURCH COURTYARD
+        // Center: (-3895, 28.0, 270) | Elev: +28.0m | Theme: Black Gothic Parapets, Scadutree Sap & Golden Hippopotamus
+        // --------------------------------------------------------------------
+        const shadowKeepStoneMat = new THREE.MeshStandardMaterial({ color: 0x09090b, roughness: 0.85, metalness: 0.3 });
+        const scadutreeGoldSapMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xeab308, emissiveIntensity: 3.6 });
+        const blackIronSpikeMat = new THREE.MeshStandardMaterial({ color: 0x18181b, metalness: 0.9, roughness: 0.3 });
+
+        // Monumental Sunken Gothic Parapet Platform
+        const keepCourtyard = new THREE.Mesh(new THREE.BoxGeometry(56, 4.0, 56), shadowKeepStoneMat);
+        keepCourtyard.position.set(-3895, 26.0, 270);
+        outsideGroup.add(keepCourtyard);
+
+        // Weeping Scadutree Golden Sap Pool Centerpiece
+        const sapPool = new THREE.Mesh(new THREE.CylinderGeometry(8.0, 9.0, 1.0, 16), scadutreeGoldSapMat);
+        sapPool.position.set(-3895, 28.05, 270);
+        outsideGroup.add(sapPool);
+
+        // 6 Gothic Black-Stone Tower Spire Buttresses
+        for (let s = 0; s < 6; s++) {
+            const angle = (s / 6) * Math.PI * 2;
+            const sx = -3895 + Math.cos(angle) * 23;
+            const sz = 270 + Math.sin(angle) * 23;
+
+            const spireCol = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 3.0, 20.0, 6), shadowKeepStoneMat);
+            spireCol.position.set(sx, 38.0, sz);
+            outsideGroup.add(spireCol);
+
+            const spikeCap = new THREE.Mesh(new THREE.ConeGeometry(2.0, 6.0, 6), blackIronSpikeMat);
+            spikeCap.position.set(sx, 50.0, sz);
+            outsideGroup.add(spikeCap);
+        }
+
+        const hippoLight = new THREE.PointLight(0xfacc15, 3.8, 70);
+        hippoLight.position.set(-3895, 36.0, 270);
+        outsideGroup.add(hippoLight);
+
+        this.createFloorSoapstone(-3895, 28.0, 282, "#facc15", "🦛 SHADOW KEEP SUNKEN CHURCH COURTYARD", "The Golden Hippopotamus bursts forward with gaping bite attacks and launches piercing golden quills! Dodge sideways when he sprouts divine golden needles!");
     }
 
     createFloorSoapstone(x, y, z, colorHex, title, desc) {
