@@ -1047,8 +1047,41 @@ class DarkSoulsWorld {
             return -2.0;
         }
 
-        // 5b. Outside Realm & Extended Expeditions: x in [-3960, -28], z in [-1750, 1750]
-        if (x >= -3960 && x <= -28 && z >= -1750 && z <= 1750) {
+        // 5b. Outside Realm & Extended Expeditions: x in [-4250, -28], z in [-1850, 1850]
+        if (x >= -4250 && x <= -28 && z >= -1850 && z <= 1850) {
+            // === 8 BRAND-NEW ASCENDED OUTSIDE REALM EXPEDITIONS (V85 EXPANSION) ===
+            // 1. Undead Crypt & Sovereign's Throne of Ash (outside_vendrick_undead_crypt_throne) (elev: -28.0m)
+            if (x >= -4020 && x <= -3930 && z >= -365 && z <= -275) {
+                return -28.0;
+            }
+            // 2. Oolacile Sanctuary & Flooded Garden of Primordial Mist (outside_sanctuary_guardian_sacred_sanctuary) (elev: +14.0m)
+            if (x >= -4050 && x <= -3960 && z >= 195 && z <= 285) {
+                return 14.0;
+            }
+            // 3. Nightmare of Mensis & Spiral Library of Fog (outside_micolash_nightmare_mensis_loft) (elev: +32.0m)
+            if (x >= -4080 && x <= -3990 && z >= -305 && z <= -215) {
+                return 32.0;
+            }
+            // 4. Depths of the Painting & Frozen Flower Fields of Ariandel (outside_champions_gravetender_depths_painting) (elev: -18.0m)
+            if (x >= -4110 && x <= -4020 && z >= 265 && z <= 355) {
+                return -18.0;
+            }
+            // 5. Dragon's Sanctum & Flooded Rest of the Squalid Priestess (outside_elana_squalid_priestess_sanctum) (elev: -42.0m)
+            if (x >= -4140 && x <= -4050 && z >= -225 && z <= -135) {
+                return -42.0;
+            }
+            // 6. Leyndell Ashen Capital & Grand Library of the All-Knowing (outside_gideon_ofnir_all_knowing_sanctum) (elev: +24.0m)
+            if (x >= -4170 && x <= -4080 && z >= 165 && z <= 255) {
+                return 24.0;
+            }
+            // 7. Frigid Outskirts & Desolate Frozen Blizzard Waste (outside_lud_and_zallen_frigid_outskirts) (elev: -32.0m)
+            if (x >= -4200 && x <= -4110 && z >= -365 && z <= -275) {
+                return -32.0;
+            }
+            // 8. Archdragon Peak & Sun-Scorched Bell Colonnade (outside_ancient_wyvern_archdragon_colonnade) (elev: +44.0m)
+            if (x >= -4230 && x <= -4140 && z >= 225 && z <= 315) {
+                return 44.0;
+            }
             // === 8 BRAND-NEW ASCENDED OUTSIDE REALM EXPEDITIONS (V84 EXPANSION) ===
             // 1. Heide's Tower of Flame & Submerged Basilica Terrace (outside_dragonrider_heides_tower_spire) (elev: +22.0m)
             if (x >= -3730 && x <= -3640 && z >= -365 && z <= -275) {
@@ -4326,6 +4359,7 @@ class DarkSoulsWorld {
         this.buildEightAscendedOutsideExpeditionsV82(outsideGroup);
         this.buildEightAscendedOutsideExpeditionsV83(outsideGroup);
         this.buildEightAscendedOutsideExpeditionsV84(outsideGroup);
+        this.buildEightAscendedOutsideExpeditionsV85(outsideGroup);
 
         this.scene.add(outsideGroup);
     }
@@ -10625,6 +10659,318 @@ class DarkSoulsWorld {
         outsideGroup.add(hippoLight);
 
         this.createFloorSoapstone(-3895, 28.0, 282, "#facc15", "🦛 SHADOW KEEP SUNKEN CHURCH COURTYARD", "The Golden Hippopotamus bursts forward with gaping bite attacks and launches piercing golden quills! Dodge sideways when he sprouts divine golden needles!");
+    }
+
+    buildEightAscendedOutsideExpeditionsV85(outsideGroup) {
+        // ====================================================================
+        // 8 BRAND-NEW ASCENDED OUTSIDE REALM EXPEDITIONS (V85 EXPANSION)
+        // ====================================================================
+
+        // --------------------------------------------------------------------
+        // 1. UNDEAD CRYPT & SOVEREIGN'S THRONE OF ASH
+        // Center: (-3975, -28.0, -320) | Elev: -28.0m | Theme: Sunken Necropolis, Dark Basalt & Hollow King Vendrick
+        // --------------------------------------------------------------------
+        const cryptBasaltMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.85, metalness: 0.2 });
+        const tombGoldMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.45, metalness: 0.7 });
+        const soulGhostfireMat = new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x0891b2, emissiveIntensity: 2.8 });
+
+        // Monumental Sunken Crypt Dais
+        const cryptDais = new THREE.Mesh(new THREE.BoxGeometry(56, 4.0, 56), cryptBasaltMat);
+        cryptDais.position.set(-3975, -30.0, -320);
+        cryptDais.receiveShadow = true;
+        outsideGroup.add(cryptDais);
+
+        // 8 Colossal Crypt Monolith Pillars
+        for (let i = 0; i < 8; i++) {
+            const angle = (i / 8) * Math.PI * 2;
+            const px = -3975 + Math.cos(angle) * 23;
+            const pz = -320 + Math.sin(angle) * 23;
+
+            const pil = new THREE.Mesh(new THREE.BoxGeometry(3.6, 22.0, 3.6), cryptBasaltMat);
+            pil.position.set(px, -17.0, pz);
+            outsideGroup.add(pil);
+
+            const lantern = new THREE.Mesh(new THREE.DodecahedronGeometry(0.85), soulGhostfireMat);
+            lantern.position.set(px, -6.0, pz);
+            outsideGroup.add(lantern);
+        }
+
+        // Colossal Sovereign Throne of Drangleic
+        const throneBase = new THREE.Mesh(new THREE.BoxGeometry(9.0, 3.0, 7.0), cryptBasaltMat);
+        throneBase.position.set(-3975, -26.5, -342);
+        outsideGroup.add(throneBase);
+
+        const throneBack = new THREE.Mesh(new THREE.BoxGeometry(8.0, 14.0, 2.5), cryptBasaltMat);
+        throneBack.position.set(-3975, -18.0, -344.5);
+        outsideGroup.add(throneBack);
+
+        const crownRelic = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 1.4, 1.6, 8), tombGoldMat);
+        crownRelic.position.set(-3975, -10.0, -344);
+        outsideGroup.add(crownRelic);
+
+        // Crypt Altar Waypoint
+        this.createWaypointAltar(-3975, -28.0, -298, "Undead Crypt & Sovereign's Throne of Ash", 0x06b6d4, outsideGroup, true,
+            "Sovereign Vendrick of Drangleic wanders in hollowed mourning... Bring Giant Souls to weaken his immense defenses!");
+
+        // --------------------------------------------------------------------
+        // 2. OOLACILE SANCTUARY & FLOODED GARDEN OF PRIMORDIAL MIST
+        // Center: (-4005, 14.0, 240) | Elev: +14.0m | Theme: Verdant Primordial Mist, White Marble & Sanctuary Guardian
+        // --------------------------------------------------------------------
+        const oolacileMarbleMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.5, metalness: 0.1 });
+        const mossStoneMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.9, metalness: 0.05 });
+        const crystalMistMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 2.2 });
+        const gardenWaterMat = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, roughness: 0.15, metalness: 0.7 });
+
+        // Circular Flooded Sanctuary Basin
+        const gardenBasin = new THREE.Mesh(new THREE.CylinderGeometry(30, 32, 3.5, 24), mossStoneMat);
+        gardenBasin.position.set(-4005, 12.2, 240);
+        gardenBasin.receiveShadow = true;
+        outsideGroup.add(gardenBasin);
+
+        const gardenWater = new THREE.Mesh(new THREE.CylinderGeometry(28.5, 28.5, 0.4, 24), gardenWaterMat);
+        gardenWater.position.set(-4005, 14.0, 240);
+        outsideGroup.add(gardenWater);
+
+        // 6 Curved Ancient Oolacile Archways
+        for (let a = 0; a < 6; a++) {
+            const angle = (a / 6) * Math.PI * 2;
+            const ax = -4005 + Math.cos(angle) * 25;
+            const az = 240 + Math.sin(angle) * 25;
+
+            const pillarL = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.5, 14.0, 10), oolacileMarbleMat);
+            pillarL.position.set(ax, 21.0, az);
+            outsideGroup.add(pillarL);
+
+            const mistRune = new THREE.Mesh(new THREE.OctahedronGeometry(1.0), crystalMistMat);
+            mistRune.position.set(ax, 28.5, az);
+            outsideGroup.add(mistRune);
+        }
+
+        // Sanctuary Waypoint
+        this.createWaypointAltar(-4005, 14.0, 215, "Oolacile Sanctuary & Flooded Garden of Primordial Mist", 0x38bdf8, outsideGroup, true,
+            "Sanctuary Guardian, Primordial Chimera of Oolacile... Evade the sweeping lightning strikes and toxic tail venom!");
+
+        // --------------------------------------------------------------------
+        // 3. NIGHTMARE OF MENSIS & SPIRAL LIBRARY OF FOG
+        // Center: (-4035, 32.0, -260) | Elev: +32.0m | Theme: Victorian Wrought Iron, Arcane Fog & Micolash
+        // --------------------------------------------------------------------
+        const mensisIronMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6, metalness: 0.85 });
+        const libraryWoodMat = new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.8, metalness: 0.1 });
+        const cosmosOrbMat = new THREE.MeshStandardMaterial({ color: 0xa855f7, emissive: 0x9333ea, emissiveIntensity: 3.5 });
+
+        // Octagonal Elevated Loft Dais
+        const mensisPlatform = new THREE.Mesh(new THREE.CylinderGeometry(27, 29, 4.0, 8), mensisIronMat);
+        mensisPlatform.position.set(-4035, 30.0, -260);
+        mensisPlatform.receiveShadow = true;
+        outsideGroup.add(mensisPlatform);
+
+        // Towering Archive Bookcases & Iron Railings
+        for (let b = 0; b < 8; b++) {
+            const angle = (b / 8) * Math.PI * 2;
+            const bx = -4035 + Math.cos(angle) * 22;
+            const bz = -260 + Math.sin(angle) * 22;
+
+            const shelf = new THREE.Mesh(new THREE.BoxGeometry(4.5, 12.0, 2.0), libraryWoodMat);
+            shelf.position.set(bx, 38.0, bz);
+            shelf.rotation.y = angle;
+            outsideGroup.add(shelf);
+
+            const cage = new THREE.Mesh(new THREE.BoxGeometry(2.0, 2.2, 2.0), mensisIronMat);
+            cage.position.set(bx, 45.0, bz);
+            outsideGroup.add(cage);
+        }
+
+        // Central Cosmic Armillary Sphere
+        const armillarySphere = new THREE.Mesh(new THREE.TorusGeometry(3.8, 0.35, 8, 24), mensisIronMat);
+        armillarySphere.position.set(-4035, 39.0, -260);
+        outsideGroup.add(armillarySphere);
+
+        const cosmicCore = new THREE.Mesh(new THREE.SphereGeometry(1.6, 16, 16), cosmosOrbMat);
+        cosmicCore.position.set(-4035, 39.0, -260);
+        outsideGroup.add(cosmicCore);
+
+        // Loft Waypoint
+        this.createWaypointAltar(-4035, 32.0, -235, "Nightmare of Mensis & Spiral Library of Fog", 0xa855f7, outsideGroup, true,
+            "Micolash, Host of the Nightmare... Grant us eyes! Dodge inward through the starburst beams of A Call Beyond!");
+
+        // --------------------------------------------------------------------
+        // 4. DEPTHS OF THE PAINTING & FROZEN FLOWER FIELDS OF ARIANDEL
+        // Center: (-4065, -18.0, 310) | Elev: -18.0m | Theme: Glacial Ice, White Petals & Champion's Gravetender
+        // --------------------------------------------------------------------
+        const permafrostMat = new THREE.MeshStandardMaterial({ color: 0x93c5fd, roughness: 0.15, metalness: 0.45 });
+        const snowFlowerMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.7, metalness: 0.05 });
+        const millwoodStoneMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.85, metalness: 0.2 });
+
+        // Glacial Frost Platform
+        const glacierDais = new THREE.Mesh(new THREE.BoxGeometry(54, 3.5, 54), permafrostMat);
+        glacierDais.position.set(-4065, -19.7, 310);
+        glacierDais.receiveShadow = true;
+        outsideGroup.add(glacierDais);
+
+        // Ruined Millwood Watchtower Pillars
+        for (let p = 0; p < 6; p++) {
+            const angle = (p / 6) * Math.PI * 2;
+            const px = -4065 + Math.cos(angle) * 22;
+            const pz = 310 + Math.sin(angle) * 22;
+
+            const towerSeg = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 2.2, 10.0, 8), millwoodStoneMat);
+            towerSeg.position.set(px, -13.0, pz);
+            outsideGroup.add(towerSeg);
+
+            const flowerCluster = new THREE.Mesh(new THREE.SphereGeometry(1.2, 8, 8), snowFlowerMat);
+            flowerCluster.position.set(px, -7.5, pz);
+            outsideGroup.add(flowerCluster);
+        }
+
+        // Greatwolf Gravestone Altar
+        const gravestone = new THREE.Mesh(new THREE.BoxGeometry(4.0, 8.0, 1.8), millwoodStoneMat);
+        gravestone.position.set(-4065, -14.0, 332);
+        outsideGroup.add(gravestone);
+
+        // Depths Waypoint
+        this.createWaypointAltar(-4065, -18.0, 285, "Depths of the Painting & Frozen Flower Fields of Ariandel", 0x93c5fd, outsideGroup, true,
+            "Champion's Gravetender & Colossal Greatwolf... Vanquish the valorous champion before the greatwolf howls its frost tempest!");
+
+        // --------------------------------------------------------------------
+        // 5. DRAGON'S SANCTUM & FLOODED REST OF THE SQUALID PRIESTESS
+        // Center: (-4095, -42.0, -180) | Elev: -42.0m | Theme: Subterranean Ziggurat, Poison Water & Elana
+        // --------------------------------------------------------------------
+        const zigguratBronzeMat = new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.7, metalness: 0.4 });
+        const hexDarkFlameMat = new THREE.MeshStandardMaterial({ color: 0xd946ef, emissive: 0xc026d3, emissiveIntensity: 3.2 });
+        const toxicMurkMat = new THREE.MeshStandardMaterial({ color: 0x064e3b, roughness: 0.2, metalness: 0.6 });
+
+        // Sunken Ziggurat Stepped Terrace
+        const ziggurat1 = new THREE.Mesh(new THREE.BoxGeometry(58, 4.0, 58), zigguratBronzeMat);
+        ziggurat1.position.set(-4095, -44.0, -180);
+        ziggurat1.receiveShadow = true;
+        outsideGroup.add(ziggurat1);
+
+        const murkyWater = new THREE.Mesh(new THREE.BoxGeometry(50, 0.4, 50), toxicMurkMat);
+        murkyWater.position.set(-4095, -41.8, -180);
+        outsideGroup.add(murkyWater);
+
+        // 4 Serpent-Dragon Totem Obelisks
+        for (let t = 0; t < 4; t++) {
+            const angle = (t / 4) * Math.PI * 2 + Math.PI / 4;
+            const tx = -4095 + Math.cos(angle) * 22;
+            const tz = -180 + Math.sin(angle) * 22;
+
+            const totem = new THREE.Mesh(new THREE.BoxGeometry(3.0, 16.0, 3.0), zigguratBronzeMat);
+            totem.position.set(tx, -34.0, tz);
+            outsideGroup.add(totem);
+
+            const hexFlame = new THREE.Mesh(new THREE.ConeGeometry(1.2, 2.5, 8), hexDarkFlameMat);
+            hexFlame.position.set(tx, -24.8, tz);
+            outsideGroup.add(hexFlame);
+        }
+
+        // Squalid Waypoint
+        this.createWaypointAltar(-4095, -42.0, -155, "Dragon's Sanctum & Flooded Rest of the Squalid Priestess", 0xd946ef, outsideGroup, true,
+            "Elana, Squalid Priestess of Shulva... Dispatch her summoned golden minions swiftly and roll through her dark flame storms!");
+
+        // --------------------------------------------------------------------
+        // 6. LEYNDELL ASHEN CAPITAL & GRAND LIBRARY OF THE ALL-KNOWING
+        // Center: (-4125, 24.0, 210) | Elev: +24.0m | Theme: Gilded Ash, Demigod Runes & Gideon Ofnir
+        // --------------------------------------------------------------------
+        const leyndellGoldMat = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.35, metalness: 0.85 });
+        const ashenCapitalMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.9, metalness: 0.1 });
+        const incantationGlowMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xeab308, emissiveIntensity: 2.5 });
+
+        // Octagonal Gilded Library Platform
+        const gideonPlat = new THREE.Mesh(new THREE.CylinderGeometry(26, 28, 4.0, 8), ashenCapitalMat);
+        gideonPlat.position.set(-4125, 22.0, 210);
+        gideonPlat.receiveShadow = true;
+        outsideGroup.add(gideonPlat);
+
+        // 8 Gilded Erdtree Library Lecterns with Incantation Glyphs
+        for (let l = 0; l < 8; l++) {
+            const angle = (l / 8) * Math.PI * 2;
+            const lx = -4125 + Math.cos(angle) * 20;
+            const lz = 210 + Math.sin(angle) * 20;
+
+            const lectern = new THREE.Mesh(new THREE.BoxGeometry(2.5, 4.5, 2.0), leyndellGoldMat);
+            lectern.position.set(lx, 26.2, lz);
+            outsideGroup.add(lectern);
+
+            const runeGlyph = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.15, 8, 16), incantationGlowMat);
+            runeGlyph.position.set(lx, 30.0, lz);
+            runeGlyph.rotation.x = Math.PI / 2;
+            outsideGroup.add(runeGlyph);
+        }
+
+        // All-Knowing Waypoint
+        this.createWaypointAltar(-4125, 24.0, 185, "Leyndell Ashen Capital & Grand Library of the All-Knowing", 0xfacc15, outsideGroup, true,
+            "Sir Gideon Ofnir, the All-Knowing... Strike relentlessly before he finishes incanting high-tier golden sorceries!");
+
+        // --------------------------------------------------------------------
+        // 7. FRIGID OUTSKIRTS & DESOLATE FROZEN BLIZZARD WASTE
+        // Center: (-4155, -32.0, -320) | Elev: -32.0m | Theme: Blinding Snow, Obsidian Frost & Lud and Zallen
+        // --------------------------------------------------------------------
+        const blizzardIceMat = new THREE.MeshStandardMaterial({ color: 0xbfdbfe, roughness: 0.2, metalness: 0.5 });
+        const frozenCragsMat = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.8, metalness: 0.3 });
+        const auroralGlowMat = new THREE.MeshStandardMaterial({ color: 0x67e8f9, emissive: 0x06b6d4, emissiveIntensity: 3.0 });
+
+        // Vast Circular Frozen Plateau
+        const blizzardDais = new THREE.Mesh(new THREE.CylinderGeometry(28, 30, 4.0, 16), blizzardIceMat);
+        blizzardDais.position.set(-4155, -34.0, -320);
+        blizzardDais.receiveShadow = true;
+        outsideGroup.add(blizzardDais);
+
+        // 6 Jagged Glacial Spire Crags
+        for (let c = 0; c < 6; c++) {
+            const angle = (c / 6) * Math.PI * 2;
+            const cx = -4155 + Math.cos(angle) * 22;
+            const cz = -320 + Math.sin(angle) * 22;
+
+            const spire = new THREE.Mesh(new THREE.ConeGeometry(2.4, 16.0, 6), frozenCragsMat);
+            spire.position.set(cx, -24.0, cz);
+            outsideGroup.add(spire);
+
+            const auroraLight = new THREE.Mesh(new THREE.OctahedronGeometry(1.1), auroralGlowMat);
+            auroraLight.position.set(cx, -14.5, cz);
+            outsideGroup.add(auroraLight);
+        }
+
+        // Frigid Waypoint
+        this.createWaypointAltar(-4155, -32.0, -295, "Frigid Outskirts & Desolate Frozen Blizzard Waste", 0x67e8f9, outsideGroup, true,
+            "Lud and Zallen, the King's Pets... Anticipate the double pounce and burn down the first tiger before the second enters rage!");
+
+        // --------------------------------------------------------------------
+        // 8. ARCHDRAGON PEAK & SUN-SCORCHED BELL COLONNADE
+        // Center: (-4185, 44.0, 270) | Elev: +44.0m | Theme: Mountain Peak Dais, Ancient Bronze Bells & Ancient Wyvern
+        // --------------------------------------------------------------------
+        const peakBasaltMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8, metalness: 0.2 });
+        const bronzeBellMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.4, metalness: 0.8 });
+        const solarDragonGlowMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 2.8 });
+
+        // Monumental Mountain Peak Dais
+        const peakDais = new THREE.Mesh(new THREE.CylinderGeometry(28, 32, 4.5, 20), peakBasaltMat);
+        peakDais.position.set(-4185, 41.7, 270);
+        peakDais.receiveShadow = true;
+        outsideGroup.add(peakDais);
+
+        // 6 Giant Dragon Bells Suspended on Stone Gantry Arches
+        for (let g = 0; g < 6; g++) {
+            const angle = (g / 6) * Math.PI * 2;
+            const gx = -4185 + Math.cos(angle) * 22;
+            const gz = 270 + Math.sin(angle) * 22;
+
+            const gantry = new THREE.Mesh(new THREE.BoxGeometry(3.0, 15.0, 3.0), peakBasaltMat);
+            gantry.position.set(gx, 51.5, gz);
+            outsideGroup.add(gantry);
+
+            const bell = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 2.2, 3.2, 12), bronzeBellMat);
+            bell.position.set(gx, 47.0, gz);
+            outsideGroup.add(bell);
+
+            const fireBeacon = new THREE.Mesh(new THREE.SphereGeometry(0.9, 8, 8), solarDragonGlowMat);
+            fireBeacon.position.set(gx, 59.5, gz);
+            outsideGroup.add(fireBeacon);
+        }
+
+        // Archdragon Waypoint
+        this.createWaypointAltar(-4185, 44.0, 245, "Archdragon Peak & Sun-Scorched Bell Colonnade", 0xf97316, outsideGroup, true,
+            "Ancient Wyvern, Behemoth of Archdragon Peak... Scale the stone gantry ruins to deliver a devastating plunging attack!");
     }
 
     createFloorSoapstone(x, y, z, colorHex, title, desc) {

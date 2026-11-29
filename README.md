@@ -67,7 +67,7 @@ Use the **⚔️ BOSS ROSTER** button or the **Bonfire Altar** to challenge any 
    - *Abilities*: Relentless 3-hit flaming sword flurry, 360° radiant Sunlight Burst shockwave (`playSunlightFlame()`), lunging flame thrust.
    - *Reward*: 20,000 Souls
 
-### 🌲 Outside Realm Apex Bosses & 361 Legendary Boss Roster
+### 🌲 Outside Realm Apex Bosses & 369 Legendary Boss Roster
 Traverse beyond the West Courtyard Gatehouse into the expansive Outside wilderness to challenge 281 legendary bosses across all Soulsborne eras:
 - **Maliketh, The Black Blade (Маликейт Черный Клинок)** — Abyssal Eclipse Chasm
   - Wolf-beast anatomy in golden dragon plate, wielding the colossal Destined Death Greatsword radiating crimson-black vortex waves.
@@ -276,7 +276,27 @@ Encounter newly crafted, fully rigged Three.js procedural 3D creatures with cust
 
 ## 🌲 Outside Realm Expeditions & Apex Lords (649 Fast-Travel Locations & 173 Outside Zones)
 
-The outside world beyond the Royal Citadel gates spans over 3,900 meters of primeval terrain, ancient archtree forests, volcanic calderas, and abyssal ruins, featuring 157 bespoke Outside locations, 156 active mob patrols, and 118 apex Soulsborne lords:
+The outside world beyond the Royal Citadel gates spans over 4,200 meters of primeval terrain, ancient archtree forests, volcanic calderas, and abyssal ruins, featuring 157 bespoke Outside locations, 156 active mob patrols, and 118 apex Soulsborne lords:
+
+### 🌟 8 Brand-New Bespoke 3D Mob Archetypes (V85 Expansion)
+- **Imperious Grave Warden Colossus**: Heavy stone armor plate, slitted bucket helm, dual stone tower greatshields, spiked halberd on back, and cyan soul lantern on belt.
+- **Bloathead Sorcerer of Oolacile**: Grotesque mutated resident with swollen multi-eyed cranium, dark sorcerer wraps, and primordial branch catalyst casting dark beads.
+- **Mensis Cage Puppeteer Hollow**: Deranged nightmare scholar wearing an iron Mensis cage helmet, frayed straitjacket rags, and lunging with dual serrated bone daggers.
+- **Millwood Knight Chieftain**: Heavy barbarian warrior in chainmail and bear fur pelt with branching stag antlers on greathelm and colossal Earth Seeker greataxe.
+- **Sanctum Priestess Pyromancer**: Ceremonial priestess in flowing turquoise silk, gold-ringed tall headdress, channeling dark hex storms through the sacred Chime of Want.
+- **Perfumer Tricia Alchemist**: Regal alchemist in white apothecary coat and leather bandolier hurling explosive sparkling aromatics and swift rapier thrusts.
+- **Frozen Kirin Reindeer**: Mythical blizzard quadruped beast with translucent permafrost hide, crystalline ice hooves, and branching golden lightning stag antlers.
+- **Man-Serpent Chain-Axe Cleaver**: Archdragon Peak serpent warrior with hooded cobra flare, slitted yellow eyes, scaled muscular torso, and heavy crescent iron chain-axe.
+
+### 👑 8 Brand-New Apex Outside Lords & Arenas (V85 Expansion)
+- **Vendrick, the Hollow King of Drangleic (outside_vendrick_undead_crypt_throne)**: Undead Crypt Sovereign Throne (-28.0m) &bull; Colossal hollowed king in royal robes dragging the 7-meter Ultra Greatsword of the King in eternal mourning across the crypt.
+- **Sanctuary Guardian, Primordial Chimera of Oolacile (outside_sanctuary_guardian_sacred_sanctuary)**: Oolacile Sanctuary & Flooded Garden of Primordial Mist (+14.0m) &bull; Primordial white chimera with lion mane, eagle wings, sweeping lightning wave breath, and venomous scorpion stinger.
+- **Micolash, Host of the Nightmare (outside_micolash_nightmare_mensis_loft)**: Nightmare of Mensis & Spiral Library of Fog (+32.0m) &bull; Victorian scholar wearing the iron Mensis birdcage on head unleashing cosmic A Call Beyond starbursts and writhing Augur tentacles.
+- **Champion's Gravetender & Greatwolf of Ariandel (outside_champions_gravetender_depths_painting)**: Depths of the Painting & Frozen Flower Fields (-18.0m) &bull; Valorous gladiator with Valorheart broadsword and lion shield accompanied by the colossal snowy Greatwolf of Ariandel.
+- **Elana, Squalid Priestess of the Sunken City (outside_elana_squalid_priestess_sanctum)**: Dragon's Sanctum & Flooded Rest (-42.0m) &bull; Dark priestess in flowing obsidian robes and horned headdress wielding the Wrath Staff of Shulva and dark flame storms.
+- **Sir Gideon Ofnir, the All-Knowing (outside_gideon_ofnir_all_knowing_sanctum)**: Leyndell Ashen Capital & Grand Library of the All-Knowing (+24.0m) &bull; All-Knowing champion in gilded ear-and-eye plate armor casting Erdtree incantations and Comet Azur with his scepter.
+- **Lud and Zallen, the King's Pets (outside_lud_and_zallen_frigid_outskirts)**: Frigid Outskirts & Desolate Frozen Blizzard Waste (-32.0m) &bull; Colossal twin saber-toothed black ice tigers of Eleum Loyce with translucent glacial fangs and furious pounce assaults.
+- **Ancient Wyvern, Behemoth of Archdragon Peak (outside_ancient_wyvern_archdragon_colonnade)**: Archdragon Peak & Sun-Scorched Bell Colonnade (+44.0m) &bull; Prehistoric titanic archdragon in basalt stone scales perched upon mountain bell ruins unleashing molten ember fire.
 
 ### 🌟 8 Brand-New Bespoke 3D Mob Archetypes (V84 Expansion)
 1. **Heide Old Knight Stone Colossus (Cracked Green Stone Greatsword)**: Towering green-patinated cracked stone golem swinging a monumental rectangular basalt greatsword with glowing cyan runic eyes.

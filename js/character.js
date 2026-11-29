@@ -4063,6 +4063,23 @@ class DarkSoulsCharacters {
             return this.createNoxSwordstressFlowingBlade(x, z, angle, y, mobDef);
         } else if (type.includes('shadow_keep_fire_knight') || type.includes('fire_knight')) {
             return this.createShadowKeepFireKnight(x, z, angle, y, mobDef);
+        // === 8 BRAND-NEW BESPOKE 3D MOB DISPATCHES (V85 EXPANSION) ===
+        } else if (type.includes('imperious_grave_warden_dual_shields') || type.includes('imperious_grave_warden')) {
+            return this.createImperiousGraveWarden(x, z, angle, y, mobDef);
+        } else if (type.includes('bloathead_sorcerer_dark_bead') || type.includes('bloathead_sorcerer')) {
+            return this.createBloatheadSorcererOolacile(x, z, angle, y, mobDef);
+        } else if (type.includes('mensis_cage_puppeteer_blade') || type.includes('mensis_cage_puppeteer')) {
+            return this.createMensisCagePuppeteer(x, z, angle, y, mobDef);
+        } else if (type.includes('millwood_knight_earth_seeker') || type.includes('millwood_knight')) {
+            return this.createMillwoodKnightEarthSeeker(x, z, angle, y, mobDef);
+        } else if (type.includes('sanctum_priestess_hex_chime') || type.includes('sanctum_priestess')) {
+            return this.createSanctumPriestessHexChime(x, z, angle, y, mobDef);
+        } else if (type.includes('perfumer_tricia_spark_aromatic') || type.includes('perfumer_tricia')) {
+            return this.createPerfumerTriciaAlchemist(x, z, angle, y, mobDef);
+        } else if (type.includes('frozen_kirin_reindeer_lightning') || type.includes('frozen_kirin')) {
+            return this.createFrozenKirinReindeer(x, z, angle, y, mobDef);
+        } else if (type.includes('man_serpent_chain_axe_cleaver') || type.includes('man_serpent')) {
+            return this.createManSerpentChainAxe(x, z, angle, y, mobDef);
         }
 
         const root = new THREE.Group();
@@ -35462,6 +35479,838 @@ class DarkSoulsCharacters {
 
         root.scale.set(5.5, 5.5, 5.5);
         root.userData = { bodyGroup, auraLight: hippoAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // ========================================================================
+    // 8 BRAND-NEW BESPOKE 3D MOB ARCHETYPES (V85 EXPANSION)
+    // ========================================================================
+
+    // 1. IMPERIOUS GRAVE WARDEN (Dual Stone Greatshields & Halberd)
+    createImperiousGraveWarden(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const stoneMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.85, metalness: 0.25 });
+        const shieldMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7, metalness: 0.5 });
+        const cyanLanternMat = new THREE.MeshStandardMaterial({ color: 0x06b6d4, emissive: 0x0891b2, emissiveIntensity: 2.5 });
+
+        // Heavy Stone Armored Torso
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.65, 1.3, 8), stoneMat);
+        torso.position.y = 1.35;
+        bodyGroup.add(torso);
+
+        // Slitted Bucket Greathelm
+        const helm = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.35, 0.55, 8), stoneMat);
+        helm.position.set(0, 2.15, 0);
+        bodyGroup.add(helm);
+
+        // Dual Stone Tower Greatshields
+        const shieldL = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1.8, 0.85), shieldMat);
+        shieldL.position.set(-0.75, 1.3, 0.4);
+        bodyGroup.add(shieldL);
+
+        const shieldR = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1.8, 0.85), shieldMat);
+        shieldR.position.set(0.75, 1.3, 0.4);
+        bodyGroup.add(shieldR);
+
+        // Halberd mounted on back
+        const halberdShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.8, 6), shieldMat);
+        halberdShaft.position.set(0.2, 1.7, -0.4);
+        halberdShaft.rotation.z = -0.3;
+        bodyGroup.add(halberdShaft);
+
+        // Soul Lantern on Belt
+        const lantern = new THREE.Mesh(new THREE.DodecahedronGeometry(0.18), cyanLanternMat);
+        lantern.position.set(0.4, 0.85, 0.35);
+        bodyGroup.add(lantern);
+
+        root.scale.set(1.4, 1.4, 1.4);
+        root.userData = { bodyGroup, mobType: 'imperious_grave_warden_dual_shields' };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 2. BLOATHEAD SORCERER OF OOLACILE (Swollen Head & Dark Bead Catalyst)
+    createBloatheadSorcererOolacile(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const fleshMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.9, metalness: 0.05 });
+        const darkRobesMat = new THREE.MeshStandardMaterial({ color: 0x1e1b4b, roughness: 0.8 });
+        const eyeMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 3.0 });
+        const darkBeadMat = new THREE.MeshStandardMaterial({ color: 0x581c87, emissive: 0x3b0764, emissiveIntensity: 2.8 });
+
+        // Withered Shrouded Torso
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 1.1, 7), darkRobesMat);
+        torso.position.y = 1.15;
+        bodyGroup.add(torso);
+
+        // Colossal Bulbous Bloathead Cranium
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.55, 10, 10), fleshMat);
+        head.scale.set(1.2, 1.35, 1.15);
+        head.position.set(0, 1.95, 0.1);
+        bodyGroup.add(head);
+
+        // Multiple Weeping Crimson Eyes
+        for (let e = 0; e < 6; e++) {
+            const ex = (e % 2 === 0 ? -0.25 : 0.25) + (Math.random() - 0.5) * 0.2;
+            const ey = 1.85 + Math.floor(e / 2) * 0.25;
+            const ez = 0.55;
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.08, 6, 6), eyeMat);
+            eye.position.set(ex, ey, ez);
+            bodyGroup.add(eye);
+        }
+
+        // Crooked Oolacile Wood Catalyst
+        const branch = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 1.5, 6), fleshMat);
+        branch.position.set(0.6, 1.2, 0.3);
+        branch.rotation.x = 0.3;
+        bodyGroup.add(branch);
+
+        const darkBeadOrb = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 8), darkBeadMat);
+        darkBeadOrb.position.set(0.6, 1.95, 0.5);
+        bodyGroup.add(darkBeadOrb);
+
+        root.scale.set(1.25, 1.25, 1.25);
+        root.userData = { bodyGroup, mobType: 'bloathead_sorcerer_dark_bead' };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 3. MENSIS CAGE PUPPETEER (Iron Headcage & Dual Surgical Blades)
+    createMensisCagePuppeteer(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const ragsMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.9 });
+        const cageIronMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6, metalness: 0.85 });
+        const bladeMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.25, metalness: 0.9 });
+        const purpleEyeMat = new THREE.MeshStandardMaterial({ color: 0xa855f7, emissive: 0x9333ea, emissiveIntensity: 2.6 });
+
+        // Slender Hunched Torso
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.4, 1.15, 6), ragsMat);
+        torso.position.set(0, 1.1, -0.1);
+        torso.rotation.x = 0.25;
+        bodyGroup.add(torso);
+
+        // Mensis Birdcage Helmet
+        const cage = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.7, 0.55), cageIronMat);
+        cage.position.set(0, 1.9, 0.15);
+        bodyGroup.add(cage);
+
+        const eyeGlow = new THREE.Mesh(new THREE.SphereGeometry(0.12, 6, 6), purpleEyeMat);
+        eyeGlow.position.set(0, 1.85, 0.2);
+        bodyGroup.add(eyeGlow);
+
+        // Dual Bone/Surgical Daggers
+        const daggerL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.9, 0.14), bladeMat);
+        daggerL.position.set(-0.5, 1.1, 0.4);
+        daggerL.rotation.x = 0.8;
+        bodyGroup.add(daggerL);
+
+        const daggerR = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.9, 0.14), bladeMat);
+        daggerR.position.set(0.5, 1.1, 0.4);
+        daggerR.rotation.x = 0.8;
+        bodyGroup.add(daggerR);
+
+        root.scale.set(1.2, 1.2, 1.2);
+        root.userData = { bodyGroup, mobType: 'mensis_cage_puppeteer_blade' };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 4. MILLWOOD KNIGHT CHIEFTAIN (Antler Helm & Earth Seeker Greataxe)
+    createMillwoodKnightEarthSeeker(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const mailMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.7, metalness: 0.6 });
+        const furMat = new THREE.MeshStandardMaterial({ color: 0x451a03, roughness: 0.95 });
+        const antlerMat = new THREE.MeshStandardMaterial({ color: 0xd4d4d8, roughness: 0.6 });
+        const axeMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5, metalness: 0.7 });
+
+        // Heavy Barbarian Torso with Fur Mantle
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.7, 1.4, 8), mailMat);
+        torso.position.y = 1.4;
+        bodyGroup.add(torso);
+
+        const furMantle = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.7, 0.6, 8), furMat);
+        furMantle.position.y = 1.95;
+        bodyGroup.add(furMantle);
+
+        // Horned Stag Helm
+        const helm = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.38, 0.55, 8), mailMat);
+        helm.position.set(0, 2.3, 0);
+        bodyGroup.add(helm);
+
+        // Branching Antlers
+        for (let side of [-1, 1]) {
+            const antlerMain = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 1.0, 6), antlerMat);
+            antlerMain.position.set(side * 0.45, 2.7, -0.1);
+            antlerMain.rotation.z = side * -0.5;
+            bodyGroup.add(antlerMain);
+
+            const antlerTine = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.5, 6), antlerMat);
+            antlerTine.position.set(side * 0.65, 2.9, 0.1);
+            antlerTine.rotation.z = side * -0.8;
+            bodyGroup.add(antlerTine);
+        }
+
+        // Earth Seeker Colossal Battleaxe
+        const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.4, 8), mailMat);
+        handle.position.set(0.7, 1.5, 0.4);
+        handle.rotation.x = 0.2;
+        bodyGroup.add(handle);
+
+        const axeHead = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.9, 0.8), axeMat);
+        axeHead.position.set(0.7, 2.4, 0.6);
+        bodyGroup.add(axeHead);
+
+        root.scale.set(1.45, 1.45, 1.45);
+        root.userData = { bodyGroup, mobType: 'millwood_knight_earth_seeker' };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 5. SANCTUM PRIESTESS (Turquoise Gown & Chime of Want)
+    createSanctumPriestessHexChime(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const turquoiseSilkMat = new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.6, metalness: 0.3 });
+        const goldTorqueMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.35, metalness: 0.8 });
+        const hexPurpleMat = new THREE.MeshStandardMaterial({ color: 0xd946ef, emissive: 0xa21caf, emissiveIntensity: 2.8 });
+
+        // Slender Flowing Robe Torso
+        const gown = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.55, 1.5, 8), turquoiseSilkMat);
+        gown.position.y = 1.05;
+        bodyGroup.add(gown);
+
+        // Tall Tiered Gold-Ringed Headdress
+        const headdress = new THREE.Mesh(new THREE.ConeGeometry(0.4, 1.3, 8), goldTorqueMat);
+        headdress.position.set(0, 2.2, 0);
+        bodyGroup.add(headdress);
+
+        // Sacred Chime of Want
+        const chime = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.22, 0.35, 8), goldTorqueMat);
+        chime.position.set(0.45, 1.15, 0.35);
+        bodyGroup.add(chime);
+
+        const hexSphere = new THREE.Mesh(new THREE.SphereGeometry(0.15, 8, 8), hexPurpleMat);
+        hexSphere.position.set(0.45, 1.4, 0.35);
+        bodyGroup.add(hexSphere);
+
+        root.scale.set(1.3, 1.3, 1.3);
+        root.userData = { bodyGroup, mobType: 'sanctum_priestess_hex_chime' };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 6. PERFUMER TRICIA ALCHEMIST (Aromatics & Sparkling Rapier)
+    createPerfumerTriciaAlchemist(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const whiteCoatMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.7 });
+        const leatherMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.8 });
+        const goldPerfumeMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 2.4 });
+        const rapierSteelMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.3, metalness: 0.9 });
+
+        // White Apothecary Coat Torso
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 1.25, 7), whiteCoatMat);
+        torso.position.y = 1.2;
+        bodyGroup.add(torso);
+
+        // Wide-Brimmed Perfumer Hat
+        const hatBrim = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.7, 0.08, 12), leatherMat);
+        hatBrim.position.set(0, 2.05, 0);
+        bodyGroup.add(hatBrim);
+
+        const hatCrown = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.4, 0.45, 8), whiteCoatMat);
+        hatCrown.position.set(0, 2.3, 0);
+        bodyGroup.add(hatCrown);
+
+        // Potion Vials on Bandolier
+        for (let v = 0; v < 3; v++) {
+            const vial = new THREE.Mesh(new THREE.SphereGeometry(0.1, 6, 6), goldPerfumeMat);
+            vial.position.set(-0.35 + v * 0.25, 0.95, 0.35);
+            bodyGroup.add(vial);
+        }
+
+        // Perfumer Rapier
+        const rapier = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 1.5, 6), rapierSteelMat);
+        rapier.position.set(0.55, 0.95, 0.4);
+        rapier.rotation.x = 0.5;
+        bodyGroup.add(rapier);
+
+        root.scale.set(1.25, 1.25, 1.25);
+        root.userData = { bodyGroup, mobType: 'perfumer_tricia_spark_aromatic' };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 7. FROZEN KIRIN REINDEER (Blizzard Stag & Lightning Antlers)
+    createFrozenKirinReindeer(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const frostHideMat = new THREE.MeshStandardMaterial({ color: 0xbfdbfe, roughness: 0.2, metalness: 0.5 });
+        const lightningAntlerMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xeab308, emissiveIntensity: 3.0 });
+
+        // Quadruped Frost Body Torso
+        const body = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.85, 2.0), frostHideMat);
+        body.position.set(0, 1.3, 0);
+        bodyGroup.add(body);
+
+        // 4 Slender Crystalline Legs
+        for (let lx of [-0.35, 0.35]) {
+            for (let lz of [-0.75, 0.75]) {
+                const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 1.3, 6), frostHideMat);
+                leg.position.set(lx, 0.65, lz);
+                bodyGroup.add(leg);
+            }
+        }
+
+        // Cervine Head & Snout
+        const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.3, 0.9, 6), frostHideMat);
+        neck.position.set(0, 1.9, 0.8);
+        neck.rotation.x = 0.4;
+        bodyGroup.add(neck);
+
+        const head = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.7), frostHideMat);
+        head.position.set(0, 2.3, 1.15);
+        bodyGroup.add(head);
+
+        // Branching Lightning Antlers
+        for (let side of [-1, 1]) {
+            const antler = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 1.2, 6), lightningAntlerMat);
+            antler.position.set(side * 0.4, 2.9, 1.0);
+            antler.rotation.z = side * -0.4;
+            antler.rotation.x = -0.3;
+            bodyGroup.add(antler);
+        }
+
+        root.scale.set(1.4, 1.4, 1.4);
+        root.userData = { bodyGroup, mobType: 'frozen_kirin_reindeer_lightning' };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 8. MAN-SERPENT CHAIN-AXE (Cobra Hood & Crescent Chain-Axe)
+    createManSerpentChainAxe(x, z, angle = 0, y = 0, mobDef = null) {
+        const root = new THREE.Group();
+        root.position.set(x, y, z);
+        root.rotation.y = angle;
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const serpentScaleMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.65, metalness: 0.2 });
+        const bronzeCollarMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.4, metalness: 0.8 });
+        const axeMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.5, metalness: 0.8 });
+        const snakeEyeMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xeab308, emissiveIntensity: 2.8 });
+
+        // Scaled Reptilian Torso
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.55, 1.3, 7), serpentScaleMat);
+        torso.position.y = 1.25;
+        bodyGroup.add(torso);
+
+        // Hooded Cobra Serpent Head
+        const cobraHood = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.6, 0.15), serpentScaleMat);
+        cobraHood.position.set(0, 2.05, -0.05);
+        bodyGroup.add(cobraHood);
+
+        const headSnout = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.65, 6), serpentScaleMat);
+        headSnout.position.set(0, 2.05, 0.25);
+        headSnout.rotation.x = Math.PI / 2;
+        bodyGroup.add(headSnout);
+
+        // Slitted Yellow Eyes
+        for (let side of [-1, 1]) {
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.06, 6, 6), snakeEyeMat);
+            eye.position.set(side * 0.16, 2.12, 0.35);
+            bodyGroup.add(eye);
+        }
+
+        // Heavy Bronze Neck Collar
+        const collar = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.08, 8, 16), bronzeCollarMat);
+        collar.position.set(0, 1.85, 0);
+        collar.rotation.x = Math.PI / 2;
+        bodyGroup.add(collar);
+
+        // Chain & Colossal Crescent Axe
+        const chain = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.0, 6), axeMat);
+        chain.position.set(0.65, 1.3, 0.4);
+        chain.rotation.x = 0.4;
+        bodyGroup.add(chain);
+
+        const crescentAxe = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.12, 6, 12, Math.PI), axeMat);
+        crescentAxe.position.set(0.65, 2.2, 0.8);
+        crescentAxe.rotation.z = Math.PI / 2;
+        bodyGroup.add(crescentAxe);
+
+        root.scale.set(1.35, 1.35, 1.35);
+        root.userData = { bodyGroup, mobType: 'man_serpent_chain_axe_cleaver' };
+        this.scene.add(root);
+        return root;
+    }
+
+    // ========================================================================
+    // 8 BRAND-NEW APEX OUTSIDE REALM BOSS MODELS (V85 EXPANSION)
+    // ========================================================================
+
+    // 1. VENDRICK, THE HOLLOW KING OF DRANGLEIC
+    createVendrickHollowKing(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, -28.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const hollowFleshMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.9, metalness: 0.1 });
+        const royalRobeMat = new THREE.MeshStandardMaterial({ color: 0x1e1b4b, roughness: 0.75 });
+        const kingCrownMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.35, metalness: 0.85 });
+        const blackIronMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5, metalness: 0.8 });
+
+        // Colossal Hollow Torso & Robes
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.8, 3.8, 8), royalRobeMat);
+        torso.position.y = 3.2;
+        bodyGroup.add(torso);
+
+        // Gaunt Hollowed Head
+        const head = new THREE.Mesh(new THREE.SphereGeometry(1.0, 8, 8), hollowFleshMat);
+        head.position.set(0, 5.4, 0.2);
+        bodyGroup.add(head);
+
+        // Crooked King's Crown of Drangleic
+        const crown = new THREE.Mesh(new THREE.CylinderGeometry(1.05, 0.95, 0.6, 8), kingCrownMat);
+        crown.position.set(0, 6.0, 0.15);
+        crown.rotation.z = 0.2;
+        bodyGroup.add(crown);
+
+        // Massive 7.0-Meter Ultra Greatsword of the King dragged on the stone
+        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.35, 6.8, 1.4), blackIronMat);
+        blade.position.set(2.4, 2.4, 1.2);
+        blade.rotation.x = 0.45;
+        blade.rotation.z = -0.25;
+        bodyGroup.add(blade);
+
+        const vendrickAura = new THREE.PointLight(0x06b6d4, 9.5, 75.0);
+        vendrickAura.position.set(0, 3.5, 0);
+        bodyGroup.add(vendrickAura);
+
+        root.scale.set(5.0, 5.0, 5.0);
+        root.userData = { bodyGroup, auraLight: vendrickAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 2. SANCTUARY GUARDIAN, PRIMORDIAL CHIMERA OF OOLACILE
+    createSanctuaryGuardianOolacile(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, 14.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const whiteFurMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.6, metalness: 0.1 });
+        const lionManeMat = new THREE.MeshStandardMaterial({ color: 0xfef08a, roughness: 0.7 });
+        const eagleWingMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.5, metalness: 0.2 });
+        const scorpionTailMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.4, metalness: 0.4 });
+        const stingerGlowMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x16a34a, emissiveIntensity: 3.5 });
+
+        // Muscular Quadruped Feline Body
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.0, 4.8), whiteFurMat);
+        torso.position.y = 2.4;
+        bodyGroup.add(torso);
+
+        // Regal Lion Head & Golden Mane
+        const head = new THREE.Mesh(new THREE.SphereGeometry(1.3, 8, 8), whiteFurMat);
+        head.position.set(0, 3.2, 2.6);
+        bodyGroup.add(head);
+
+        const mane = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.6, 8, 16), lionManeMat);
+        mane.position.set(0, 3.2, 2.2);
+        bodyGroup.add(mane);
+
+        // Swept-Back Lightning Horns
+        for (let side of [-1, 1]) {
+            const horn = new THREE.Mesh(new THREE.ConeGeometry(0.3, 1.8, 6), eagleWingMat);
+            horn.position.set(side * 0.9, 4.4, 2.2);
+            horn.rotation.x = -0.5;
+            horn.rotation.z = side * 0.3;
+            bodyGroup.add(horn);
+        }
+
+        // Colossal Spreading Feathered Wings
+        for (let side of [-1, 1]) {
+            const wing = new THREE.Mesh(new THREE.BoxGeometry(4.5, 0.25, 2.2), eagleWingMat);
+            wing.position.set(side * 3.6, 3.6, 0.5);
+            wing.rotation.z = side * 0.35;
+            bodyGroup.add(wing);
+        }
+
+        // Arching Segmented Scorpion Tail
+        for (let t = 0; t < 5; t++) {
+            const seg = new THREE.Mesh(new THREE.SphereGeometry(0.65 - t * 0.08, 6, 6), scorpionTailMat);
+            seg.position.set(0, 2.8 + t * 0.7, -2.4 + t * 0.4);
+            bodyGroup.add(seg);
+        }
+
+        const stinger = new THREE.Mesh(new THREE.ConeGeometry(0.4, 1.4, 6), stingerGlowMat);
+        stinger.position.set(0, 6.2, -0.6);
+        stinger.rotation.x = Math.PI * 0.75;
+        bodyGroup.add(stinger);
+
+        const guardianAura = new THREE.PointLight(0x38bdf8, 9.6, 80.0);
+        guardianAura.position.set(0, 4.0, 1.0);
+        bodyGroup.add(guardianAura);
+
+        root.scale.set(5.2, 5.2, 5.2);
+        root.userData = { bodyGroup, auraLight: guardianAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 3. MICOLASH, HOST OF THE NIGHTMARE
+    createMicolashHostOfNightmare(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, 32.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const scholarRobeMat = new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.8 });
+        const cageIronMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5, metalness: 0.9 });
+        const tentacleMat = new THREE.MeshStandardMaterial({ color: 0xa855f7, roughness: 0.3, metalness: 0.3 });
+        const cosmicOrbMat = new THREE.MeshStandardMaterial({ color: 0xc084fc, emissive: 0xa855f7, emissiveIntensity: 3.8 });
+
+        // Slender Scholar Torso & Shrouded Robes
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.6, 3.8, 8), scholarRobeMat);
+        torso.position.y = 3.2;
+        bodyGroup.add(torso);
+
+        // Head with Iconic Mensis Iron Birdcage
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.85, 8, 8), scholarRobeMat);
+        head.position.set(0, 5.2, 0);
+        bodyGroup.add(head);
+
+        const mensisCage = new THREE.Mesh(new THREE.BoxGeometry(1.8, 2.4, 1.8), cageIronMat);
+        mensisCage.position.set(0, 5.6, 0);
+        bodyGroup.add(mensisCage);
+
+        // Writhing Augur of Ebrietas Tentacles Sprouting Forward
+        for (let i = 0; i < 6; i++) {
+            const angle = (i / 6) * Math.PI * 2;
+            const tentacle = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.25, 3.0, 6), tentacleMat);
+            tentacle.position.set(Math.cos(angle) * 1.0, 3.6, 1.8 + Math.sin(angle) * 0.8);
+            tentacle.rotation.x = Math.PI / 3;
+            tentacle.rotation.z = Math.cos(angle) * 0.4;
+            bodyGroup.add(tentacle);
+        }
+
+        // Luminous A Call Beyond Cosmic Starburst
+        const starburst = new THREE.Mesh(new THREE.DodecahedronGeometry(1.1), cosmicOrbMat);
+        starburst.position.set(-1.8, 4.4, 1.2);
+        bodyGroup.add(starburst);
+
+        const micolashAura = new THREE.PointLight(0xa855f7, 9.8, 75.0);
+        micolashAura.position.set(0, 4.0, 0);
+        bodyGroup.add(micolashAura);
+
+        root.scale.set(4.6, 4.6, 4.6);
+        root.userData = { bodyGroup, auraLight: micolashAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 4. CHAMPION'S GRAVETENDER & GREATWOLF OF ARIANDEL
+    createChampionsGravetenderAndWolf(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, -18.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const gladiatorMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.5, metalness: 0.8 });
+        const lionShieldMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.4, metalness: 0.85 });
+        const wolfFurMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.6 });
+        const iceEyeMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 3.2 });
+
+        // Champion Gravetender Humanoid Torso
+        const champTorso = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.4, 3.2, 8), gladiatorMat);
+        champTorso.position.set(-2.0, 2.8, 0);
+        bodyGroup.add(champTorso);
+
+        // Valorheart Broadsword & Lion Shield
+        const sword = new THREE.Mesh(new THREE.BoxGeometry(0.2, 3.6, 0.6), gladiatorMat);
+        sword.position.set(-0.6, 3.0, 1.2);
+        sword.rotation.x = 0.3;
+        bodyGroup.add(sword);
+
+        const shield = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 0.25, 12), lionShieldMat);
+        shield.position.set(-3.2, 2.8, 0.8);
+        shield.rotation.x = Math.PI / 2;
+        bodyGroup.add(shield);
+
+        // Colossal Greatwolf of Ariandel beside him
+        const wolfBody = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.2, 5.4), wolfFurMat);
+        wolfBody.position.set(2.4, 2.4, -0.5);
+        bodyGroup.add(wolfBody);
+
+        const wolfHead = new THREE.Mesh(new THREE.ConeGeometry(1.2, 2.4, 8), wolfFurMat);
+        wolfHead.position.set(2.4, 3.2, 2.6);
+        wolfHead.rotation.x = Math.PI / 2;
+        bodyGroup.add(wolfHead);
+
+        // Piercing Icy Wolf Eyes
+        for (let side of [-1, 1]) {
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.25, 6, 6), iceEyeMat);
+            eye.position.set(2.4 + side * 0.7, 3.6, 2.8);
+            bodyGroup.add(eye);
+        }
+
+        const arenaAura = new THREE.PointLight(0x93c5fd, 9.4, 75.0);
+        arenaAura.position.set(0, 3.5, 0);
+        bodyGroup.add(arenaAura);
+
+        root.scale.set(5.0, 5.0, 5.0);
+        root.userData = { bodyGroup, auraLight: arenaAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 5. ELANA, SQUALID PRIESTESS OF THE SUNKEN CITY
+    createElanaSqualidPriestess(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, -42.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const darkRobeMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.8 });
+        const goldTorqueMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.35, metalness: 0.85 });
+        const hexFlameMat = new THREE.MeshStandardMaterial({ color: 0xd946ef, emissive: 0xc026d3, emissiveIntensity: 3.5 });
+
+        // Towering Shadowy Priestess Torso
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.8, 4.2, 8), darkRobeMat);
+        torso.position.y = 3.4;
+        bodyGroup.add(torso);
+
+        // Curved Gold Horn Headdress
+        for (let side of [-1, 1]) {
+            const horn = new THREE.Mesh(new THREE.ConeGeometry(0.35, 2.8, 6), goldTorqueMat);
+            horn.position.set(side * 1.1, 6.2, 0);
+            horn.rotation.z = side * -0.4;
+            horn.rotation.x = -0.3;
+            bodyGroup.add(horn);
+        }
+
+        // Colossal Golden Staff of the Sunken King
+        const staff = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.16, 7.5, 8), goldTorqueMat);
+        staff.position.set(2.2, 4.0, 0.8);
+        staff.rotation.x = 0.2;
+        bodyGroup.add(staff);
+
+        const staffAura = new THREE.Mesh(new THREE.SphereGeometry(0.85, 10, 10), hexFlameMat);
+        staffAura.position.set(2.2, 7.8, 1.2);
+        bodyGroup.add(staffAura);
+
+        const elanaAura = new THREE.PointLight(0xd946ef, 9.8, 75.0);
+        elanaAura.position.set(0, 4.0, 0);
+        bodyGroup.add(elanaAura);
+
+        root.scale.set(4.8, 4.8, 4.8);
+        root.userData = { bodyGroup, auraLight: elanaAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 6. SIR GIDEON OFNIR, THE ALL-KNOWING
+    createGideonOfnirAllKnowing(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, 24.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const allKnowingGoldMat = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.35, metalness: 0.85 });
+        const incantationGlowMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xeab308, emissiveIntensity: 3.2 });
+        const crimsonMagicMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xb91c1c, emissiveIntensity: 2.5 });
+
+        // Regal All-Knowing Plate Armor Torso
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.6, 3.6, 8), allKnowingGoldMat);
+        torso.position.y = 3.0;
+        bodyGroup.add(torso);
+
+        // Helm Sculpted with Ear and Eye Crests
+        const helm = new THREE.Mesh(new THREE.SphereGeometry(1.0, 8, 8), allKnowingGoldMat);
+        helm.position.set(0, 5.1, 0.15);
+        bodyGroup.add(helm);
+
+        // Scepter of the All-Knowing
+        const scepter = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.14, 5.5, 8), allKnowingGoldMat);
+        scepter.position.set(1.8, 3.2, 0.8);
+        bodyGroup.add(scepter);
+
+        const scepterEye = new THREE.Mesh(new THREE.TorusGeometry(0.65, 0.18, 6, 12), incantationGlowMat);
+        scepterEye.position.set(1.8, 6.0, 0.8);
+        scepterEye.rotation.y = Math.PI / 4;
+        bodyGroup.add(scepterEye);
+
+        // Orbiting Runic Rings of Demigod Sorceries
+        const spellRing = new THREE.Mesh(new THREE.TorusGeometry(2.8, 0.15, 8, 24), crimsonMagicMat);
+        spellRing.position.set(0, 3.5, 0);
+        spellRing.rotation.x = Math.PI / 3;
+        bodyGroup.add(spellRing);
+
+        const gideonAura = new THREE.PointLight(0xfacc15, 9.6, 75.0);
+        gideonAura.position.set(0, 3.5, 0);
+        bodyGroup.add(gideonAura);
+
+        root.scale.set(4.7, 4.7, 4.7);
+        root.userData = { bodyGroup, auraLight: gideonAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 7. LUD AND ZALLEN, THE KING'S PETS
+    createLudAndZallenFrostTigers(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, -32.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const obsidianFurMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.35, metalness: 0.6 });
+        const glacialFangMat = new THREE.MeshStandardMaterial({ color: 0x93c5fd, roughness: 0.1, metalness: 0.85 });
+        const auroraGlowMat = new THREE.MeshStandardMaterial({ color: 0x67e8f9, emissive: 0x06b6d4, emissiveIntensity: 3.5 });
+
+        // Dual Saber-Toothed Frost Tigers (Twin Composition)
+        for (let side of [-1, 1]) {
+            const tigerGroup = new THREE.Group();
+            tigerGroup.position.set(side * 2.8, 0, 0);
+            bodyGroup.add(tigerGroup);
+
+            // Muscular Feline Body
+            const body = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.8, 4.6), obsidianFurMat);
+            body.position.y = 2.0;
+            tigerGroup.add(body);
+
+            // Predatory Feline Head
+            const head = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.2, 1.6), obsidianFurMat);
+            head.position.set(0, 2.7, 2.6);
+            tigerGroup.add(head);
+
+            // Twin Colossal Glacial Saber Fangs
+            for (let fangSide of [-0.4, 0.4]) {
+                const fang = new THREE.Mesh(new THREE.ConeGeometry(0.18, 1.4, 6), glacialFangMat);
+                fang.position.set(fangSide, 2.0, 3.2);
+                fang.rotation.x = Math.PI;
+                tigerGroup.add(fang);
+            }
+
+            // Spines of Glacial Frost Stalagmites on Back
+            for (let s = 0; s < 4; s++) {
+                const spine = new THREE.Mesh(new THREE.ConeGeometry(0.25, 1.5, 6), auroraGlowMat);
+                spine.position.set(0, 3.2, -1.5 + s * 1.0);
+                spine.rotation.x = -0.3;
+                tigerGroup.add(spine);
+            }
+        }
+
+        const blizzardAura = new THREE.PointLight(0x67e8f9, 9.8, 80.0);
+        blizzardAura.position.set(0, 3.5, 0);
+        bodyGroup.add(blizzardAura);
+
+        root.scale.set(5.4, 5.4, 5.4);
+        root.userData = { bodyGroup, auraLight: blizzardAura };
+        this.scene.add(root);
+        return root;
+    }
+
+    // 8. ANCIENT WYVERN, BEHEMOTH OF ARCHDRAGON PEAK
+    createAncientWyvernArchdragon(x, z) {
+        const root = new THREE.Group();
+        root.position.set(x, 44.0, z);
+
+        const bodyGroup = new THREE.Group();
+        root.add(bodyGroup);
+
+        const basaltScalesMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.85, metalness: 0.2 });
+        const dragonBronzeMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.4, metalness: 0.8 });
+        const moltenCoreMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xea580c, emissiveIntensity: 3.2 });
+
+        // Colossal Reptilian Wyvern Torso
+        const torso = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.8, 6.2), basaltScalesMat);
+        torso.position.y = 2.8;
+        bodyGroup.add(torso);
+
+        // Muscular Serpentine Neck & Horned Wyvern Skull
+        const neck = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.6, 3.2, 8), basaltScalesMat);
+        neck.position.set(0, 4.4, 3.2);
+        neck.rotation.x = 0.5;
+        bodyGroup.add(neck);
+
+        const head = new THREE.Mesh(new THREE.ConeGeometry(1.5, 3.2, 7), basaltScalesMat);
+        head.position.set(0, 5.8, 4.8);
+        head.rotation.x = Math.PI / 2;
+        bodyGroup.add(head);
+
+        // Glowing Volcanic Core inside Maw
+        const core = new THREE.Mesh(new THREE.SphereGeometry(1.1, 8, 8), moltenCoreMat);
+        core.position.set(0, 5.6, 4.4);
+        bodyGroup.add(core);
+
+        // Massive Stone-Ribbed Wings resting along dais
+        for (let side of [-1, 1]) {
+            const wing = new THREE.Mesh(new THREE.BoxGeometry(6.5, 0.4, 3.0), basaltScalesMat);
+            wing.position.set(side * 5.0, 3.4, 0.5);
+            wing.rotation.z = side * 0.45;
+            bodyGroup.add(wing);
+
+            const wingClaw = new THREE.Mesh(new THREE.ConeGeometry(0.35, 1.6, 6), dragonBronzeMat);
+            wingClaw.position.set(side * 8.2, 2.0, 1.8);
+            wingClaw.rotation.z = side * -0.8;
+            bodyGroup.add(wingClaw);
+        }
+
+        const wyvernAura = new THREE.PointLight(0xf97316, 10.0, 85.0);
+        wyvernAura.position.set(0, 5.0, 2.0);
+        bodyGroup.add(wyvernAura);
+
+        root.scale.set(6.2, 6.2, 6.2);
+        root.userData = { bodyGroup, auraLight: wyvernAura };
         this.scene.add(root);
         return root;
     }

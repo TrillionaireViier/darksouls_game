@@ -6418,6 +6418,127 @@ class DarkSoulsCombat {
                 radius: 10.2,
                 spawnPos: { x: -3895, z: 270 },
                 create: (cf, x, z) => cf.createGoldenHippopotamusSpire ? cf.createGoldenHippopotamusSpire(x, z) : cf.createSoulsborneBoss({ id: 'golden_hippopotamus_spire', theme: 'holy', bossScale: 5.5 }, x, z)
+            },
+            // === 8 BRAND-NEW APEX OUTSIDE REALM BOSSES (V85 EXPANSION) ===
+            {
+                id: 'outside_vendrick_undead_crypt_throne',
+                name: 'VENDRICK, THE HOLLOW KING OF DRANGLEIC',
+                title: 'Outside Realm: Undead Crypt &bull; King\'s Ultra Greatsword, Dark Hollow Resilience & Sovereign Throne',
+                unlockLocationId: 'outside_vendrick_undead_crypt_throne',
+                icon: '👑',
+                theme: 'dark',
+                bossScale: 5.0,
+                maxHp: 242000,
+                damage: 3880,
+                souls: 38000000,
+                radius: 9.4,
+                spawnPos: { x: -3975, z: -320 },
+                create: (cf, x, z) => cf.createVendrickHollowKing ? cf.createVendrickHollowKing(x, z) : cf.createSoulsborneBoss({ id: 'vendrick_hollow_king', theme: 'dark', bossScale: 5.0 }, x, z)
+            },
+            {
+                id: 'outside_sanctuary_guardian_sacred_sanctuary',
+                name: 'SANCTUARY GUARDIAN, PRIMORDIAL CHIMERA OF OOLACILE',
+                title: 'Outside Realm: Oolacile Sanctuary &bull; Lightning Wave Breath, Sweeping Eagle Wings & Toxic Tail Venom',
+                unlockLocationId: 'outside_sanctuary_guardian_sacred_sanctuary',
+                icon: '🦅',
+                theme: 'lightning',
+                bossScale: 5.2,
+                maxHp: 246000,
+                damage: 3900,
+                souls: 39000000,
+                radius: 9.6,
+                spawnPos: { x: -4005, z: 240 },
+                create: (cf, x, z) => cf.createSanctuaryGuardianOolacile ? cf.createSanctuaryGuardianOolacile(x, z) : cf.createSoulsborneBoss({ id: 'sanctuary_guardian_oolacile', theme: 'lightning', bossScale: 5.2 }, x, z)
+            },
+            {
+                id: 'outside_micolash_nightmare_mensis_loft',
+                name: 'MICOLASH, HOST OF THE NIGHTMARE',
+                title: 'Outside Realm: Nightmare of Mensis &bull; A Call Beyond Starburst, Augur of Ebrietas & Iron Headcage',
+                unlockLocationId: 'outside_micolash_nightmare_mensis_loft',
+                icon: '🌌',
+                theme: 'magic',
+                bossScale: 4.6,
+                maxHp: 238000,
+                damage: 3840,
+                souls: 37000000,
+                radius: 8.4,
+                spawnPos: { x: -4035, z: -260 },
+                create: (cf, x, z) => cf.createMicolashHostOfNightmare ? cf.createMicolashHostOfNightmare(x, z) : cf.createSoulsborneBoss({ id: 'micolash_host_of_nightmare', theme: 'magic', bossScale: 4.6 }, x, z)
+            },
+            {
+                id: 'outside_champions_gravetender_depths_painting',
+                name: 'CHAMPION\'S GRAVETENDER & GREATWOLF OF ARIANDEL',
+                title: 'Outside Realm: Depths of the Painting &bull; Valorheart Sword & Shield, Colossal Greatwolf & Blizzard Roar',
+                unlockLocationId: 'outside_champions_gravetender_depths_painting',
+                icon: '🐺',
+                theme: 'ice',
+                bossScale: 5.0,
+                maxHp: 248000,
+                damage: 3920,
+                souls: 40000000,
+                radius: 9.5,
+                spawnPos: { x: -4065, z: 310 },
+                create: (cf, x, z) => cf.createChampionsGravetenderAndWolf ? cf.createChampionsGravetenderAndWolf(x, z) : cf.createSoulsborneBoss({ id: 'champions_gravetender_and_wolf', theme: 'ice', bossScale: 5.0 }, x, z)
+            },
+            {
+                id: 'outside_elana_squalid_priestess_sanctum',
+                name: 'ELANA, SQUALID PRIESTESS OF THE SUNKEN CITY',
+                title: 'Outside Realm: Dragon\'s Sanctum &bull; Sunken King Wrath Halberd, Dark Flame Storms & Phantom Summons',
+                unlockLocationId: 'outside_elana_squalid_priestess_sanctum',
+                icon: '📿',
+                theme: 'dark',
+                bossScale: 4.8,
+                maxHp: 250000,
+                damage: 3950,
+                souls: 41000000,
+                radius: 9.0,
+                spawnPos: { x: -4095, z: -180 },
+                create: (cf, x, z) => cf.createElanaSqualidPriestess ? cf.createElanaSqualidPriestess(x, z) : cf.createSoulsborneBoss({ id: 'elana_squalid_priestess', theme: 'dark', bossScale: 4.8 }, x, z)
+            },
+            {
+                id: 'outside_gideon_ofnir_all_knowing_sanctum',
+                name: 'SIR GIDEON OFNIR, THE ALL-KNOWING',
+                title: 'Outside Realm: Leyndell Ashen Capital &bull; Scepter of the All-Knowing, Erdtree Incantations & Comet Azur',
+                unlockLocationId: 'outside_gideon_ofnir_all_knowing_sanctum',
+                icon: '📜',
+                theme: 'holy',
+                bossScale: 4.7,
+                maxHp: 244000,
+                damage: 3880,
+                souls: 39500000,
+                radius: 8.8,
+                spawnPos: { x: -4125, z: 210 },
+                create: (cf, x, z) => cf.createGideonOfnirAllKnowing ? cf.createGideonOfnirAllKnowing(x, z) : cf.createSoulsborneBoss({ id: 'gideon_ofnir_all_knowing', theme: 'holy', bossScale: 4.7 }, x, z)
+            },
+            {
+                id: 'outside_lud_and_zallen_frigid_outskirts',
+                name: 'LUD AND ZALLEN, THE KING\'S PETS',
+                title: 'Outside Realm: Frigid Outskirts &bull; Twin Glacial Saber Fangs, Howling Blizzard Pounce & Berserk Regeneration',
+                unlockLocationId: 'outside_lud_and_zallen_frigid_outskirts',
+                icon: '🐯',
+                theme: 'ice',
+                bossScale: 5.4,
+                maxHp: 255000,
+                damage: 3980,
+                souls: 42000000,
+                radius: 10.0,
+                spawnPos: { x: -4155, z: -320 },
+                create: (cf, x, z) => cf.createLudAndZallenFrostTigers ? cf.createLudAndZallenFrostTigers(x, z) : cf.createSoulsborneBoss({ id: 'lud_and_zallen_frost_tigers', theme: 'ice', bossScale: 5.4 }, x, z)
+            },
+            {
+                id: 'outside_ancient_wyvern_archdragon_colonnade',
+                name: 'ANCIENT WYVERN, BEHEMOTH OF ARCHDRAGON PEAK',
+                title: 'Outside Realm: Archdragon Peak &bull; Titanic Basalt Scales, Molten Ember Torrent & Mountain Bell Dais',
+                unlockLocationId: 'outside_ancient_wyvern_archdragon_colonnade',
+                icon: '🐲',
+                theme: 'fire',
+                bossScale: 6.2,
+                maxHp: 265000,
+                damage: 4050,
+                souls: 44000000,
+                radius: 11.2,
+                spawnPos: { x: -4185, z: 270 },
+                create: (cf, x, z) => cf.createAncientWyvernArchdragon ? cf.createAncientWyvernArchdragon(x, z) : cf.createSoulsborneBoss({ id: 'ancient_wyvern_archdragon', theme: 'fire', bossScale: 6.2 }, x, z)
             }
         ];
     }
@@ -6851,7 +6972,16 @@ class DarkSoulsCombat {
             [-3805.0, -34.0, -180.0], [-3813.0, -34.0, -188.0], [-3797.0, -34.0, -172.0], // Sinner's Rise (Enhanced Jailers)
             [-3835.0, 38.0, 210.0], [-3843.0, 38.0, 218.0], [-3827.0, 38.0, 202.0],       // Ruin-Strewn Precipice (Glintstone Miners)
             [-3865.0, -38.0, -320.0], [-3873.0, -38.0, -328.0], [-3857.0, -38.0, -312.0], // Siofra Aqueduct (Nox Swordstresses)
-            [-3895.0, 28.0, 270.0], [-3903.0, 28.0, 278.0], [-3887.0, 28.0, 262.0]        // Shadow Keep (Shadow Keep Fire Knights)
+            [-3895.0, 28.0, 270.0], [-3903.0, 28.0, 278.0], [-3887.0, 28.0, 262.0],       // Shadow Keep (Shadow Keep Fire Knights)
+            // 8 Brand-New Outside Ascended Expeditions Patrols (V85 Expansion):
+            [-3975.0, -28.0, -320.0], [-3983.0, -28.0, -328.0], [-3967.0, -28.0, -312.0], // Undead Crypt (Imperious Grave Wardens)
+            [-4005.0, 14.0, 240.0], [-4013.0, 14.0, 248.0], [-3997.0, 14.0, 232.0],       // Oolacile Sanctuary (Bloathead Sorcerers)
+            [-4035.0, 32.0, -260.0], [-4043.0, 32.0, -268.0], [-4027.0, 32.0, -252.0],     // Nightmare of Mensis (Mensis Cage Puppeteers)
+            [-4065.0, -18.0, 310.0], [-4073.0, -18.0, 318.0], [-4057.0, -18.0, 302.0],     // Depths of Painting (Millwood Knights)
+            [-4095.0, -42.0, -180.0], [-4103.0, -42.0, -188.0], [-4087.0, -42.0, -172.0], // Dragon's Sanctum (Sanctum Priestesses)
+            [-4125.0, 24.0, 210.0], [-4133.0, 24.0, 218.0], [-4117.0, 24.0, 202.0],       // Leyndell Ashen Capital (Perfumer Tricias)
+            [-4155.0, -32.0, -320.0], [-4163.0, -32.0, -328.0], [-4147.0, -32.0, -312.0], // Frigid Outskirts (Frozen Kirin Reindeers)
+            [-4185.0, 44.0, 270.0], [-4193.0, 44.0, 278.0], [-4177.0, 44.0, 262.0]        // Archdragon Peak (Man-Serpent Chain-Axes)
         ];
         outsidePositions.forEach((pos, idx) => {
             const types = [
@@ -6878,7 +7008,7 @@ class DarkSoulsCombat {
                 'skeleton_wheel', 'boreal_outrider', 'fingercreeper', 'bloodfiend_cleaver',
                 'nightjar_tengu', 'golden_envoy', 'church_nightmare', 'ironclad_turtle',
                 'fire_monk_prelate', 'hornsent_inquisitor', 'syan_mirror_squire', 'chaos_fire_harpy',
-                'messmer_fire_knight', 'winter_lantern_brain', 'gargoyle_profaned_herald', 'lothric_knights_greatlance', 'dark_chasm_havel_phantom', 'desert_pyromancer_sorceress', 'yharnam_scourge_werewolf', 'carthus_skeleton_assassin', 'depths_butcher_executioner', 'amana_water_priestess', 'lothric_royal_winged_knight', 'forbidden_woods_snake_host', 'new_londo_darkwraith_knight', 'blighttown_blowdart_hollow', 'yharnam_cloaked_beast_patient', 'moonside_hardhead_spider', 'cathedral_knight_garden', 'alonne_captain_forge', 'yahargul_snatcher_kidnapper', 'divine_horned_warrior', 'yahargul_bell_ringing_woman', 'demon_ruins_taurus_statue', 'purgatory_skeletal_halberdier', 'darkroot_treant_sentinel', 'smouldering_ghru_pyromancer', 'undead_settlement_evangelist', 'raya_lucaria_lazuli_scholar', 'research_hall_enlarged_head', 'sens_manserpent_lightningblade', 'ariamis_phalanx_spearman', 'hemwick_mad_one_stalker', 'profaned_gargoyle_lancer', 'cathedral_grave_warden_kukri', 'dragonfang_soldier_greathammer', 'zamor_hero_frost', 'cleanrot_finlay_spear_scythe', 'heide_old_knight_colossus', 'undead_assassin_thief_dual_daggers', 'sages_apprentice_crystal_catalyst', 'winged_misbegotten_striker', 'enhanced_undead_jailer_manacles', 'glintstone_miner_pickaxe', 'nox_swordstress_flowing_blade', 'shadow_keep_fire_knight'
+                'messmer_fire_knight', 'winter_lantern_brain', 'gargoyle_profaned_herald', 'lothric_knights_greatlance', 'dark_chasm_havel_phantom', 'desert_pyromancer_sorceress', 'yharnam_scourge_werewolf', 'carthus_skeleton_assassin', 'depths_butcher_executioner', 'amana_water_priestess', 'lothric_royal_winged_knight', 'forbidden_woods_snake_host', 'new_londo_darkwraith_knight', 'blighttown_blowdart_hollow', 'yharnam_cloaked_beast_patient', 'moonside_hardhead_spider', 'cathedral_knight_garden', 'alonne_captain_forge', 'yahargul_snatcher_kidnapper', 'divine_horned_warrior', 'yahargul_bell_ringing_woman', 'demon_ruins_taurus_statue', 'purgatory_skeletal_halberdier', 'darkroot_treant_sentinel', 'smouldering_ghru_pyromancer', 'undead_settlement_evangelist', 'raya_lucaria_lazuli_scholar', 'research_hall_enlarged_head', 'sens_manserpent_lightningblade', 'ariamis_phalanx_spearman', 'hemwick_mad_one_stalker', 'profaned_gargoyle_lancer', 'cathedral_grave_warden_kukri', 'dragonfang_soldier_greathammer', 'zamor_hero_frost', 'cleanrot_finlay_spear_scythe', 'heide_old_knight_colossus', 'undead_assassin_thief_dual_daggers', 'sages_apprentice_crystal_catalyst', 'winged_misbegotten_striker', 'enhanced_undead_jailer_manacles', 'glintstone_miner_pickaxe', 'nox_swordstress_flowing_blade', 'shadow_keep_fire_knight', 'imperious_grave_warden_dual_shields', 'bloathead_sorcerer_dark_bead', 'mensis_cage_puppeteer_blade', 'millwood_knight_earth_seeker', 'sanctum_priestess_hex_chime', 'perfumer_tricia_spark_aromatic', 'frozen_kirin_reindeer_lightning', 'man_serpent_chain_axe_cleaver'
             ];
             const mType = types[idx % types.length];
             const isGorgon = (mType === 'gorgon_medusa');
